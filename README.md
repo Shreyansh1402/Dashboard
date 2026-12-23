@@ -24,7 +24,7 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | `geo.json` | AC and PC boundaries, highways and towns |
 | `roads.json` | Local roads shown when zoomed in |
 
-Photo links for flex and wall painting are left out of this copy because they contain private vendor portal keys.
+OOH photos open for everyone. Flex and wall painting photos need the private team link, because the vendor portal keys are not stored in this repository. Opening the team link once is enough: that browser remembers it.
 
 ## Sources
 

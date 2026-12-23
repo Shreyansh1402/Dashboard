@@ -55,8 +55,8 @@ aside{border-left:1px solid var(--line);padding:16px 18px;overflow:auto}aside h2
 .ov{position:absolute;z-index:5;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(35,75,130,.09)}
 #tabs{top:12px;left:12px;display:flex;padding:3px;gap:2px}#tabs button{border:0;background:none;border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:600;color:var(--mut);transition:background .25s,color .25s}#tabs [aria-pressed=true]{background:var(--blue);color:#fff}
 #back{top:68px;left:12px;min-height:40px;padding:0 14px 0 10px;cursor:pointer;font-weight:600;color:var(--deep);display:flex;align-items:center;gap:6px}
-#nav{top:12px;right:12px;display:grid;overflow:hidden}#nav button,#pad button{border:0;background:#fff;cursor:pointer;width:46px;height:44px;display:grid;place-items:center;color:var(--deep)}#nav button+button{border-top:1px solid var(--line)}#nav button:hover:enabled,#pad button:hover{background:#e8f0fd}#nav button:disabled{color:#b9c4d1;cursor:default}
-#pad{right:12px;bottom:34px;width:132px;height:126px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden}#pad button{width:auto;height:auto}
+#nav{top:12px;right:12px;display:grid;overflow:hidden}#nav button,#pad button{border:0;background:#fff;cursor:pointer;width:46px;height:44px;display:grid;place-items:center;color:var(--deep)}#map .leaflet-map-pane{transition:opacity .16s}#map.hop .leaflet-map-pane{opacity:0}#map.deep .leaflet-area-pane{opacity:.32}#map.deep .leaflet-glow-pane{display:none}#lg{max-width:min(300px,calc(100% - 24px))}#zw{height:118px;display:grid;place-items:center;border-block:1px solid var(--line)}#zs{writing-mode:vertical-lr;direction:rtl;width:22px;height:100px;margin:0;accent-color:var(--blue);cursor:pointer}@media(max-width:899px){#zw{display:none}#nav #zo{border-top:1px solid var(--line)}}#map .leaflet-control-scale-line{background:rgba(255,255,255,.85);color:#55616e;border-color:#8a9bb0;font-size:13px}#nav button+button{border-top:1px solid var(--line)}#nav button:hover:enabled,#pad button:hover{background:#e8f0fd}#nav button:disabled{color:#b9c4d1;cursor:default}
+#pad{right:12px;bottom:60px;width:132px;height:126px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden}#pad button{width:auto;height:auto}
 .ov svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #lg{left:12px;bottom:12px;padding:8px 12px;font-size:13px;line-height:1.5}#lg summary{cursor:pointer;font-weight:600}#lg p{font-size:13px;color:var(--mut)}.rp{display:flex;margin:3px 0 6px}.rp span{width:54px;white-space:nowrap;text-align:center}.rp i{display:block;height:10px;border-block:1px solid #c3d3e6}.rp span:first-child i{border-left:1px solid #c3d3e6}.rp span:last-child i{border-right:1px solid #c3d3e6}
 .hk,.tk{display:flex;gap:6px;align-items:center;margin-bottom:4px}.hk hr{border:0;border-top:3px solid var(--c);width:16px;margin:0}#lg label{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:28px}#lg input{width:17px;height:17px;accent-color:var(--blue)}
@@ -79,9 +79,9 @@ aside h2.hd{font-size:21px}.row small{grid-column:1/-1;font-size:14px;color:var(
 <main id="vm" hidden><div id="mw"><div id="map" aria-label="Map of Punjab by AC, PC or highway"></div>
 <div id="tabs" class="ov" role="group" aria-label="Map type"><button type="button" data-view="ac">AC map</button><button type="button" data-view="pc">PC map</button><button type="button" data-view="hw">Highway map</button></div>
 <button type="button" id="back" class="ov" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
-<div id="nav" class="ov"><button type="button" id="zi" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="zo" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zf" aria-label="Show full map" title="Show full map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="nav" class="ov"><button type="button" id="zi" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="zw"><input type="range" id="zs" step=".05" aria-label="Zoom level" title="Drag to zoom"></div><button type="button" id="zo" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zf" aria-label="Show full map" title="Show full map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="pad" class="ov" hidden><i></i><button type="button" data-m="0,-1" aria-label="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><i></i><button type="button" data-m="-1,0" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button type="button" data-m="1,0" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button type="button" data-m="0,1" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
-<details id="lg" class="ov" open><summary>Map key</summary><div id="ramp"></div><div class="tk"><i class="dot" style="--c:var(--flex)"></i>Flex <i class="dot" style="--c:var(--wall)"></i>Wall painting <i class="dot" style="--c:var(--ooh)"></i>OOH</div><label><input type="checkbox" id="dt">Show site dots</label><label class="ns" for="ns">Name size</label><input type="range" id="ns" min="0" max="10" step="1" aria-label="Name size on the map"><p>Drag any name to move it.</p><button type="button" id="nr" hidden>Put names back</button></details>
+<details id="lg" class="ov" open><summary>Map key</summary><div id="ramp"></div><div class="tk"><i class="dot" style="--c:var(--flex)"></i>Flex <i class="dot" style="--c:var(--wall)"></i>Wall painting <i class="dot" style="--c:var(--ooh)"></i>OOH</div><label><input type="checkbox" id="dt">Show site dots</label><label class="ns" for="ns">Name size</label><input type="range" id="ns" min="0" max="10" step="1" aria-label="Name size on the map"><p id="fh" hidden>Close sites are spread apart. Each line ends at the exact spot.</p><p>Drag any name to move it.</p><button type="button" id="nr" hidden>Put names back</button></details>
 <div id="tip" class="ov" hidden></div></div><aside id="side" aria-live="polite"></aside></main>
 <style>
 #va{background:var(--soft);padding:20px;flex:1 0 auto}#va>div{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -112,6 +112,10 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>n.toLocaleString('en-IN');
 const pl=(n,w)=>nf(n)+' '+w+(n===1?'':'s'),NEAR=100; // metres from the road line that count as "on" a highway
 const st={ty:'a',view:'ac',ns:4,dots:{ac:true,pc:false,hw:true},pc:'',ac:'',hw:'',sort:'t',dir:-1};
+const PHOTO='https://varpb-publicity-monitoring-62539689633.us-central1.run.app/api/vendor-portals/';
+// a copy without the vendor portal keys has {key} in its links; the team link carries the keys after #photos= and this browser remembers them
+let KEYS=[];try{const m=location.hash.match(/^#photos=([\w-]+)\.([\w-]+)$/);if(m){localStorage.setItem('md-keys',JSON.stringify([m[1],m[2]]));history.replaceState(null,'',location.pathname+location.search);KEYS=[m[1],m[2]]}else KEYS=JSON.parse(localStorage.getItem('md-keys'))||[]}catch{}
+function photo(s){if(s.u[0]==='@')return{};if(s.t==='O')return{url:G.oohUrl+s.u,img:G.oohUrl+s.u};const f=s.t==='F',b=(f?G.flexUrl:G.wallUrl).replace('{key}',KEYS[f?0:1]||'{key}'),k=b.match(/\/(?:vendor|wall)\/([^/]+)\//)[1];return k==='{key}'?{lock:1}:{url:b+s.u,img:PHOTO+k+'/submissions/'+(f?'PB-':'PW-')+s.u+'/vendor-captures/1/photo'}}
 const FC='#1a66d9',WC='#188038',OC='#b5179e';
 let G,S,RD=[],acBy={},pcBy={},V=[],map,P={},R={},marks=[],ready=false;
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r.json()};
@@ -166,17 +170,17 @@ const lev=(n,v)=>!n?0:1+STEP[v].filter(x=>n>x).length;
 const inside=(p,rs)=>{let r=false;for(const g of rs)for(let i=0,j=g.length-1;i<g.length;j=i++){const[a,b]=g[i],[c,d]=g[j];if((a>p.lat)!==(c>p.lat)&&p.lng<(d-b)*(p.lat-a)/(c-a)+b)r=!r}return r};
 const acAt=p=>G.acs.find(a=>p.lat>=a.b[0]&&p.lat<=a.b[2]&&p.lng>=a.b[1]&&p.lng<=a.b[3]&&inside(p,a.g));
 const acOn=a=>(!st.pc||a.pc===+st.pc)&&(!st.ac||a.n===+st.ac);
-const rad=()=>{const z=map.getZoom();return z<8.6?(st.view==='hw'?3.1:2.5):z<9.4?3.6:z<10.5?4.6:z<12.5?6.2:8};
+const rad=()=>{const z=map.getZoom();return z<8.6?(st.view==='hw'?3.1:2.5):z<9.4?3.6:z<10.5?4.6:z<12.5?6.2:z<18?7.5:9};
 const whole=()=>st.view==='pc'&&!st.pc;
 let live=new Set,full,fly=0,stopD=()=>{},hwL=[],Poly,Line;
 function boot(){
  // draw every ring even when it is off screen, so nothing is missing while the map flies
- const all={_clipPoints(){this._parts=this._rings}};Poly=L.Polygon.extend(all);Line=L.Polyline.extend(all);
- map=L.map('map',{zoomSnap:.05,zoomDelta:1,minZoom:6,maxZoom:16,zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,maxBoundsViscosity:1});
+ const whole_=K=>({_clipPoints(){if(map.getZoom()>(air?12.5:11))K.prototype._clipPoints.call(this);else this._parts=this._rings}});Poly=L.Polygon.extend(whole_(L.Polygon));Line=L.Polyline.extend(whole_(L.Polyline));
+ map=L.map('map',{zoomSnap:.05,zoomDelta:1,minZoom:6,maxZoom:21,zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,maxBoundsViscosity:1});
  map.attributionControl.setPrefix('').addAttribution('Boundaries: DataMeet. Roads: India Shapefiles, NIC');
  G.acs.forEach(a=>{const f=a.g.flat(),y=f.map(p=>p[0]),x=f.map(p=>p[1]);a.b=[Math.min(...y),Math.min(...x),Math.max(...y),Math.max(...x)]});
  full=L.latLngBounds(G.acs.flatMap(a=>[[a.b[0],a.b[1]],[a.b[2],a.b[3]]]));frame();{const v=cam(full,18);map.setView(v.c,v.z,{animate:false})}
- const svg=(n,z)=>{map.createPane(n).style.zIndex=z;map.getPane(n).style.pointerEvents='none';return R[n]=L.svg({pane:n,padding:.1})};
+ const svg=(n,z)=>{map.createPane(n).style.zIndex=z;map.getPane(n).style.pointerEvents='none';return R[n]=L.svg({pane:n,padding:.5})};
  svg('glow',205);svg('area',220);svg('line',330);svg('road',350);svg('top',360);
  map.createPane('loc').style.zIndex=230;map.getPane('loc').style.pointerEvents='none';
  map.createPane('dots').style.zIndex=450;R.dots=L.canvas({pane:'dots',padding:.2,tolerance:4});
@@ -199,13 +203,33 @@ function boot(){
   const o=c.scaleBy(s),nw=map.unproject(o,c.z),se=map.unproject(o.add(s),c.z),done=new Set;x.beginPath();
   for(let i=Math.floor(se.lat*10)-1;i<=Math.floor(nw.lat*10)+1;i++)for(let j=Math.floor(nw.lng*10)-1;j<=Math.floor(se.lng*10)+1;j++)for(const p of ix.get(i+'_'+j)||[]){if(done.has(p))continue;done.add(p);p.forEach((q,k)=>{const m=map.project(q,c.z);x[k?'lineTo':'moveTo'](m.x-o.x,m.y-o.y)})}
   x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=c.z<10?.8:c.z<12?1.5:2.6;x.stroke();return t}});
- new Loc({pane:'loc',minZoom:9,updateWhenZooming:false}).addTo(map);
- map.on('moveend',()=>{labels();nav()});map.on('zoomend',()=>{const r=rad();for(const m of marks)m.setRadius(r+m.x)});
+ new Loc({pane:'loc',minZoom:9,maxZoom:17,updateWhenZooming:false}).addTo(map);
+ L.control.scale({imperial:false,position:'bottomright',maxWidth:80}).addTo(map);
+ map.on('moveend',()=>{if(!air)settle()});
+ map.on('dblclick',e=>{if(map.getZoom()>map.getMinZoom()+.5)zoomTo(map.getZoom()+1.5,e.latlng)});
  $('map').addEventListener('pointerdown',e=>dn=e,true);map.on('click',pick);
  let hp,hq=0;const off=P.off=()=>{hp=null;hk='';$('tip').hidden=true;P.hov.setLatLngs([])};
  if(matchMedia('(hover:hover)').matches){map.on('mousemove',e=>{if(held)return;if(e.originalEvent.target.closest?.('.leaflet-popup'))return off();hp=e;if(!hq)hq=requestAnimationFrame(()=>{hq=0;if(hp)hover(hp)})});map.on('mouseout',off);map.on('movestart',off)}
 }
 const cam=(b,p)=>{const s=map.getSize(),o=s.x>860?64:0,z=Math.min(map.getBoundsZoom(b,false,L.point(p*2+o*2,p*2)),13);return{z,c:map.unproject(map.project(b.getNorthEast(),z).add(map.project(b.getSouthWest(),z)).divideBy(2).subtract([o,0]),z)}};
+let air=false,foc=null,atZ=0;
+const redo=()=>{for(const k of['area','line','road','top'])for(const i in R[k]._layers)R[k]._layers[i]._update()};
+function settle(){const z=map.getZoom();if(z!==atZ){if(z>=14||atZ>=14)dots(false);else{const r=rad();for(const m of marks)m.setRadius(r+m.x)}atZ=z}labels();nav()}
+let trip=0;
+function glide(c,z,after){ // fly with every shape drawn in full, then trim to the view again
+ const id=++trip,end=()=>{if(id!==trip)return;air=false;if(map.getZoom()>11)redo();(after||settle)()};
+ if(RM.matches||document.hidden){map.setView(c,z,{animate:false});return end()}
+ if(Math.max(z,map.getZoom())>12.5){ // deep zoom: fade across, since drawing all Punjab at that scale is too heavy
+  const e=$('map');e.classList.add('hop');setTimeout(()=>{if(id!==trip)return;air=true;map.setView(c,z,{animate:false});end();e.classList.remove('hop')},170);return}
+ air=true;if(map.getZoom()>11)redo();map.flyTo(c,z,{duration:.75,easeLinearity:.35});setTimeout(end,840);
+}
+function home(){frame();map.closePopup();foc=null;const v=cam(full,18);glide(v.c,v.z)}
+function zoomTo(z,p){ // zoom in on the last clicked place, or the nearest site, so + never ends on an empty spot
+ z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),z));if(z<=map.getMinZoom()+.01)return home();
+ const s=map.getSize(),mid=s.divideBy(2),b=map.getBounds();let c=map.getCenter();
+ if(z>map.getZoom()){if(p)foc=p;if(foc&&b.contains(foc))c=foc;else if(z>11){let d=1e9;for(const m of marks){const q=m.s0;if(!b.contains(q))continue;const k=map.latLngToContainerPoint(q).distanceTo(mid);if(k<d){d=k;c=q}}}}
+ map.closePopup();Math.abs(z-map.getZoom())>2?glide(c,z):map.setView(c,z,{animate:!RM.matches});
+}
 function frame(){map.invalidateSize({pan:false});map.setMaxBounds(null);map.setMinZoom(6);const v=cam(full,18),m=map.project(v.c,v.z),k=map.getSize().divideBy(2).add([3,3]);map.setMinZoom(v.z);map.setMaxBounds(L.latLngBounds(map.unproject(m.subtract(k),v.z),map.unproject(m.add(k),v.z)))}
 let hk='';
 function hover(e){
@@ -217,7 +241,7 @@ function hover(e){
  const q=e.containerPoint,s=map.getSize(),w=tip.offsetWidth,t=tip.offsetHeight;tip.style.transform=`translate(${Math.round(q.x+18+w>s.x?q.x-w-14:q.x+18)}px,${Math.round(Math.min(Math.max(6,q.y-t/2),s.y-t-6))}px)`;
 }
 let dn; // a press that slides is not a click, so the map never jumps by accident
-function pick(e){const o=e.originalEvent,a=acAt(e.latlng);if(!a||dn&&Math.hypot(dn.clientX-o.clientX,dn.clientY-o.clientY)>8)return;
+function pick(e){const o=e.originalEvent,a=acAt(e.latlng);foc=e.latlng;if(!a||dn&&Math.hypot(dn.clientX-o.clientX,dn.clientY-o.clientY)>8)return;
  if(whole()||st.view==='pc'&&a.pc!==+st.pc)set({view:'pc',pc:String(a.pc)});else openAc(a)}
 function openAc(a){if(+st.ac!==a.n)set(st.view==='hw'?{ac:String(a.n)}:{view:'ac',ac:String(a.n)})}
 function draw(){
@@ -232,25 +256,39 @@ function draw(){
   else{L_.c.setStyle({opacity:0});L_.l.setStyle({color:w.chd?'#f0958e':'#f7cd83',weight:zoomed?2.4:1.2,opacity:yes?(zoomed?1:whole()?.0:.85):0})}});
  P.flow.setLatLngs(v==='hw'&&(sp||st.hw==='C')?G.hw.filter((w,i)=>live.has(i)&&h(i)).flatMap(w=>w.g):[]);
 }
-function dots(){
- stopD();P.dots.clearLayers();marks=[];if(!st.dots[st.view]&&!(st.view==='pc'&&st.pc))return;
- const r=rad(),far=map.getZoom()<9,loc=[...group(V.filter(s=>s.lat!=null),s=>s.lat.toFixed(5)+','+s.lng.toFixed(5)).values()].sort((a,b)=>'OWF'.indexOf(b[0].t)-'OWF'.indexOf(a[0].t));
- for(const a of loc){const s=a[0],m=L.circleMarker([s.lat,s.lng],{renderer:R.dots,color:'#fff',weight:far?.6:1.3,fillColor:a.some(x=>x.t==='O')?OC:a.some(x=>x.t==='W')?WC:FC,fillOpacity:.95,radius:.1,bubblingMouseEvents:false});
-  m.x=far?0:a.length>9?3:a.length>2?1.5:0;m.y=s.lat;m.on('click',e=>map.getZoom()<9?pick(e):pop(a,0,m.getLatLng()));m.addTo(P.dots);marks.push(m)}
+function dots(anim=true){
+ stopD();P.dots.clearLayers();marks=[];$('fh').hidden=true;if(!st.dots[st.view]&&!(st.view==='pc'&&st.pc))return;
+ const z=map.getZoom(),r=rad(),far=z<9,L0=V.filter(s=>s.lat!=null);atZ=z;
+ const mark=(ll,list,open)=>{const s=list[0],m=L.circleMarker(ll,{renderer:R.dots,color:'#fff',weight:far?.6:1.3,fillColor:list.some(x=>x.t==='O')?OC:list.some(x=>x.t==='W')?WC:FC,fillOpacity:.95,radius:.1,bubblingMouseEvents:false});
+  m.x=far||open?0:list.length>9?3:list.length>2?1.5:0;m.y=s.lat;m.s0=L.latLng(s.lat,s.lng);m.on('click',e=>{if(map.getZoom()<9)return pick(e);foc=m.s0;pop(list,0,m.getLatLng())});m.addTo(P.dots);marks.push(m)};
+ if(z>=14)spread(L0,z,2*r+3,mark);
+ else for(const a of[...group(L0,s=>s.lat.toFixed(5)+','+s.lng.toFixed(5)).values()].sort((a,b)=>'OWF'.indexOf(b[0].t)-'OWF'.indexOf(a[0].t)))mark([a[0].lat,a[0].lng],a);
+ if(!anim){for(const m of marks)m.setRadius(r+m.x);return}
  const ys=marks.map(m=>m.y),hi=Math.max(...ys),sp=Math.max(.001,hi-Math.min(...ys));
  stopD=tween(850,k=>{for(const m of marks){const q=Math.max(0,Math.min(1,k*2-(hi-m.y)/sp)),b=k===1?1:q<=0?0:1+2.7*(q-1)**3+1.7*(q-1)**2;m.setRadius(Math.max(.1,(r+m.x)*b))}});
 }
+function spread(a,z,D,mark){ // push dots apart until none overlap; a line runs back to each exact point
+ const n=a.length,ox=new Float64Array(n),oy=new Float64Array(n),x=new Float64Array(n),y=new Float64Array(n),same=new Map;
+ a.forEach((s,i)=>{const p=map.project([s.lat,s.lng],z),k=s.lat.toFixed(6)+s.lng.toFixed(6),j=same.get(k)||0;same.set(k,j+1);ox[i]=p.x;oy[i]=p.y;const r=D*.55*Math.sqrt(j);x[i]=p.x+r*Math.cos(j*2.39996);y[i]=p.y+r*Math.sin(j*2.39996)});
+ for(let it=0;it<90;it++){const g=new Map,key=(i,j)=>i*1e8+j;let worst=0;
+  for(let i=0;i<n;i++){const k=key(Math.floor(x[i]/D),Math.floor(y[i]/D)),c=g.get(k);c?c.push(i):g.set(k,[i])}
+  for(let i=0;i<n;i++){const u=Math.floor(x[i]/D),v=Math.floor(y[i]/D);for(let p=-1;p<2;p++)for(let q=-1;q<2;q++)for(const j of g.get(key(u+p,v+q))||[]){if(j<=i)continue;let dx=x[j]-x[i],dy=y[j]-y[i],d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}const m=(D-Math.min(d,D))/2+.05;worst=Math.max(worst,m);dx*=m/d;dy*=m/d;x[i]-=dx;y[i]-=dy;x[j]+=dx;y[j]+=dy}}
+  if(worst<.4)break}
+ const at=i=>map.unproject([x[i],y[i]],z);let k=0;
+ for(let i=0;i<n;i++)if(Math.hypot(x[i]-ox[i],y[i]-oy[i])>4){k++;L.polyline([[a[i].lat,a[i].lng],at(i)],{renderer:R.dots,interactive:false,color:'#7d95b3',weight:1.2}).addTo(P.dots)}
+ for(const i of a.keys())if(Math.hypot(x[i]-ox[i],y[i]-oy[i])>4)L.circleMarker([a[i].lat,a[i].lng],{renderer:R.dots,interactive:false,stroke:false,fillColor:'#33475f',fillOpacity:1,radius:2}).addTo(P.dots);
+ a.map((s,i)=>i).sort((i,j)=>'OWF'.indexOf(a[j].t)-'OWF'.indexOf(a[i].t)).forEach(i=>mark(at(i),[a[i]],1));$('fh').hidden=!k;
+}
 function show(fit){ // recolour, move, then drop the dots in
- const id=++fly,go=()=>{if(id!==fly)return;labels();nav();dots()};
+ const id=++fly,go=()=>{if(id!==fly)return;dots();labels();nav()};if(fit)foc=null;
  map.closePopup();P.off();draw();$('back').hidden=!(st.pc||st.ac||st.hw);$('back').lastChild.textContent=st.view==='hw'?(st.ac||st.pc?'Back to all Punjab':'Back to all highways'):st.view==='pc'?'Back to all PCs':'Back to all ACs';
  if(!fit)return go();
  frame();const w=st.view==='hw'&&G.hw.find(h=>h.id===st.hw),g=st.ac?acBy[st.ac].g:st.pc?pcBy[st.pc].g:w?w.g:null,{c,z}=cam(g?L.latLngBounds(g.flat()):full,g?32:18);
  if(Math.abs(z-map.getZoom())<.01&&map.latLngToContainerPoint(c).distanceTo(map.getSize().divideBy(2))<3)return go();
  P.dots.clearLayers();marks=[];stopD();wipe();
- if(RM.matches||document.hidden){map.setView(c,z,{animate:false});return go()}
- map.flyTo(c,z,{duration:.75,easeLinearity:.35});setTimeout(go,820);
+ glide(c,z,go);
 }
-function nav(){const z=map.getZoom(),out=z<=map.getMinZoom()+.01;$('zo').disabled=$('zf').disabled=out;$('zi').disabled=z>=map.getMaxZoom();$('pad').hidden=out}
+function nav(){const z=map.getZoom(),out=z<=map.getMinZoom()+.01;$('zo').disabled=$('zf').disabled=out;$('zi').disabled=z>=map.getMaxZoom()-.01;$('zs').min=map.getMinZoom();$('zs').max=map.getMaxZoom();$('zs').value=z;$('pad').hidden=out}
 function key(){
  const v=st.view,k=whole()?'pc':v==='hw'?'hw':'ac',s=STEP[k],l=['0','1–'+s[0],s[0]+1+'–'+s[1],s[1]+1+'–'+s[2],s[2]+'+'];
  $('ramp').innerHTML=`<p>${v==='hw'?'Highway sites in each AC':whole()?'Sites in each PC':'Sites in each AC'}</p><div class="rp">${TINT.map((c,i)=>`<span><i style="background:${c}"></i>${l[i]}</span>`).join('')}</div>${v==='hw'?`<div class="hk"><hr style="--c:#f5a91f">With sites <hr style="--c:#e5544a">Chandigarh <hr style="--c:#c9d3df">No sites</div><p>44 means NH 44. SH10 means SH 10.</p>`:''}`;
@@ -271,12 +309,12 @@ function counter(sz,pts){ // how many points lie in any rectangle, from a summed
  return(x0,y0,x1,y1)=>{const a=c(Math.floor(x0/3),W),b=c(Math.floor(y0/3),H),d=c(Math.floor(x1/3)+1,W),e=c(Math.floor(y1/3)+1,H);return t[e*W+d]-t[b*W+d]-t[e*W+a]+t[b*W+a]}
 }
 function labels(){
- wipe();if(!map||!map._loaded)return;
+ wipe();if(!map||!map._loaded)return;map.getContainer().classList.toggle('deep',map.getZoom()>13);
  const z=map.getZoom(),v=st.view,h=hwTest(),sz=map.getSize(),f=st.ns?.6+st.ns*.1:0,px=p=>{const q=map.latLngToContainerPoint(p);return[q.x,q.y]},nm=s=>s.replace(' (SC)','').replace('S.A.S. Nagar (Mohali)','Mohali'),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw),by=group(V,s=>s.ac),bp=group(V,s=>s.pc),N=(m,k)=>nf((m.get(k)||[]).length),box=[],mr=map.getContainer().getBoundingClientRect(),off=L.DomUtil.getPosition(map.getPane('mapPane'))||{x:0,y:0},key=here();
  P.names.style.transform=`translate(${-off.x}px,${-off.y}px)`;map.getContainer().style.setProperty('--f',f);
  for(const id of['tabs','back','nav','pad','lg']){const e=$(id);if(e.hidden)continue;const b=e.getBoundingClientRect();box.push([b.left-mr.left-3,b.top-mr.top-3,b.right-mr.left+3,b.bottom-mr.top+3])}
- const seen=st.dots[v]||v==='pc'&&st.pc,sites=counter(sz,seen?V.filter(s=>s.lat!=null).map(s=>px([s.lat,s.lng])):[]),lines=[];
- if(v==='hw'||st.pc||st.ac)G.hw.forEach((w,i)=>{if(live.has(i)&&(!h||h(i)))for(const l of w.g){let a=null;for(const p of l){const b=px(p);if(a){const n=Math.min(400,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));for(let k=1;k<=n;k++)lines.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}a=b}}});
+ const seen=st.dots[v]||v==='pc'&&st.pc,sites=counter(sz,seen?marks.map(m=>{const q=map.latLngToContainerPoint(m.getLatLng());return[q.x,q.y]}):[]),lines=[],along={},win=L.bounds([0,0],sz);
+ if(v==='hw'||st.pc||st.ac)G.hw.forEach((w,i)=>{if(live.has(i)&&(!h||h(i)))for(const l of w.g){let a=null;for(const p of l){const b=map.latLngToContainerPoint(p),c=a&&L.LineUtil.clipSegment(a,b,win,false);a=b;if(!c)continue;const[s,e]=c,n=Math.ceil(s.distanceTo(e)/4);for(let k=1;k<=n;k++){const q=[s.x+(e.x-s.x)*k/n,s.y+(e.y-s.y)*k/n];lines.push(q);(along[i]=along[i]||[]).push(q)}}}});
  const roads=counter(sz,lines),R0=rad()+1.5,todo=[],near_=(a,rs,b0)=>rs.flatMap(r=>RING.map(d=>[a[0],a[1],a[0]+d[0]*r*1.25,a[1]+d[1]*r,b0+r*.05]));
  const add=n=>{if(!f&&!n.fix)return;pen.font=`700 ${n.px*(n.fix?1:f)}px Figtree,"Segoe UI",sans-serif`;n.w=Math.max(pen.measureText(n.s).width,n.sub!=null?pen.measureText(n.sub).width:0)+(n.cls.startsWith('hl')?8:4);n.h=n.px*(n.fix?1:f)*(n.sub!=null?2.35:1.35);todo.push(n)};
  // what to name, most important first
@@ -287,7 +325,7 @@ function labels(){
  if(whole())G.pcs.forEach(p=>add({id:'p'+p.n,cls:'lb p',s:nm(p.name),sub:N(bp,p.n),px:15,at:p.c,list:inA(p,[50,80]),act:()=>set({view:'pc',pc:String(p.n)}),tt:p.name+' PC'}));
  if(v==='hw'||st.pc||st.ac){const area=st.ac?acBy[st.ac].g:st.pc?pcBy[st.pc].g:null,ok=p=>!area||inside({lat:p[0],lng:p[1]},area),n=i=>V.filter(s=>near(s)&&s.hw.includes(i)).length;
   [...live].filter(i=>(!h||h(i))&&!G.hw[i].id.includes('no')).sort((a,b)=>(G.hw[b].id===st.hw)-(G.hw[a].id===st.hw)||G.hw[b].chd-G.hw[a].chd||n(b)-n(a)).forEach(i=>{const w=G.hw[i];
-   add({id:'h'+w.id,cls:'hl'+(w.chd?' c':''),s:nick(w),px:11,act:()=>set({view:'hw',hw:st.hw===w.id?'':w.id}),tt:w.id,list:()=>{const g=w.g.flat().filter(p=>{const q=px(p);return q[0]>12&&q[1]>12&&q[0]<sz.x-12&&q[1]<sz.y-12&&ok(p)}),o=[],m=Math.min(16,g.length);for(let k=0;k<m;k++){const a=px(g[Math.floor((k+.5)*g.length/m)]),c=Math.abs(k-m/2)*.06;o.push([a[0],a[1],a[0],a[1],.6+c],...near_(a,[17,26,38,54,72,95],1.2+c))}return o}})})}
+   add({id:'h'+w.id,cls:'hl'+(w.chd?' c':''),s:nick(w),px:11,act:()=>set({view:'hw',hw:st.hw===w.id?'':w.id}),tt:w.id,list:()=>{const g=(along[i]||[]).filter((q,k)=>k%4===0&&q[0]>12&&q[1]>12&&q[0]<sz.x-12&&q[1]<sz.y-12&&(!area||ok((e=>[e.lat,e.lng])(map.containerPointToLatLng(q))))),o=[],m=Math.min(16,g.length);for(let k=0;k<m;k++){const a=g[Math.floor((k+.5)*g.length/m)],c=Math.abs(k-m/2)*.06;o.push([a[0],a[1],a[0],a[1],.6+c],...near_(a,[17,26,38,54,72,95],1.2+c))}return o}})})}
  if(sp){const way=new Set([...sp.acs,...V.map(s=>s.ac)]);G.acs.filter(a=>acOn(a)&&way.has(a.n)&&a.n!==+st.ac).sort((a,b)=>(by.get(b.n)||[]).length-(by.get(a.n)||[]).length).forEach(a=>{const k=(by.get(a.n)||[]).length;acName(a,'lb h',12,nf(k),k?[34,50,70,95,125]:[],0,!k)})}
  else{if(st.pc&&!st.ac)G.acs.filter(acOn).forEach(a=>acName(a,'lb',13,N(by,a.n),[34,50,70,95]));
   if(z>=9)G.acs.filter(a=>!(st.pc&&acOn(a))&&a.n!==+st.ac).forEach(a=>acName(a,'lb t',13,null,[],1))}
@@ -319,16 +357,16 @@ function name(n,b,key){
 }
 function pop(a,i,at){
  const s=a[i],d=document.createElement('div');d.className='pp';
- const O=s.t==='O',x=s.x,file=s.u[0]==='@',base=O?G.oohUrl:s.t==='F'?G.flexUrl:G.wallUrl,url=file?'':base+s.u,ac=acBy[s.ac];
- const img=url;
- const note=[s.fl===1&&`This GPS point falls in ${s.g&&acBy[s.g]?acBy[s.g].name:'another AC'}.`,s.fl===3&&'The photo was taken more than 500 m from this point.',O&&x[3]&&'Status: '+x[3],O&&x[4]&&'Comment: '+x[4],file&&(O?'No photo link in the sheet.':'Photo link not included in this copy.')].filter(Boolean);
+ const O=s.t==='O',x=s.x,{url,img,lock}=photo(s),file=!url,ac=acBy[s.ac];
+ const note=[s.fl===1&&`This GPS point falls in ${s.g&&acBy[s.g]?acBy[s.g].name:'another AC'}.`,s.fl===3&&'The photo was taken more than 500 m from this point.',O&&x[3]&&'Status: '+x[3],O&&x[4]&&'Comment: '+x[4],lock?'To see this photo, open the dashboard once with the team link.':file&&'No photo link in the sheet.'].filter(Boolean);
  d.innerHTML=`${a.length>1?`<div class="pg"><button type="button" aria-label="Previous site">‹</button><span>${i+1} of ${a.length} at this spot</span><button type="button" aria-label="Next site">›</button></div>`:''}
  <h3><i class="dot" style="--c:var(--${TY[s.t][0]})"></i>${O?esc(x[0]):TY[s.t][1]}${s.sr?' '+esc(s.sr):''}</h3><div class="ph">${file?'':'<p class="wn">Loading photo…</p>'}</div>
  ${O&&x[1]?`<p>${esc(x[1])}</p>`:''}<p><b>${ac?'AC '+esc(ac.n+' · '+ac.name):s.fl===4?'Inside Chandigarh':'AC blank in the sheet'}</b></p>${ac?`<p>PC ${esc(ac.pc+' · '+pcBy[ac.pc].name)}</p>`:''}
  ${near(s)?`<p>On ${esc(s.hw.map(x=>G.hw[x].name).join(' / '))}</p>`:''}
  <p>${esc(s.ag)}${s.d?`, ${esc(+s.d)} Dec 2026`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):''}</p><p class="wn">${s.lat}, ${s.lng}</p>
  ${note.map(t=>`<p class="wn">${esc(t)}</p>`).join('')}
- <div class="a">${file?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(url)}">Open photo</a>`}<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}">Google Maps</a></div>`;
+ <div class="a">${file?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(url)}">Open photo</a>`}<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}">Google Maps</a>${map.getZoom()<17.5?'<button type="button" class="btn zh">Zoom to site</button>':''}</div>`;
+ const zh=d.querySelector('.zh');if(zh)zh.onclick=()=>{foc=L.latLng(s.lat,s.lng);map.closePopup();glide(foc,19)};
  if(!file){const im=new Image,p=d.querySelector('.ph');im.referrerPolicy='no-referrer';im.alt='Site photo';im.onload=()=>p.replaceChildren(im);im.onerror=()=>{p.remove();P.pop?.update()};im.src=img}
  if(a.length>1){const b=d.querySelectorAll('.pg button');b[0].onclick=()=>pop(a,(i+a.length-1)%a.length,at);b[1].onclick=()=>pop(a,(i+1)%a.length,at)}
  P.pop=L.popup({maxWidth:300,minWidth:250}).setLatLng(at).setContent(d).openOn(map);
@@ -345,16 +383,16 @@ function noFlex(full){ // highways crossing the chosen area with no flex in it
 const ends=h=>h.r?h.r.length>1?h.r[0].replace(/^n/,'N')+' to '+h.r[h.r.length-1]:h.r[0]:'';
 function side(){
  const v=st.view,a=[...group(V.filter(s=>s.ac),s=>s.ac)].map(([k,x])=>[acBy[k],cnt(x)]).sort((x,y)=>y[1].t-x[1].t),h=tally(V),c=cnt(V),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw);
- const acs=(t,n)=>a.length?`<h2>${t}</h2>${a.slice(0,n).map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=(t,n)=>h.length?`<h2>${t}</h2>${h.slice(0,n).map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=`<div class="no">${noFlex()}</div>`;
+ const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=`<div class="no">${noFlex()}</div>`;
  const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${st.ty==='a'?'sites':TY[st.ty][1]} here yet.</p>`;
  let o;
  if(sp){const by=group(V,s=>s.ac),l=sp.acs.map(n=>acBy[n]).filter(acOn),z=l.filter(x=>!by.has(x.n)).length,mx=a.length?a[0][1].t:1;
   o=head(sp.name,`${pl(c.t,'site')}${c.t?': '+split(c):''}`)+(sp.r?`<dl class="ft"><dt>Route in Punjab</dt><dd>${esc(sp.r.join(' → '))}</dd>${sp.f?`<dt>Whole highway</dt><dd>${esc(sp.f)}</dd>`:''}<dt>Length in Punjab</dt><dd>about ${nf(sp.km)} km${sp.chd===2?', including Chandigarh':''}</dd><dt>ACs on the route</dt><dd>${l.length}, of which ${z} ${z===1?'has':'have'} no sites</dd></dl>`:'<p>State roads that carry no number in the road data.</p>')
    +`<h2>AC by AC along the road</h2><div class="rt">${l.map(x=>{const k=cnt(by.get(x.n)||[]);return`<button type="button" class="${k.t?'':'z'}" data-ac="${x.n}" title="${esc(x.name)}: ${k.t?split(k):'no sites'}"><b>${esc(x.name)}</b><span>${k.t?nf(k.t):'No sites'}</span>${k.t?bar(k,mx):''}</button>`}).join('')}</div>`}
- else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+hws('Highways with sites',30)+no;
- else if(v==='hw')o=(st.pc?head(pcBy[st.pc].name+' PC',pl(c.t,'site')+' on highways'):'')+hws('Highways with sites',12)+no+acs('Highway sites by AC',st.pc?20:12);
+ else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+hws('Highways with sites')+no;
+ else if(v==='hw')o=(st.pc?head(pcBy[st.pc].name+' PC',pl(c.t,'site')+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
  else if(v==='pc'&&!st.pc){const p=G.pcs.map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),cv:new Set(V.filter(s=>s.pc===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>Sites by PC</h2>${p.map(x=>rowB(x.p.n+' · '+x.p.name,x,p[0].t||1,`data-pc="${x.p.n}"`)).join('')}`+no}
- else o=(st.pc?head(pcBy[st.pc].name+' PC',`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC',st.pc?20:12):none)+hws('Highways with sites',st.pc?20:8)+no;
+ else o=(st.pc?head(pcBy[st.pc].name+' PC',`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o;$('side').scrollTop=0;
 }
 function analysis(){
@@ -378,7 +416,7 @@ function notes(){
  `${spot[0].length} flex rows share one GPS point and ${spot[1].length} share another. A larger dot means several rows at one point.`,
  `${off.length} wall paintings have a GPS point in a different AC from the one in the sheet: ${[...group(off,s=>s.ac+'>'+s.g)].map(([k,v])=>{const[x,y]=k.split('>');return`${v.length} listed in ${acBy[x].name} are in ${acBy[y]?.name||'another AC'}`}).join(', and ')}.`,
  `${S.filter(s=>s.t==='O'&&s.lat==null).length} of ${S.filter(s=>s.t==='O').length} OOH sites have placeholder coordinates (1, 2), so they are in the total but not on the map or in any AC. ${S.filter(s=>s.fl===3).length} OOH sites have a photo taken more than 500 m from the listed point. ${S.filter(s=>s.fl===4).length} is inside Chandigarh.`,
- `${W.filter(s=>s.lat==null).length} wall paintings have no GPS, so they are counted but not on the map. Flex and wall painting photo links are not included in this copy. Flex row ${F.filter(s=>!s.ac).map(s=>s.no)} has no AC or PC.`,
+ `${W.filter(s=>s.lat==null).length} wall paintings have no GPS, so they are counted but not on the map. ${W.filter(s=>s.u[0]==='@').length} have no photo link. Flex row ${F.filter(s=>!s.ac).map(s=>s.no)} has no AC or PC.`,
  `A site is on a highway if it is within ${NEAR} m of the road, and counts for the nearest one. A road with two numbers counts for both. State highways later made national are listed under the national number. Routes follow the road lines on this map and were checked against Wikipedia’s highway lists; lengths are approximate.`].map(x=>`<li>${esc(x)}</li>`).join('');
 }
 // ---------- events
@@ -390,8 +428,8 @@ $('ac').onchange=e=>{const v=e.target.value;set(v==='all'?{view:'ac',pc:'',ac:''
 $('hw').onchange=e=>{const v=e.target.value;set({view:'hw',hw:v==='all'?'':v})};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&ready)set({view:b.dataset.view,pc:'',ac:'',hw:''})};
 $('back').onclick=()=>set(st.view==='hw'&&!(st.ac||st.pc)?{hw:''}:{pc:'',ac:''});
-$('zi').onclick=()=>map.zoomIn(1);$('zo').onclick=()=>map.zoomOut(1);
-$('zf').onclick=()=>{frame();map.closePopup();const v=cam(full,18);RM.matches?map.setView(v.c,v.z,{animate:false}):map.flyTo(v.c,v.z,{duration:.7})};
+const step=()=>map.getZoom()<11?1:1.5;$('zi').onclick=()=>zoomTo(map.getZoom()+step());$('zo').onclick=()=>zoomTo(map.getZoom()-step());let zt;$('zs').oninput=e=>{clearTimeout(zt);const v=+e.target.value;zt=setTimeout(()=>zoomTo(v),120)};
+$('zf').onclick=home;
 $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[x,y]=b.dataset.m.split(','),s=map.getSize();map.panBy([x*s.x*.35,y*s.y*.35])};
 $('ns').oninput=e=>{st.ns=+e.target.value;labels();try{localStorage.setItem('md-ns',st.ns)}catch{}};
 $('nr').onclick=()=>{const k=here();for(const i in moved)if(i.startsWith(k))delete moved[i];keep();labels()};
