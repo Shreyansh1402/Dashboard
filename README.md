@@ -2,8 +2,8 @@
 
 Map and analysis of flex, wall painting and OOH sites across Punjab, as of 23 December 2026.
 
-- **AC map, PC map and Highway map**, with filters for type, PC, AC, highway and vendor
-- **Analysis** tab with counts by highway, PC, AC, date and agency
+- **AC map, PC map, District map and Highway map**, with filters for type, PC, AC, district, highway and vendor
+- **Analysis** tab with counts by highway, PC, district, AC, date and agency
 
 ## Run it
 

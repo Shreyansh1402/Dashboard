@@ -33,6 +33,7 @@ nav{display:flex;gap:4px}nav a{min-height:44px;padding:9px 18px;border-radius:6p
 <fieldset><legend>Type</legend><div class="seg" id="ty"><button type="button" data-v="a">All</button><button type="button" data-v="F"><i class="dot" style="--c:var(--flex)"></i>Flex</button><button type="button" data-v="W"><i class="dot" style="--c:var(--wall)"></i>Wall painting</button><button type="button" data-v="O"><i class="dot" style="--c:var(--ooh)"></i>OOH</button></div></fieldset>
 <label>PC<select id="pc"></select></label>
 <label>AC<select id="ac"></select></label>
+<label>District<select id="di"></select></label>
 <label>Highway<select id="hw"></select></label>
 <label>Vendor<select id="vn"></select></label>
 <button type="button" id="rs">Reset</button>
@@ -63,7 +64,7 @@ aside{border-left:1px solid var(--line);padding:16px 18px;overflow:auto}aside h2
 .hk,.tk{display:flex;gap:6px;align-items:center;margin-bottom:4px}.hk hr{border:0;border-top:3px solid var(--c);width:16px;margin:0}#lg label{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:28px}#lg input{width:17px;height:17px;accent-color:var(--blue)}
 #tip{top:0;left:0;z-index:6;padding:9px 12px;pointer-events:none;font-size:14px;line-height:1.45;min-width:150px;max-width:230px}#tip strong{font-size:15px}#tip p{color:var(--mut)}#tip div{display:flex;gap:7px;align-items:center}#tip b{margin-left:auto;padding-left:14px}
 .lb span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;color:#33475f;font:600 calc(13px*var(--f,1))/1.15 Figtree,"Segoe UI",sans-serif;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}.lb em{display:block;font-style:normal;font-weight:700;color:#1a66d9}
-.lb.h span{font-size:calc(12px*var(--f,1))}.lb.p span{font-size:calc(15px*var(--f,1));font-weight:700;color:#234a86}.lb.s span{font-size:calc(17px*var(--f,1));font-weight:700;color:#234a86}.lb.t span{font-weight:400;color:#6a7a8d}.lb.k span{font-size:calc(12px*var(--f,1));font-weight:600;color:#6d86a6}.cg span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#d2463c;font:700 14px/1.2 Figtree,"Segoe UI",sans-serif;text-shadow:0 0 3px #fff,0 0 4px #fff}
+.lb.h span{font-size:calc(12px*var(--f,1))}.lb.p span{font-size:calc(15px*var(--f,1));font-weight:700;color:#234a86}.lb.d span{font-size:calc(var(--dp,12px)*var(--f,1));font-weight:700;color:#234a86}.lb.s span{font-size:calc(17px*var(--f,1));font-weight:700;color:#234a86}.lb.t span{font-weight:400;color:#6a7a8d}.lb.k span{font-size:calc(12px*var(--f,1));font-weight:600;color:#6d86a6}.cg span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#d2463c;font:700 14px/1.2 Figtree,"Segoe UI",sans-serif;text-shadow:0 0 3px #fff,0 0 4px #fff}
 #names{position:absolute;left:0;top:0;width:0;height:0}#names>svg{position:absolute;left:0;top:0;pointer-events:none}.nm{position:absolute;left:0;top:0;width:0;height:0}.nm span{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.nm span::before{content:"";position:absolute;inset:-5px -6px}.nm.t span{pointer-events:none}.nm span:hover{z-index:2}.nm.on{z-index:9}.nm.on span{cursor:grabbing;filter:drop-shadow(0 2px 5px rgba(20,50,100,.35))}
 #names line{stroke:#7d95b3;stroke-width:1.2}#names circle{fill:#7d95b3;stroke:#fff;stroke-width:1}#names .hl line{stroke:#c98500}#names .hl circle{fill:#c98500}#names .c line,#names .cg line{stroke:#d2463c}#names .c circle,#names .cg circle{fill:#d2463c}
 .hl span{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #f5a91f;border-radius:4px;padding:0 3px;font:700 calc(11px*var(--f,1))/1.3 Figtree,"Segoe UI",sans-serif;color:#33475f;white-space:nowrap}.hl.c span{border-color:#e5544a;color:#d2463c}
@@ -75,10 +76,10 @@ aside h2.hd{font-size:21px}.vs{margin-top:20px;border-top:1px solid var(--line)}
 .leaflet-control-attribution{font-size:13px!important}
 .pp h3{margin:0 0 6px;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:center;padding-right:16px}.pp .ph:not(:empty){height:200px;margin:6px 0;background:var(--soft);border-radius:4px;display:grid;place-items:center}.pp img{width:100%;height:200px;object-fit:contain;display:block}.pp .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pp .pg{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}.pp .pg button{min-width:44px;height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.wn{color:var(--mut)}
 @media(min-width:900px){body.m{overflow:hidden}}
-@media(max-width:899px){#vm{display:block;flex:none}#mw{height:68vh}#tabs{right:70px}#tabs button{flex:1 1 auto;padding:0 5px;font-size:15px;white-space:nowrap}aside{border:0;border-top:1px solid var(--line)}}
+@media(max-width:899px){#vm{display:block;flex:none}#mw{height:68vh}#tabs{right:70px}#tabs button{flex:1 1 auto;padding:0 5px;font-size:15px;white-space:nowrap}#tabs button span{display:none}aside{border:0;border-top:1px solid var(--line)}}
 </style>
 <main id="vm" hidden><div id="mw"><div id="map" aria-label="Map of Punjab by AC, PC or highway"></div>
-<div id="tabs" class="ov" role="group" aria-label="Map type"><button type="button" data-view="ac">AC map</button><button type="button" data-view="pc">PC map</button><button type="button" data-view="hw">Highway map</button></div>
+<div id="tabs" class="ov" role="group" aria-label="Map type"><button type="button" data-view="ac">AC<span> map</span></button><button type="button" data-view="pc">PC<span> map</span></button><button type="button" data-view="di">District<span> map</span></button><button type="button" data-view="hw">Highway<span> map</span></button></div>
 <button type="button" id="back" class="ov" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
 <div id="nav" class="ov"><button type="button" id="zi" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="zw"><input type="range" id="zs" step=".05" aria-label="Zoom level" title="Drag to zoom"></div><button type="button" id="zo" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zf" aria-label="Show full map" title="Show full map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="pad" class="ov" hidden><i></i><button type="button" data-m="0,-1" aria-label="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><i></i><button type="button" data-m="-1,0" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button type="button" data-m="1,0" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button type="button" data-m="0,1" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
@@ -88,14 +89,14 @@ aside h2.hd{font-size:21px}.vs{margin-top:20px;border-top:1px solid var(--line)}
 #va{background:var(--soft);padding:20px;flex:1 0 auto}#va>div{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #va section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}#va .w{grid-column:1/-1}.hb{margin-top:8px}
 .sub{color:var(--mut);font-size:15px;max-width:75ch}.key{display:flex;gap:16px;font-size:14px;color:var(--mut)}.key span{display:flex;gap:6px;align-items:center}
-#bh{columns:2 320px;column-gap:40px}#bh .row{break-inside:avoid}#nf p{margin-top:8px;max-width:none}#nf b{display:block;font-size:14px;color:var(--mut)}
+#bh,#bi{columns:2 320px;column-gap:40px}#bh .row,#bi .row{break-inside:avoid}#nf p{margin-top:8px;max-width:none}#nf b{display:block;font-size:14px;color:var(--mut)}
 #cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}#cc div{border-top:4px solid var(--chd);padding-top:8px}#cc b{display:block;font-size:19px}#cc span{display:block;font-size:15px}
-table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th button{all:unset;cursor:pointer;font-weight:600;color:var(--mut);font-size:14px}th[aria-sort] button{color:var(--blue)}th button:focus-visible,td button:focus-visible{outline:3px solid #8ab4f8}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th button{all:unset;cursor:pointer;font-weight:600;color:var(--mut);font-size:14px}th[aria-sort] button{color:var(--blue)}th button:focus-visible,td button:focus-visible{outline:3px solid #8ab4f8}
 td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--blue)}.scroll{overflow:auto;max-height:520px}.scroll th{position:sticky;top:0;background:#fff}
 #q{height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 12px;width:min(100%,320px);margin-top:10px;font-size:16px}
 #nz{columns:2 320px;column-gap:40px;margin-top:8px}#nz p{break-inside:avoid;padding-bottom:8px}#ck{padding-left:20px}#ck li{margin:6px 0;max-width:85ch}
 @media(max-width:800px){#va{padding:12px}#va>div{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(5,1fr);padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;text-align:left}.stack td:nth-child(-n+2){grid-column:1/-1}.stack td:nth-child(n+3)::before{content:attr(data-l);color:var(--mut);font-size:13px;display:block}.scroll{max-height:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(5,1fr);padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;text-align:left}.stack td:nth-child(-n+3){grid-column:1/-1}.stack td:nth-child(n+4)::before{content:attr(data-l);color:var(--mut);font-size:13px;display:block}.scroll{max-height:none}}
 </style>
 <main id="va" hidden><div>
 <section class="w"><h2>Highways with sites</h2><p class="sub">Sites within 100 m of the road, with each highway’s route inside Punjab. Click one to see it on the map.</p><div class="hb" id="bh"></div></section>
@@ -103,7 +104,8 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 <section class="w"><h2 style="color:var(--chd)">Highways passing Chandigarh</h2><p class="sub">NH 5 runs through Chandigarh. NH 7, NH 152 and SH 12A pass within 2 km of its boundary. They are red on the Highway map.</p><div id="cc"></div></section>
 <section><h2>Sites by PC</h2><div class="key"><span><i class="dot" style="--c:var(--flex)"></i>Flex</span><span><i class="dot" style="--c:var(--wall)"></i>Wall painting</span><span><i class="dot" style="--c:var(--ooh)"></i>OOH</span></div><div class="hb" id="bp"></div></section>
 <section><h2>Sites by date</h2><p class="sub">Flex and wall painting by submission date, OOH by first photo.</p><div class="hb" id="bd"></div><h2 style="margin-top:22px">Sites by vendor</h2><div class="hb" id="bg"></div></section>
-<section class="w"><h2>Sites by AC</h2><input id="q" type="search" placeholder="Search AC or PC" aria-label="Search AC or PC"><div class="scroll"><table class="stack" id="ta"></table></div></section>
+<section class="w"><h2>Sites by district</h2><p class="sub">The 36 districts in the Parvasi 2027 list, each made up of whole ACs. Click one to open it on the map.</p><div class="hb" id="bi"></div></section>
+<section class="w"><h2>Sites by AC</h2><input id="q" type="search" placeholder="Search AC, PC or district" aria-label="Search AC, PC or district"><div class="scroll"><table class="stack" id="ta"></table></div></section>
 <section class="w"><h2 id="nh"></h2><div id="nz"></div></section>
 <section class="w"><h2>Data notes</h2><ul id="ck"></ul></section>
 </div></main>
@@ -112,7 +114,7 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>n.toLocaleString('en-IN');
 const pl=(n,w)=>nf(n)+' '+w+(n===1?'':'s'),NEAR=100; // metres from the road line that count as "on" a highway
-const st={ty:'a',vn:'',vo:false,view:'ac',ns:4,dots:{ac:true,pc:false,hw:true},pc:'',ac:'',hw:'',sort:'t',dir:-1};
+const st={ty:'a',vn:'',vo:false,di:'',by:'pc',view:'ac',ns:4,dots:{ac:true,pc:false,di:false,hw:true},pc:'',ac:'',hw:'',sort:'t',dir:-1};
 const PHOTO='https://varpb-publicity-monitoring-62539689633.us-central1.run.app/api/vendor-portals/';
 // a copy without the vendor portal keys has {key} in its links; the team link carries the keys after #photos= and this browser remembers them
 let KEYS=[];try{KEYS=JSON.parse(localStorage.getItem('md-keys'))||[]}catch{}
@@ -120,10 +122,10 @@ function unlock(text){let t=String(text);try{t=decodeURIComponent(t)}catch{}cons
 if(unlock(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 function photo(s){if(s.u[0]==='@')return{};if(s.u[0]==='~')return{url:'https://drive.google.com/file/d/'+s.u.slice(1)+'/view',img:'https://drive.google.com/thumbnail?id='+s.u.slice(1)+'&sz=w1000'};if(s.t==='O')return{url:G.oohUrl+s.u,img:G.oohUrl+s.u};const f=s.t==='F',raw=f?G.flexUrl:G.wallUrl;if(raw.startsWith(PHOTO)){const u=raw+s.u+'/vendor-captures/1/photo';return{url:u,img:u}}const b=(f?G.flexUrl:G.wallUrl).replace('{key}',KEYS[f?0:1]||'{key}'),k=b.match(/\/(?:vendor|wall)\/([^/]+)\//)[1];return k==='{key}'?{lock:1}:{url:b+s.u,img:PHOTO+k+'/submissions/'+(f?'PB-':'PW-')+s.u+'/vendor-captures/1/photo'}}
 const FC='#1a66d9',WC='#188038',OC='#b5179e';
-let G,S,RD=[],acBy={},pcBy={},V=[],map,P={},R={},marks=[],ready=false;
+let G,S,RD=[],acBy={},pcBy={},diBy={},V=[],map,P={},R={},marks=[],ready=false;
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r.json()};
 const near=s=>s.hw.length&&s.dist<=NEAR;
-const kind=s=>st.ty==='a'||s.t===st.ty,typed=s=>kind(s)&&(!st.vn||s.ag===st.vn),placed=s=>(!st.pc||s.pc===+st.pc)&&(!st.ac||s.ac===+st.ac);
+const kind=s=>st.ty==='a'||s.t===st.ty,typed=s=>kind(s)&&(!st.vn||s.ag===st.vn),placed=s=>(!st.pc||s.pc===+st.pc)&&(!st.di||s.di===+st.di)&&(!st.ac||s.ac===+st.ac);
 const cnt=a=>{const c={f:0,w:0,o:0,t:a.length};for(const s of a)c[s.t.toLowerCase()]++;return c};
 const split=c=>[c.f&&nf(c.f)+' flex',c.w&&nf(c.w)+' wall painting',c.o&&nf(c.o)+' OOH'].filter(Boolean).join(', ');
 const TY={F:['flex','Flex'],W:['wall','Wall painting'],O:['ooh','OOH']};
@@ -132,30 +134,36 @@ const tally=a=>[...group(a.filter(near),s=>s.hw)].map(([i,v])=>({i,h:G.hw[i],...
 const bar=(c,mx)=>`<span class="bar">${c.f?`<i style="--c:var(--flex);width:${c.f/mx*100}%"></i>`:''}${c.w?`<i style="--c:var(--wall);width:${c.w/mx*100}%"></i>`:''}${c.o?`<i style="--c:var(--ooh);width:${c.o/mx*100}%"></i>`:''}</span>`;
 const rowB=(n,c,mx,at,x='',tag='',sub='')=>`<${at?'button type="button" '+at:'div'} class="row"${at?'':' style="cursor:default"'} title="${esc(n)}: ${split(c)}"><b>${esc(n)}${tag}</b><span>${nf(c.t)}${x}</span>${sub?`<small>${esc(sub)}</small>`:''}${bar(c,mx)}</${at?'button':'div'}>`;
 const tagC=h=>h.chd?'<span class="tag">Chandigarh</span>':'';
-const place=()=>st.ac?acBy[st.ac].name:st.pc?pcBy[st.pc].name+' PC':'Punjab';
 
 const hwTest=()=>{if(st.view!=='hw')return null;const h=st.hw;return !h?()=>true:h==='N'||h==='S'?i=>G.hw[i].k===h:h==='C'?i=>G.hw[i].chd>0:i=>G.hw[i].id===h};
 function filter(){const h=hwTest();V=S.filter(s=>typed(s)&&placed(s)&&(!h||near(s)&&s.hw.some(h)))}
+// PC and district are two ways to group ACs: one is picked at a time, and an AC shows both
+const whole=()=>st.view==='pc'&&!st.pc||st.view==='di'&&!st.di;
+const byDi=()=>st.view==='di'||!!st.di&&(!st.ac||st.by==='di'),rk=()=>byDi()?'di':'pc',regs=()=>byDi()?G.dis:G.pcs,regBy=k=>byDi()?diBy[k]:pcBy[k];
+const region=()=>st.ac?null:st.di?diBy[st.di]:st.pc?pcBy[st.pc]:null,zone=()=>st.ac?acBy[st.ac]:region(),inReg=()=>st.view==='pc'&&!!st.pc||st.view==='di'&&!!st.di;
+const rname=x=>byDi()?x.name:x.n+' · '+x.name;
 function opts(){
  const o=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`,ph=t=>`<option value="" disabled hidden>${t}</option>`,T=S.filter(typed),pn=group(T.filter(s=>s.pc),s=>s.pc),an=group(T.filter(s=>s.ac),s=>s.ac),c=(m,k)=>` (${nf((m.get(k)||[]).length)})`;
  $('pc').innerHTML=ph('Select PC')+o('all','All PCs')+G.pcs.map(p=>o(p.n,p.n+' · '+p.name+c(pn,p.n))).join('');
- $('ac').innerHTML=ph('Select AC')+o('all','All ACs')+G.acs.filter(a=>!st.pc||a.pc===+st.pc).map(a=>o(a.n,a.n+' · '+a.name+c(an,a.n))).join('');
+ $('ac').innerHTML=ph('Select AC')+o('all','All ACs')+G.acs.filter(a=>st.ac&&st.by==='di'||!st.ac&&st.di?a.di===+st.di:!st.pc||a.pc===+st.pc).map(a=>o(a.n,a.n+' · '+a.name+c(an,a.n))).join('');
+ const dn_=group(T.filter(s=>s.di),s=>s.di);$('di').innerHTML=ph('Select district')+o('all','All districts')+G.dis.map(p=>o(p.n,p.name+c(dn_,p.n))).join('');
  const hs=tally(T.filter(placed)),ids=hs.map(x=>x.h.id),K={N:x=>x.h.k==='N',S:x=>x.h.k==='S',C:x=>x.h.chd};
  if(st.hw&&!ids.includes(st.hw)&&!(K[st.hw]&&hs.some(K[st.hw])))st.hw='';
  const g=(l,f)=>{const v=hs.filter(f);return v.length?`<optgroup label="${l}">${v.map(x=>o(x.h.id,`${x.h.name} (${x.t})`)).join('')}</optgroup>`:''};
  $('hw').innerHTML=ph('Select highway')+o('all','All highways')+[['N','All national highways'],['S','All state highways'],['C','All Chandigarh highways']].filter(([k])=>hs.some(K[k])).map(([k,t])=>o(k,t)).join('')+g('Chandigarh',x=>x.h.chd)+g('National highways',x=>x.h.k==='N'&&!x.h.chd)+g('State highways',x=>x.h.k==='S'&&!x.h.chd);
- $('pc').value=st.pc||(st.view==='pc'?'all':'');$('ac').value=st.ac||(st.view==='ac'&&!st.pc?'all':'');$('hw').value=st.hw||(st.view==='hw'?'all':'');
+ $('pc').value=st.pc||(st.view==='pc'?'all':'');$('ac').value=st.ac||(st.view==='ac'&&!st.pc&&!st.di?'all':'');$('di').value=st.di||(st.view==='di'?'all':'');$('hw').value=st.hw||(st.view==='hw'?'all':'');
  $('vn').innerHTML=o('','All vendors')+vendors(true).map(([k,c])=>o(k,`${k} (${nf(c.t)})`)).join('');$('vn').value=st.vn;
  document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.ty));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
 }
 function set(p,fit=true){
+ if('ac'in p&&p.ac){if(!st.ac)st.by=st.di?'di':'pc'}else if(p.pc&&!p.di)p={...p,di:''};else if(p.di&&!p.pc)p={...p,pc:'',ac:''};else if(p.pc===''&&!('di'in p))p={...p,di:''};
  Object.assign(st,p);
  if(st.vn&&!S.some(s=>s.ag===st.vn&&kind(s)))st.vn='';
  if(st.view!=='hw')st.hw='';
- if('ac'in p&&st.ac)st.pc=String(acBy[st.ac].pc);
+ if('ac'in p&&st.ac){st.pc=String(acBy[st.ac].pc);st.di=String(acBy[st.ac].di)}
  if('pc'in p&&!('ac'in p)&&st.ac&&(!st.pc||acBy[st.ac].pc!==+st.pc))st.ac='';
- if(st.view==='pc'&&st.ac)st.view='ac';
+ if((st.view==='pc'||st.view==='di')&&st.ac)st.view='ac';
  opts();filter();kpi();side();analysis();key();
  if(map&&!$('vm').hidden)show(fit);
 }
@@ -170,13 +178,12 @@ function kpi(){
 // ---------- map
 const RM=matchMedia('(prefers-reduced-motion:reduce)');
 const TINT=['#f4f7fb','#e2eefd','#cbe0fc','#aecffa','#8dbaf6'],LINE='#b4c6dc',PCL='#8eaed6';
-const STEP={ac:[25,75,150],pc:[100,300,600],hw:[5,15,40]};
+const STEP={ac:[25,75,150],pc:[100,300,600],di:[50,150,300],hw:[5,15,40]};
 const lev=(n,v)=>!n?0:1+STEP[v].filter(x=>n>x).length;
 const inside=(p,rs)=>{let r=false;for(const g of rs)for(let i=0,j=g.length-1;i<g.length;j=i++){const[a,b]=g[i],[c,d]=g[j];if((a>p.lat)!==(c>p.lat)&&p.lng<(d-b)*(p.lat-a)/(c-a)+b)r=!r}return r};
 const acAt=p=>G.acs.find(a=>p.lat>=a.b[0]&&p.lat<=a.b[2]&&p.lng>=a.b[1]&&p.lng<=a.b[3]&&inside(p,a.g));
-const acOn=a=>(!st.pc||a.pc===+st.pc)&&(!st.ac||a.n===+st.ac);
+const acOn=a=>(!st.pc||a.pc===+st.pc)&&(!st.di||a.di===+st.di)&&(!st.ac||a.n===+st.ac);
 const rad=()=>{const z=map.getZoom();return z<8.6?(st.view==='hw'?3.1:2.5):z<9.4?3.6:z<10.5?4.6:z<12.5?6.2:z<18?7.5:9};
-const whole=()=>st.view==='pc'&&!st.pc;
 let live=new Set,full,fly=0,stopD=()=>{},hwL=[],Poly,Line;
 function boot(){
  // draw every ring even when it is off screen, so nothing is missing while the map flies
@@ -194,6 +201,7 @@ function boot(){
  for(const[w,op]of[[16,.05],[10,.07],[5,.1]])for(const p of G.pcs)new Poly(p.g.map(r=>[r]),o('glow',{color:'#3f6fb0',weight:w,opacity:op,fill:false})).addTo(map);
  G.acs.forEach(a=>{
   a.l=new Poly(a.g.map(r=>[r]),o('area',{color:LINE,weight:.8,fillColor:TINT[0],fillOpacity:1})).addTo(map);const e=a.l.getElement();e.classList.add('in');e.style.animationDelay=Math.round((33-a.c[0])*230)+'ms'});
+ G.dis.forEach(p=>p.l=new Poly(p.g.map(r=>[r]),o('line',{fill:false,color:PCL,weight:1.3,opacity:0})).addTo(map));
  G.pcs.forEach(p=>p.l=new Poly(p.g.map(r=>[r]),o('line',{fill:false,color:PCL,weight:1.3})).addTo(map));
  hwL=G.hw.map(w=>({c:new Line(w.g,o('road',{color:'#fff',weight:5,opacity:0})),l:new Line(w.g,o('road',{color:'#f5b942',weight:1.4,opacity:0}))}));
  hwL.forEach(x=>x.c.addTo(map));hwL.forEach(x=>x.l.addTo(map));
@@ -238,31 +246,31 @@ function zoomTo(z,p){ // zoom in on the last clicked place, or the nearest site,
 function frame(){map.invalidateSize({pan:false});map.setMaxBounds(null);map.setMinZoom(6);const v=cam(full,18),m=map.project(v.c,v.z),k=map.getSize().divideBy(2).add([3,3]);map.setMinZoom(v.z);map.setMaxBounds(L.latLngBounds(map.unproject(m.subtract(k),v.z),map.unproject(m.add(k),v.z)))}
 let hk='';
 function hover(e){
- const a=acAt(e.latlng),tip=$('tip'),pc=a&&whole()?pcBy[a.pc]:null,k=pc?'p'+pc.n:a?'a'+a.n:'';
+ const a=acAt(e.latlng),tip=$('tip'),pc=a&&whole()?regBy(a[rk()]):null,k=pc?rk()+pc.n:a?'a'+a.n:'';
  if(!a){hk='';tip.hidden=true;P.hov.setLatLngs([]);return}
  if(k!==hk||tip.hidden){hk=k;P.hov.setLatLngs((pc||a).g.map(r=>[r]));
-  const h=hwTest(),v=S.filter(s=>typed(s)&&(pc?s.pc===pc.n:s.ac===a.n)&&(!h||near(s)&&s.hw.some(h))),c=cnt(v),l=(n,x)=>n?`<div><i class="dot" style="--c:var(--${x[0]})"></i>${x[1]}<b>${nf(n)}</b></div>`:'';
-  tip.innerHTML=`<strong>${esc(pc?pc.n+' · '+pc.name:a.n+' · '+a.name)}</strong>${pc?'':`<p>PC ${esc(pcBy[a.pc].name)}</p>`}${c.t?l(c.f,TY.F)+l(c.w,TY.W)+l(c.o,TY.O):`<p>No sites${h?' on highways':''}</p>`}${h&&c.t?`<p>${esc(tally(v).filter(x=>h(x.i)).slice(0,5).map(x=>`${x.h.id.includes('no')?'Other roads':x.h.id}: ${x.t}`).join(', '))}</p>`:''}`;tip.hidden=false}
+  const h=hwTest(),v=S.filter(s=>typed(s)&&(pc?s[rk()]===pc.n:s.ac===a.n)&&(!h||near(s)&&s.hw.some(h))),c=cnt(v),l=(n,x)=>n?`<div><i class="dot" style="--c:var(--${x[0]})"></i>${x[1]}<b>${nf(n)}</b></div>`:'';
+  tip.innerHTML=`<strong>${esc(pc?rname(pc):a.n+' · '+a.name)}</strong>${pc?'':`<p>PC ${esc(pcBy[a.pc].name)}</p><p>District ${esc(diBy[a.di].name)}</p>`}${c.t?l(c.f,TY.F)+l(c.w,TY.W)+l(c.o,TY.O):`<p>No sites${h?' on highways':''}</p>`}${h&&c.t?`<p>${esc(tally(v).filter(x=>h(x.i)).slice(0,5).map(x=>`${x.h.id.includes('no')?'Other roads':x.h.id}: ${x.t}`).join(', '))}</p>`:''}`;tip.hidden=false}
  const q=e.containerPoint,s=map.getSize(),w=tip.offsetWidth,t=tip.offsetHeight;tip.style.transform=`translate(${Math.round(q.x+18+w>s.x?q.x-w-14:q.x+18)}px,${Math.round(Math.min(Math.max(6,q.y-t/2),s.y-t-6))}px)`;
 }
 let dn; // a press that slides is not a click, so the map never jumps by accident
 function pick(e){const o=e.originalEvent,a=acAt(e.latlng);foc=e.latlng;if(!a||dn&&Math.hypot(dn.clientX-o.clientX,dn.clientY-o.clientY)>8)return;
- if(whole()||st.view==='pc'&&a.pc!==+st.pc)set({view:'pc',pc:String(a.pc)});else openAc(a)}
+ const v=st.view;if(v==='pc'&&a.pc!==+st.pc)set({view:'pc',pc:String(a.pc)});else if(v==='di'&&a.di!==+st.di)set({view:'di',di:String(a.di)});else openAc(a)}
 function openAc(a){if(+st.ac!==a.n)set(st.view==='hw'?{ac:String(a.n)}:{view:'ac',ac:String(a.n)})}
 function draw(){
- const v=st.view,by=group(V,s=>s.ac),bp=group(V,s=>s.pc),n=(m,k)=>(m.get(k)||[]).length,h=hwTest(),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw),way=sp?new Set([...sp.acs,...V.map(s=>s.ac)]):null,zoomed=!!(st.pc||st.ac);
+ const v=st.view,by=group(V,s=>s.ac),bp=group(V,s=>s[rk()]),n=(m,k)=>(m.get(k)||[]).length,h=hwTest(),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw),way=sp?new Set([...sp.acs,...V.map(s=>s.ac)]):null,zoomed=!!zone();
  live=new Set(tally(S.filter(s=>typed(s)&&placed(s))).map(x=>x.i));
- for(const a of G.acs){const on=acOn(a)&&(!way||way.has(a.n)),k=whole()?lev(n(bp,a.pc),'pc'):lev(n(by,a.n),v==='hw'?'hw':'ac');
+ for(const a of G.acs){const on=acOn(a)&&(!way||way.has(a.n)),k=whole()?lev(n(bp,a[rk()]),rk()):lev(n(by,a.n),v==='hw'?'hw':'ac');
   a.l.setStyle({fillColor:on?TINT[k]:'#fafbfd',color:whole()?'#ffffff':LINE,weight:whole()?.5:zoomed&&on?1.4:.8,opacity:on?1:.55})}
- for(const p of G.pcs)p.l.setStyle({color:PCL,weight:whole()?1.8:1.2,opacity:st.pc&&p.n!==+st.pc?.4:1});
- P.sel.setLatLngs(st.ac?acBy[st.ac].g.map(r=>[r]):st.pc?pcBy[st.pc].g.map(r=>[r]):[]);
+ for(const p of byDi()?G.pcs:G.dis)p.l.setStyle({opacity:0});for(const p of regs())p.l.setStyle({color:PCL,weight:whole()?1.8:1.2,opacity:st[rk()]&&p.n!==+st[rk()]?.4:1});
+ P.sel.setLatLngs(zone()?zone().g.map(r=>[r]):[]);
  G.hw.forEach((w,i)=>{const L_=hwL[i],yes=live.has(i),on=yes&&(!h||h(i)),N=w.k==='N';
   if(v==='hw'){L_.c.setStyle({opacity:on?.95:0,weight:N?6:5});L_.l.setStyle(on?{color:w.chd?'#e5544a':'#f5a91f',weight:N?3.2:2.4,opacity:1}:{color:'#c9d3df',weight:1.1,opacity:sp?.5:.9})}
   else{L_.c.setStyle({opacity:0});L_.l.setStyle({color:w.chd?'#f0958e':'#f7cd83',weight:zoomed?2.4:1.2,opacity:yes?(zoomed?1:whole()?.0:.85):0})}});
  P.flow.setLatLngs(v==='hw'&&(sp||st.hw==='C')?G.hw.filter((w,i)=>live.has(i)&&h(i)).flatMap(w=>w.g):[]);
 }
 function dots(anim=true){
- stopD();P.dots.clearLayers();marks=[];$('fh').hidden=true;if(!st.dots[st.view]&&!(st.view==='pc'&&st.pc))return;
+ stopD();P.dots.clearLayers();marks=[];$('fh').hidden=true;if(!st.dots[st.view]&&!inReg())return;
  const z=map.getZoom(),r=rad(),far=z<9,L0=V.filter(s=>s.lat!=null);atZ=z;
  const mark=(ll,list,open)=>{const s=list[0],m=L.circleMarker(ll,{renderer:R.dots,color:'#fff',weight:far?.6:1.3,fillColor:list.some(x=>x.t==='O')?OC:list.some(x=>x.t==='W')?WC:FC,fillOpacity:.95,radius:.1,bubblingMouseEvents:false});
   m.x=far||open?0:list.length>9?3:list.length>2?1.5:0;m.y=s.lat;m.s0=L.latLng(s.lat,s.lng);m.on('click',e=>{if(map.getZoom()<9)return pick(e);foc=m.s0;pop(list,0,m.getLatLng())});m.addTo(P.dots);marks.push(m)};
@@ -286,25 +294,25 @@ function spread(a,z,D,mark){ // push dots apart until none overlap; a line runs 
 }
 function show(fit){ // recolour, move, then drop the dots in
  const id=++fly,go=()=>{if(id!==fly)return;dots();labels();nav()};if(fit)foc=null;
- map.closePopup();P.off();draw();$('back').hidden=!(st.pc||st.ac||st.hw);$('back').lastChild.textContent=st.view==='hw'?(st.ac||st.pc?'Back to all Punjab':'Back to all highways'):st.view==='pc'?'Back to all PCs':'Back to all ACs';
+ map.closePopup();P.off();draw();$('back').hidden=!(zone()||st.hw);$('back').lastChild.textContent=st.view==='hw'?(zone()?'Back to all Punjab':'Back to all highways'):st.view==='pc'?'Back to all PCs':st.view==='di'?'Back to all districts':'Back to all ACs';
  if(!fit)return go();
- frame();const w=st.view==='hw'&&G.hw.find(h=>h.id===st.hw),g=st.ac?acBy[st.ac].g:st.pc?pcBy[st.pc].g:w?w.g:null,{c,z}=cam(g?L.latLngBounds(g.flat()):full,g?32:18);
+ frame();const w=st.view==='hw'&&G.hw.find(h=>h.id===st.hw),g=zone()?zone().g:w?w.g:null,{c,z}=cam(g?L.latLngBounds(g.flat()):full,g?32:18);
  if(Math.abs(z-map.getZoom())<.01&&map.latLngToContainerPoint(c).distanceTo(map.getSize().divideBy(2))<3)return go();
  P.dots.clearLayers();marks=[];stopD();wipe();
  glide(c,z,go);
 }
 function nav(){const z=map.getZoom(),out=z<=map.getMinZoom()+.01;$('zo').disabled=$('zf').disabled=out;$('zi').disabled=z>=map.getMaxZoom()-.01;$('zs').min=map.getMinZoom();$('zs').max=map.getMaxZoom();$('zs').value=z;$('pad').hidden=out}
 function key(){
- const v=st.view,k=whole()?'pc':v==='hw'?'hw':'ac',s=STEP[k],l=['0','1–'+s[0],s[0]+1+'–'+s[1],s[1]+1+'–'+s[2],s[2]+'+'];
- $('ramp').innerHTML=`<p>${v==='hw'?'Highway sites in each AC':whole()?'Sites in each PC':'Sites in each AC'}</p><div class="rp">${TINT.map((c,i)=>`<span><i style="background:${c}"></i>${l[i]}</span>`).join('')}</div>${v==='hw'?`<div class="hk"><hr style="--c:#f5a91f">With sites <hr style="--c:#e5544a">Chandigarh <hr style="--c:#c9d3df">No sites</div><p>44 means NH 44. SH10 means SH 10.</p>`:''}`;
- $('dt').checked=st.view==='pc'&&st.pc?true:st.dots[v];$('dt').disabled=!!(v==='pc'&&st.pc);
+ const v=st.view,k=whole()?rk():v==='hw'?'hw':'ac',s=STEP[k],l=['0','1–'+s[0],s[0]+1+'–'+s[1],s[1]+1+'–'+s[2],s[2]+'+'];
+ $('ramp').innerHTML=`<p>${v==='hw'?'Highway sites in each AC':whole()?(byDi()?'Sites in each district':'Sites in each PC'):'Sites in each AC'}</p><div class="rp">${TINT.map((c,i)=>`<span><i style="background:${c}"></i>${l[i]}</span>`).join('')}</div>${v==='hw'?`<div class="hk"><hr style="--c:#f5a91f">With sites <hr style="--c:#e5544a">Chandigarh <hr style="--c:#c9d3df">No sites</div><p>44 means NH 44. SH10 means SH 10.</p>`:''}`;
+ $('dt').checked=inReg()||!!st.dots[v];$('dt').disabled=inReg();
 }
 // ---------- names: kept clear of the site dots, each tied to its place by a dot and a line, and movable by hand
-const nick=w=>st.hw===w.id||st.ac||st.pc?w.id:w.k==='N'?w.id.slice(3):w.id.replace(' ','');
+const nick=w=>st.hw===w.id||zone()?w.id:w.k==='N'?w.id.slice(3):w.id.replace(' ','');
 const pen=document.createElement('canvas').getContext('2d'),RING=[...Array(12).keys()].map(i=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
 let moved={},held=false;try{moved=JSON.parse(localStorage.getItem('md-names'))||{}}catch{}
 const keep=()=>{try{localStorage.setItem('md-names',JSON.stringify(moved))}catch{}};
-const here=()=>[st.view,st.pc,st.ac,st.hw,map.getZoom()<=map.getMinZoom()+.01?'full':map.getZoom().toFixed(1)].join('|')+'|';
+const here=()=>[st.view,st.di&&!st.ac?'d'+st.di:st.pc,st.ac,st.hw,map.getZoom()<=map.getMinZoom()+.01?'full':map.getZoom().toFixed(1)].join('|')+'|';
 const wipe=()=>{if(P.names)P.names.innerHTML='<svg width="1" height="1"></svg>'};
 const spots=a=>a.s||(a.s=(()=>{const f=a.g.flat(),y=f.map(p=>p[0]),x=f.map(p=>p[1]),b=[Math.min(...y),Math.min(...x),Math.max(...y),Math.max(...x)],o=[a.c];for(let i=1;i<10;i++)for(let j=1;j<10;j++){const p=[b[0]+(b[2]-b[0])*i/10,b[1]+(b[3]-b[1])*j/10];if(inside({lat:p[0],lng:p[1]},a.g))o.push(p)}return o})());
 function counter(sz,pts){ // how many points lie in any rectangle, from a summed table of 3px cells
@@ -315,11 +323,11 @@ function counter(sz,pts){ // how many points lie in any rectangle, from a summed
 }
 function labels(){
  wipe();if(!map||!map._loaded)return;map.getContainer().classList.toggle('deep',map.getZoom()>13);
- const z=map.getZoom(),v=st.view,h=hwTest(),sz=map.getSize(),f=st.ns?.6+st.ns*.1:0,px=p=>{const q=map.latLngToContainerPoint(p);return[q.x,q.y]},nm=s=>s.replace(' (SC)','').replace('S.A.S. Nagar (Mohali)','Mohali'),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw),by=group(V,s=>s.ac),bp=group(V,s=>s.pc),N=(m,k)=>nf((m.get(k)||[]).length),box=[],mr=map.getContainer().getBoundingClientRect(),off=L.DomUtil.getPosition(map.getPane('mapPane'))||{x:0,y:0},key=here();
+ const z=map.getZoom(),v=st.view,h=hwTest(),sz=map.getSize(),f=st.ns?.6+st.ns*.1:0,px=p=>{const q=map.latLngToContainerPoint(p);return[q.x,q.y]},nm=s=>s.replace(' (SC)','').replace('S.A.S. Nagar (Mohali)','Mohali'),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw),by=group(V,s=>s.ac),bp=group(V,s=>s[rk()]),N=(m,k)=>nf((m.get(k)||[]).length),box=[],mr=map.getContainer().getBoundingClientRect(),off=L.DomUtil.getPosition(map.getPane('mapPane'))||{x:0,y:0},key=here();
  P.names.style.transform=`translate(${-off.x}px,${-off.y}px)`;map.getContainer().style.setProperty('--f',f);
  for(const id of['tabs','back','nav','pad','lg']){const e=$(id);if(e.hidden)continue;const b=e.getBoundingClientRect();box.push([b.left-mr.left-3,b.top-mr.top-3,b.right-mr.left+3,b.bottom-mr.top+3])}
- const seen=st.dots[v]||v==='pc'&&st.pc,sites=counter(sz,seen?marks.map(m=>{const q=map.latLngToContainerPoint(m.getLatLng());return[q.x,q.y]}):[]),lines=[],along={},win=L.bounds([0,0],sz);
- if(v==='hw'||st.pc||st.ac)G.hw.forEach((w,i)=>{if(live.has(i)&&(!h||h(i)))for(const l of w.g){let a=null;for(const p of l){const b=map.latLngToContainerPoint(p),c=a&&L.LineUtil.clipSegment(a,b,win,false);a=b;if(!c)continue;const[s,e]=c,n=Math.ceil(s.distanceTo(e)/4);for(let k=1;k<=n;k++){const q=[s.x+(e.x-s.x)*k/n,s.y+(e.y-s.y)*k/n];lines.push(q);(along[i]=along[i]||[]).push(q)}}}});
+ const seen=st.dots[v]||inReg(),sites=counter(sz,seen?marks.map(m=>{const q=map.latLngToContainerPoint(m.getLatLng());return[q.x,q.y]}):[]),lines=[],along={},win=L.bounds([0,0],sz);
+ if(v==='hw'||zone())G.hw.forEach((w,i)=>{if(live.has(i)&&(!h||h(i)))for(const l of w.g){let a=null;for(const p of l){const b=map.latLngToContainerPoint(p),c=a&&L.LineUtil.clipSegment(a,b,win,false);a=b;if(!c)continue;const[s,e]=c,n=Math.ceil(s.distanceTo(e)/4);for(let k=1;k<=n;k++){const q=[s.x+(e.x-s.x)*k/n,s.y+(e.y-s.y)*k/n];lines.push(q);(along[i]=along[i]||[]).push(q)}}}});
  const roads=counter(sz,lines),R0=rad()+1.5,todo=[],near_=(a,rs,b0)=>rs.flatMap(r=>RING.map(d=>[a[0],a[1],a[0]+d[0]*r*1.25,a[1]+d[1]*r,b0+r*.05]));
  const add=n=>{if(!f&&!n.fix)return;pen.font=`700 ${n.px*(n.fix?1:f)}px Figtree,"Segoe UI",sans-serif`;n.w=Math.max(pen.measureText(n.s).width,n.sub!=null?pen.measureText(n.sub).width:0)+(n.cls.startsWith('hl')?8:4);n.h=n.px*(n.fix?1:f)*(n.sub!=null?2.35:1.35);todo.push(n)};
  // what to name, most important first
@@ -327,22 +335,23 @@ function labels(){
  const inA=(a,rs)=>()=>{const c=px(a.c),o=spots(a).map(p=>{const q=px(p);return[q[0],q[1],q[0],q[1],Math.hypot(q[0]-c[0],q[1]-c[1])*.02]});return[...o,...near_(c,rs,2.5)]};
  const acName=(a,cls,p,sub,rs,soft,opt)=>add({opt,id:'a'+a.n,cls,s:cls==='lb k'?String(a.n):nm(a.name),px:p,sub,at:a.c,list:inA(a,rs),act:soft?null:()=>openAc(a),tt:a.name,soft});
  if(st.ac)acName(acBy[st.ac],'lb s',17,null,[40,70,110]);
- if(whole())G.pcs.forEach(p=>add({id:'p'+p.n,cls:'lb p',s:nm(p.name),sub:N(bp,p.n),px:15,at:p.c,list:inA(p,[50,80]),act:()=>set({view:'pc',pc:String(p.n)}),tt:p.name+' PC'}));
- if(v==='hw'||st.pc||st.ac){const area=st.ac?acBy[st.ac].g:st.pc?pcBy[st.pc].g:null,ok=p=>!area||inside({lat:p[0],lng:p[1]},area),n=i=>V.filter(s=>near(s)&&s.hw.includes(i)).length;
+ if(whole()){const d=byDi(),size=p=>p.z||(p.z=Math.max(...p.g.map(r=>L.latLngBounds(r)).map(b=>(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest()))));[...regs()].sort((a,b)=>d?size(b)-size(a):0).forEach(p=>add({id:(d?'d':'p')+p.n,cls:d?'lb d':'lb p',s:nm(p.name).replace(' (Majitha)',''),sub:N(bp,p.n),px:d?(sz.y<560?11:12):15,di:p.n,at:p.c,list:inA(p,d?sz.x<900?[30,44,60,80,104]:[36,54,76,104,140,180,220]:[50,80]),act:()=>set(d?{view:'di',di:String(p.n)}:{view:'pc',pc:String(p.n)}),tt:p.name+(d?' district':' PC')}))}
+ if(v==='hw'||zone()){const area=zone()?.g||null,ok=p=>!area||inside({lat:p[0],lng:p[1]},area),n=i=>V.filter(s=>near(s)&&s.hw.includes(i)).length;
   [...live].filter(i=>(!h||h(i))&&!G.hw[i].id.includes('no')).sort((a,b)=>(G.hw[b].id===st.hw)-(G.hw[a].id===st.hw)||G.hw[b].chd-G.hw[a].chd||n(b)-n(a)).forEach(i=>{const w=G.hw[i];
    add({id:'h'+w.id,cls:'hl'+(w.chd?' c':''),s:nick(w),px:11,act:()=>set({view:'hw',hw:st.hw===w.id?'':w.id}),tt:w.id,list:()=>{const g=(along[i]||[]).filter((q,k)=>k%4===0&&q[0]>12&&q[1]>12&&q[0]<sz.x-12&&q[1]<sz.y-12&&(!area||ok((e=>[e.lat,e.lng])(map.containerPointToLatLng(q))))),o=[],m=Math.min(16,g.length);for(let k=0;k<m;k++){const a=g[Math.floor((k+.5)*g.length/m)],c=Math.abs(k-m/2)*.06;o.push([a[0],a[1],a[0],a[1],.6+c],...near_(a,[17,26,38,54,72,95],1.2+c))}return o}})})}
  if(sp){const way=new Set([...sp.acs,...V.map(s=>s.ac)]);G.acs.filter(a=>acOn(a)&&way.has(a.n)&&a.n!==+st.ac).sort((a,b)=>(by.get(b.n)||[]).length-(by.get(a.n)||[]).length).forEach(a=>{const k=(by.get(a.n)||[]).length;acName(a,'lb h',12,nf(k),k?[34,50,70,95,125]:[],0,!k)})}
- else{if(st.pc&&!st.ac)G.acs.filter(acOn).forEach(a=>acName(a,'lb',13,N(by,a.n),[34,50,70,95]));
-  if(z>=9)G.acs.filter(a=>!(st.pc&&acOn(a))&&a.n!==+st.ac).forEach(a=>acName(a,'lb t',13,null,[],1))}
- if(v==='ac'&&!st.pc&&z<9)G.acs.map(a=>[a,(by.get(a.n)||[]).length]).sort((a,b)=>b[1]-a[1]).forEach(([a,k])=>acName(a,'lb k',12,null,k>75?[22,32,44,58,74]:[],0,1));
+ else{if(region())G.acs.filter(acOn).forEach(a=>acName(a,'lb',13,N(by,a.n),[34,50,70,95]));
+  if(z>=9)G.acs.filter(a=>!(zone()&&acOn(a))&&a.n!==+st.ac).forEach(a=>acName(a,'lb t',13,null,[],1))}
+ if(v==='ac'&&!zone()&&z<9)G.acs.map(a=>[a,(by.get(a.n)||[]).length]).sort((a,b)=>b[1]-a[1]).forEach(([a,k])=>acName(a,'lb k',12,null,k>75?[22,32,44,58,74]:[],0,1));
  if(z>=10)G.towns.forEach(t=>{if((z>=11||t[3]>40000)&&!G.acs.some(a=>nm(a.name)===t[0]))add({id:'t'+t[0],cls:'lb t',s:t[0],px:13,at:[t[1],t[2]],soft:1,list:()=>{const q=px([t[1],t[2]]);return[[...q,...q,0]]}})});
  // names moved by hand go first, then each remaining name takes the spot that hides the fewest dots
+ const cuts=(b,s)=>{const c=L.LineUtil.clipSegment(L.point(s[0],s[1]),L.point(s[2],s[3]),L.bounds([b[0],b[1]],[b[2],b[3]]),false);return c?1:0},ties=[];map.getContainer().style.setProperty('--dp',(sz.y<560?11:12)+'px');
  const rect=(n,x,y)=>[x-n.w/2-1,y-n.h/2-1,x+n.w/2+1,y+n.h/2+1],hand=n=>moved[key+n.id];
  for(const n of [...todo.filter(hand),...todo.filter(n=>!hand(n))]){let best=null,bc=1e9;const m=hand(n);
   if(m){const a=px(m[0]),p=px(m[1]);if(p[0]<0||p[1]<0||p[0]>sz.x||p[1]>sz.y)continue;best=[...a,...p]}
   else for(const c of n.list()){const b=rect(n,c[2],c[3]);if(c[4]>=bc||b[0]<2||b[1]<2||b[2]>sz.x-2||b[3]>sz.y-2||box.some(k=>b[0]<k[2]&&b[2]>k[0]&&b[1]<k[3]&&b[3]>k[1]))continue;
-   const d=sites(b[0]-R0,b[1]-R0,b[2]+R0,b[3]+R0);if((n.soft||n.opt)&&d)continue;const t=c[4]+d*3+(n.cls==='lb k'?0:roads(...b)*.12);if(t<bc){bc=t;best=c}}
-  if(!best)continue;box.push(rect(n,best[2],best[3]));name(n,best,key)}
+   const d=sites(b[0]-R0,b[1]-R0,b[2]+R0,b[3]+R0),q=n.cls==='lb d'?(ll=>{const a=acAt(ll);return a&&a.di!==n.di?4:0})(map.containerPointToLatLng([c[2],c[3]]))+1.6*(ties.reduce((k,s)=>k+cuts(b,s),0)+box.reduce((k,r)=>k+cuts(r,c),0)):0;if((n.soft||n.opt)&&d)continue;const t=c[4]+q+d*3+(n.cls==='lb k'?0:roads(...b)*.12);if(t<bc){bc=t;best=c}}
+  if(!best||n.cls==='lb d'&&sz.x<900&&bc>4.5&&!hand(n))continue;box.push(rect(n,best[2],best[3]));if(Math.abs(best[2]-best[0])>n.w/2||Math.abs(best[3]-best[1])>n.h/2)ties.push(best);name(n,best,key)}
  $('nr').hidden=!Object.keys(moved).some(k=>k.startsWith(key));
 }
 function name(n,b,key){
@@ -367,7 +376,7 @@ function pop(a,i,at){
  const note=[s.fl===1&&`This GPS point falls in ${s.g&&acBy[s.g]?acBy[s.g].name:'another AC'}.`,s.fl===3&&'The photo was taken more than 500 m from this point.',O&&x[3]&&'Status: '+x[3],O&&x[4]&&'Comment: '+x[4],lock?'':file&&'No photo link in the sheet.'].filter(Boolean);
  d.innerHTML=`${a.length>1?`<div class="pg"><button type="button" aria-label="Previous site">‹</button><span>${i+1} of ${a.length} at this spot</span><button type="button" aria-label="Next site">›</button></div>`:''}
  <h3><i class="dot" style="--c:var(--${TY[s.t][0]})"></i>${O?esc(x[0]):TY[s.t][1]}${s.sr?' '+esc(s.sr):''}</h3><div class="ph">${file?'':'<p class="wn">Loading photo…</p>'}</div>
- ${O&&x[1]?`<p>${esc(x[1])}</p>`:''}<p><b>${ac?'AC '+esc(ac.n+' · '+ac.name):s.fl===4?'Inside Chandigarh':'AC blank in the sheet'}</b></p>${ac?`<p>PC ${esc(ac.pc+' · '+pcBy[ac.pc].name)}</p>`:''}
+ ${O&&x[1]?`<p>${esc(x[1])}</p>`:''}<p><b>${ac?'AC '+esc(ac.n+' · '+ac.name):s.fl===4?'Inside Chandigarh':'AC blank in the sheet'}</b></p>${ac?`<p>PC ${esc(ac.pc+' · '+pcBy[ac.pc].name)}. District ${esc(diBy[ac.di].name)}</p>`:''}
  ${near(s)?`<p>On ${esc(s.hw.map(x=>G.hw[x].name).join(' / '))}</p>`:''}
  <p>Vendor: ${esc(s.ag)}${s.d?`, ${esc(+s.d)} Dec 2026`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):''}</p><p class="wn">${s.lat}, ${s.lng}</p>
  ${note.map(t=>`<p class="wn">${esc(t)}</p>`).join('')}
@@ -382,7 +391,7 @@ function pop(a,i,at){
 // ---------- lists
 function noFlex(full){const own=st.vn&&S.some(s=>s.t==='F'&&s.ag===st.vn)?s=>s.ag===st.vn:()=>true,say=own({ag:null})?'No flex installed on these highways':`No flex by ${esc(st.vn)} on these highways`; // highways crossing the chosen area with no flex in it
  const fl=new Set(tally(S.filter(s=>s.t==='F'&&placed(s)&&own(s))).map(x=>x.i)),wl=new Map(tally(S.filter(s=>s.t!=='F'&&placed(s)&&own(s))).map(x=>[x.i,x])),A=G.acs.filter(acOn).map(a=>a.n);
- const z=G.hw.map((h,i)=>({h,i})).filter(({h,i})=>!fl.has(i)&&!h.id.includes('no')&&(!st.pc&&!st.ac||h.acs.some(n=>A.includes(n))));
+ const z=G.hw.map((h,i)=>({h,i})).filter(({h,i})=>!fl.has(i)&&!h.id.includes('no')&&(!zone()||h.acs.some(n=>A.includes(n))));
  if(full&&z.length){const g=k=>z.filter(x=>x.h.k===k).map(({h,i})=>`<p><b>${h.id}</b>${tagC(h)} ${esc(h.r.join(' → '))}${wl.has(i)?` (has ${split(wl.get(i))})`:''}</p>`).join(''),n=g('N'),s=g('S');return`<h2>${say}</h2>${n?`<h3>National highways</h3><div class="nl">${n}</div>`:''}${s?`<h3>State highways</h3><div class="nl">${s}</div>`:''}`}
  const f=k=>z.filter(x=>x.h.k===k).map(({h,i})=>`${h.id}${h.chd?' <span class="tag" style="margin:0">Chandigarh</span>':''}${wl.has(i)?` (has ${split(wl.get(i))})`:''}`).join(', ');
  const n=f('N'),s=f('S');
@@ -396,14 +405,14 @@ function side(){
  const v=st.view,a=[...group(V.filter(s=>s.ac),s=>s.ac)].map(([k,x])=>[acBy[k],cnt(x)]).sort((x,y)=>y[1].t-x[1].t),h=tally(V),c=cnt(V),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw);
  const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=`<div class="no">${noFlex()}</div>`;
  const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${st.ty==='a'?'sites':TY[st.ty][1]}${st.vn?' by '+esc(st.vn):''} here yet.</p>`,vl=vendors(),vn=vl.length?`<details class="vs"${st.vo?' open':''}><summary>Sites by vendor (${vl.length})</summary>${vl.map(([k,x])=>rowB(k,x,vl[0][1].t,vat(k))).join('')}</details>`:'';
- let o;
+ let o;const R=region()&&region().name+(byDi()?' district':' PC');
  if(sp){const by=group(V,s=>s.ac),l=sp.acs.map(n=>acBy[n]).filter(acOn),z=l.filter(x=>!by.has(x.n)).length,mx=a.length?a[0][1].t:1;
   o=head(sp.name,`${pl(c.t,'site')}${c.t?': '+split(c):''}`)+(sp.r?`<dl class="ft"><dt>Route in Punjab</dt><dd>${esc(sp.r.join(' → '))}</dd>${sp.f?`<dt>Whole highway</dt><dd>${esc(sp.f)}</dd>`:''}<dt>Length in Punjab</dt><dd>about ${nf(sp.km)} km${sp.chd===2?', including Chandigarh':''}</dd><dt>ACs on the route</dt><dd>${l.length}, of which ${z} ${z===1?'has':'have'} no sites</dd></dl>`:'<p>State roads that carry no number in the road data.</p>')
    +`<h2>AC by AC along the road</h2><div class="rt">${l.map(x=>{const k=cnt(by.get(x.n)||[]);return`<button type="button" class="${k.t?'':'z'}" data-ac="${x.n}" title="${esc(x.name)}: ${k.t?split(k):'no sites'}"><b>${esc(x.name)}</b><span>${k.t?nf(k.t):'No sites'}</span>${k.t?bar(k,mx):''}</button>`}).join('')}</div>`}
- else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+hws('Highways with sites')+no;
- else if(v==='hw')o=(st.pc?head(pcBy[st.pc].name+' PC',pl(c.t,'site')+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
- else if(v==='pc'&&!st.pc){const p=G.pcs.map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),cv:new Set(V.filter(s=>s.pc===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>Sites by PC</h2>${p.map(x=>rowB(x.p.n+' · '+x.p.name,x,p[0].t||1,`data-pc="${x.p.n}"`)).join('')}`+no}
- else o=(st.pc?head(pcBy[st.pc].name+' PC',`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
+ else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name+'. District '+diBy[st.di].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+hws('Highways with sites')+no;
+ else if(v==='hw')o=(R?head(R,pl(c.t,'site')+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
+ else if(whole()){const K=rk(),p=regs().map(p=>({p,...cnt(V.filter(s=>s[K]===p.n)),cv:new Set(V.filter(s=>s[K]===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>Sites by ${K==='di'?'district':'PC'} (${p.length})</h2>${p.map(x=>rowB(rname(x.p),x,p[0].t||1,`data-${K}="${x.p.n}"`)).join('')}`+no}
+ else o=(R?head(R,`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o+vn;$('side').scrollTop=0;
 }
 function analysis(){
@@ -411,18 +420,20 @@ function analysis(){
  $('bh').innerHTML=hs.length?hs.map(x=>rowB(x.h.name,x,hs[0].t,`data-hw="${esc(x.h.id)}" data-go="1"`,'',tagC(x.h),x.h.r?`${x.h.r.join(' → ')}. About ${nf(x.h.km)} km, ${new Set(x.a.map(s=>s.ac).filter(Boolean)).size} of ${x.h.acs.filter(n=>acOn(acBy[n])).length} ACs have sites.${x.h.f?' Whole highway: '+x.h.f+'.':''}`:'')).join(''):'<p>No sites on a highway in this selection.</p>';
  $('nf').innerHTML=noFlex(true);
  $('cc').innerHTML=G.hw.map((h,i)=>({h,...(hs.find(x=>x.i===i)||{f:0,w:0,o:0,t:0,a:[]})})).filter(x=>x.h.chd).sort((a,b)=>b.h.chd-a.h.chd||b.t-a.t).map(x=>`<div><b>${x.h.id}: ${x.t?pl(x.t,'site'):'no sites'}</b>${x.t?`<span>${split(x)}</span><span>${esc([...new Set(x.a.map(s=>acBy[s.ac]?.name).filter(Boolean))].join(', '))}</span>`:''}</div>`).join('');
- const ps=G.pcs.filter(p=>!st.pc||p.n===+st.pc).map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),of:A.filter(a=>a.pc===p.n).length,cv:A.filter(a=>a.pc===p.n&&by.has(a.n)).length})).sort((a,b)=>b.t-a.t),mp=ps[0]?.t||1;
+ const ps=G.pcs.filter(p=>A.some(a=>a.pc===p.n)).map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),of:A.filter(a=>a.pc===p.n).length,cv:A.filter(a=>a.pc===p.n&&by.has(a.n)).length})).sort((a,b)=>b.t-a.t),mp=ps[0]?.t||1;
  $('bp').innerHTML=ps.map(p=>rowB(p.p.n+' · '+p.p.name,p,mp,`data-pc="${p.p.n}" data-go="1"`,` in ${p.cv} of ${p.of} ACs`)).join('');
+ const ds=G.dis.filter(p=>A.some(a=>a.di===p.n)).map(p=>{const m=A.filter(a=>a.di===p.n);return{p,...cnt(V.filter(s=>s.di===p.n)),of:m.length,cv:m.filter(a=>by.has(a.n)).length}}).sort((a,b)=>b.t-a.t);$('bi').innerHTML=ds.map(x=>rowB(x.p.name,x,ds[0].t||1,`data-di="${x.p.n}" data-go="1"`,` in ${x.cv} of ${pl(x.of,'AC')}`)).join('');
  const dy=['14','15','16','17','18','19','20','21','22','23'].map(d=>[d,cnt(V.filter(s=>s.d===d))]),md=Math.max(1,...dy.map(d=>d[1].t));$('bd').innerHTML=dy.map(([d,k])=>rowB(d+' Dec',k,md)).join('');
  const ag=vendors();$('bg').innerHTML=ag.map(([d,k,n])=>rowB(d,k,ag[0][1].t,vat(d),n?` in ${pl(n,'AC')}`:'')).join('');
- const q=$('q').value.trim().toLowerCase(),rows=A.map(a=>{const v=by.get(a.n)||[];return{n:a.n,name:a.name,pc:pcBy[a.pc].name,...cnt(v),h:v.filter(near).length}}).filter(r=>!q||(r.n+' '+r.name+' '+r.pc).toLowerCase().includes(q)).sort((x,y)=>(typeof x[st.sort]==='string'?x[st.sort].localeCompare(y[st.sort]):x[st.sort]-y[st.sort])*st.dir||x.n-y.n);
- $('ta').innerHTML=`<thead><tr>${[['n','AC'],['pc','PC'],['f','Flex'],['w','Wall painting'],['o','OOH'],['t','Total'],['h','On highways']].map(([k,l])=>`<th scope="col" ${st.sort===k?`aria-sort="${st.dir<0?'descending':'ascending'}"`:''}><button type="button" data-s="${k}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><button type="button" data-ac="${r.n}" data-go="1">${r.n} · ${esc(r.name)}</button></td><td>${esc(r.pc)}</td><td data-l="Flex">${r.f}</td><td data-l="Wall">${r.w}</td><td data-l="OOH">${r.o}</td><td data-l="Total"><b>${r.t}</b></td><td data-l="Highway">${r.h}</td></tr>`).join('')||'<tr><td>No AC matches that search.</td></tr>'}</tbody>`;
+ const q=$('q').value.trim().toLowerCase(),rows=A.map(a=>{const v=by.get(a.n)||[];return{n:a.n,name:a.name,pc:pcBy[a.pc].name,di:diBy[a.di].name,...cnt(v),h:v.filter(near).length}}).filter(r=>!q||(r.n+' '+r.name+' '+r.pc+' '+r.di).toLowerCase().includes(q)).sort((x,y)=>(typeof x[st.sort]==='string'?x[st.sort].localeCompare(y[st.sort]):x[st.sort]-y[st.sort])*st.dir||x.n-y.n);
+ $('ta').innerHTML=`<thead><tr>${[['n','AC'],['pc','PC'],['di','District'],['f','Flex'],['w','Wall painting'],['o','OOH'],['t','Total'],['h','On highways']].map(([k,l])=>`<th scope="col" ${st.sort===k?`aria-sort="${st.dir<0?'descending':'ascending'}"`:''}><button type="button" data-s="${k}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><button type="button" data-ac="${r.n}" data-go="1">${r.n} · ${esc(r.name)}</button></td><td>${esc(r.pc)}</td><td>${esc(r.di)}</td><td data-l="Flex">${r.f}</td><td data-l="Wall">${r.w}</td><td data-l="OOH">${r.o}</td><td data-l="Total"><b>${r.t}</b></td><td data-l="Highway">${r.h}</td></tr>`).join('')||'<tr><td>No AC matches that search.</td></tr>'}</tbody>`;
  $('nh').textContent=zero.length?`${pl(zero.length,'AC')} with no sites`:'Every AC here has sites';
  $('nz').innerHTML=G.pcs.map(p=>[p,zero.filter(a=>a.pc===p.n)]).filter(x=>x[1].length).map(([p,z])=>`<p><b>${esc(p.name)} PC (${z.length})</b><br>${z.map(a=>esc(a.name.replace(' (SC)',''))).join(', ')}</p>`).join('');
 }
 function notes(){
  const F=S.filter(s=>s.t==='F'),W=S.filter(s=>s.t==='W'),m=group(F.filter(s=>s.sr),s=>[s.sr+'|'+s.ag+'|'+s.lat+'|'+s.lng]),rep=[...m.values()].reduce((n,a)=>n+a.length-1,0),spot=[...group(F.filter(s=>s.lat!=null),s=>s.lat+','+s.lng).values()].sort((a,b)=>b.length-a.length),off=S.filter(s=>s.fl===1);
- $('ck').innerHTML=[`Dots are placed at the latitude and longitude in the sheet. For flex and wall painting, counts use the AC and PC in the sheet. The OOH sheet often gives a city or district instead, so OOH uses the AC and PC its GPS point falls in.`,
+ $('ck').innerHTML=[`Districts are the 36 in the Parvasi 2027 list, not the state government’s administrative districts.`,
+ `Dots are placed at the latitude and longitude in the sheet. For flex and wall painting, counts use the AC and PC in the sheet. The OOH sheet often gives a city or district instead, so OOH uses the AC and PC its GPS point falls in.`,
  `${rep} flex rows repeat an earlier row's serial number, agency and location. They are counted, but may be duplicates.`,
  `${spot[0].length} flex rows share one GPS point and ${spot[1].length} share another. A larger dot means several rows at one point.`,
  `${off.length} wall paintings have a GPS point in a different AC from the one in the sheet: ${[...group(off,s=>s.ac+'>'+s.g)].map(([k,v])=>{const[x,y]=k.split('>');return`${v.length} listed in ${acBy[x].name} are in ${acBy[y]?.name||'another AC'}`}).join(', and ')}.`,
@@ -437,27 +448,28 @@ $('ty').onclick=e=>{const b=e.target.closest('button');if(b&&ready)set({ty:b.dat
 $('pc').onchange=e=>{const v=e.target.value;set(v==='all'?{view:'pc',pc:'',ac:''}:{view:st.view==='hw'?'hw':'pc',pc:v,ac:''})};
 $('ac').onchange=e=>{const v=e.target.value;set(v==='all'?{view:'ac',pc:'',ac:''}:{view:st.view==='hw'?'hw':'ac',ac:v})};
 $('hw').onchange=e=>{const v=e.target.value;set({view:'hw',hw:v==='all'?'':v})};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&ready)set({view:b.dataset.view,pc:'',ac:'',hw:''})};
-$('back').onclick=()=>set(st.view==='hw'&&!(st.ac||st.pc)?{hw:''}:{pc:'',ac:''});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&ready)set({view:b.dataset.view,pc:'',di:'',ac:'',hw:''})};
+$('di').onchange=e=>{const v=e.target.value;set(v==='all'?{view:'di',pc:'',di:'',ac:''}:{view:st.view==='hw'?'hw':'di',di:v,pc:'',ac:''})};
+$('back').onclick=()=>set(st.view==='hw'&&!zone()?{hw:''}:{pc:'',di:'',ac:''});
 const step=()=>map.getZoom()<11?1:1.5;$('zi').onclick=()=>zoomTo(map.getZoom()+step());$('zo').onclick=()=>zoomTo(map.getZoom()-step());let zt;$('zs').oninput=e=>{clearTimeout(zt);const v=+e.target.value;zt=setTimeout(()=>zoomTo(v),120)};
 $('zf').onclick=home;
 $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[x,y]=b.dataset.m.split(','),s=map.getSize();map.panBy([x*s.x*.35,y*s.y*.35])};
 $('ns').oninput=e=>{st.ns=+e.target.value;labels();try{localStorage.setItem('md-ns',st.ns)}catch{}};
 $('nr').onclick=()=>{const k=here();for(const i in moved)if(i.startsWith(k))delete moved[i];keep();labels()};
 $('dt').onchange=e=>{st.dots[st.view]=e.target.checked;dots();labels()};
-$('rs').onclick=()=>{$('q').value='';set({ty:'a',vn:'',view:'ac',pc:'',ac:'',hw:''})};
+$('rs').onclick=()=>{$('q').value='';set({ty:'a',vn:'',view:'ac',pc:'',di:'',ac:'',hw:''})};
 $('vn').onchange=e=>set({vn:e.target.value},false);
 $('side').addEventListener('toggle',e=>{if(e.target.className==='vs')st.vo=e.target.open},true);
 $('q').oninput=()=>analysis();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-pc],[data-hw],[data-s],[data-vn]');if(!b||!ready)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-di],[data-pc],[data-hw],[data-s],[data-vn]');if(!b||!ready)return;const d=b.dataset;
  if(d.vn){const inPanel=b.closest('#side');set({vn:st.vn===d.vn?'':d.vn},false);if(inPanel)$('side').querySelector('.vs')?.scrollIntoView({block:'nearest'});return}
- if(d.s){st.dir=st.sort===d.s?-st.dir:(d.s==='n'||d.s==='pc'?1:-1);st.sort=d.s;analysis();return}
- const p=d.ac?{view:st.view==='hw'&&!d.go?'hw':'ac',ac:d.ac}:d.pc?{view:'pc',pc:d.pc,ac:''}:{view:'hw',hw:st.hw===d.hw&&!d.go?'':d.hw};if(d.go)location.hash='map';set(p)});
+ if(d.s){st.dir=st.sort===d.s?-st.dir:(d.s==='n'||d.s==='pc'||d.s==='di'?1:-1);st.sort=d.s;analysis();return}
+ const p=d.ac?{view:st.view==='hw'&&!d.go?'hw':'ac',ac:d.ac}:d.pc?{view:'pc',pc:d.pc,ac:''}:d.di?{view:'di',di:d.di,pc:'',ac:''}:{view:'hw',hw:st.hw===d.hw&&!d.go?'':d.hw};if(d.go)location.hash='map';set(p)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map&&!$('vm').hidden)show(true)},200)});
 async function start(saved){
  try{const D=window.DATA||{};[G,S,RD]=await Promise.all([D.geo||get('geo.json'),D.sites||get('sites.json'),D.roads||get('roads.json').catch(()=>[])])}catch(e){$('load').textContent='The map data did not load. Check the connection and reload the page.';return}
- G.acs.forEach(a=>acBy[a.n]=a);G.pcs.forEach(p=>pcBy[p.n]=p);
- S=S.map(r=>({t:r[0],no:r[1],ac:r[2],pc:r[2]?acBy[r[2]].pc:null,ag:r[3],sr:r[4],d:r[5],tm:r[6],lat:r[7],lng:r[8],hw:r[9],dist:r[10],fl:r[11],g:r[12],u:r[13],x:r[14]}));
+ G.acs.forEach(a=>acBy[a.n]=a);G.pcs.forEach(p=>pcBy[p.n]=p);G.dis.forEach(p=>diBy[p.n]=p);
+ S=S.map(r=>({t:r[0],no:r[1],ac:r[2],pc:r[2]?acBy[r[2]].pc:null,di:r[2]?acBy[r[2]].di:null,ag:r[3],sr:r[4],d:r[5],tm:r[6],lat:r[7],lng:r[8],hw:r[9],dist:r[10],fl:r[11],g:r[12],u:r[13],x:r[14]}));
  if(saved?.st)for(const k in st)if(k in saved.st)st[k]=saved.st[k];
  ready=true;$('load').hidden=true;if(innerWidth<900)$('lg').open=false;$('lg').ontoggle=()=>labels();try{const n=localStorage.getItem('md-ns');if(n!==null&&!saved)st.ns=Math.min(10,Math.max(0,+n||0))}catch{}$('ns').value=st.ns;$('vm').hidden=false;boot();notes();$('vm').hidden=true;set({});view();
 }
