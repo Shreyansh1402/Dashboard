@@ -23,6 +23,7 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | `sites.json` | One row per flex, wall painting and OOH site |
 | `geo.json` | AC and PC boundaries, highways and towns |
 | `dwp.json` | Visited DWP (digital wall painting) sites with their photo links. Loaded only when DWP is chosen |
+| `progress.json` | Work done and planned per vendor. The Observations text is worked out from this and the site files |
 | `roads.json` | Local roads shown when zoomed in |
 
 Every site with a photo links to it. Caretaker wall painting photos are in Google Drive.
