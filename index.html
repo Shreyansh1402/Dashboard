@@ -34,6 +34,7 @@ nav{display:flex;gap:4px}nav a{min-height:44px;padding:9px 18px;border-radius:6p
 <label>PC<select id="pc"></select></label>
 <label>AC<select id="ac"></select></label>
 <label>Highway<select id="hw"></select></label>
+<label>Vendor<select id="vn"></select></label>
 <button type="button" id="rs">Reset</button>
 </div>
 <div id="kp"></div>
@@ -66,7 +67,7 @@ aside{border-left:1px solid var(--line);padding:16px 18px;overflow:auto}aside h2
 #names{position:absolute;left:0;top:0;width:0;height:0}#names>svg{position:absolute;left:0;top:0;pointer-events:none}.nm{position:absolute;left:0;top:0;width:0;height:0}.nm span{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.nm span::before{content:"";position:absolute;inset:-5px -6px}.nm.t span{pointer-events:none}.nm span:hover{z-index:2}.nm.on{z-index:9}.nm.on span{cursor:grabbing;filter:drop-shadow(0 2px 5px rgba(20,50,100,.35))}
 #names line{stroke:#7d95b3;stroke-width:1.2}#names circle{fill:#7d95b3;stroke:#fff;stroke-width:1}#names .hl line{stroke:#c98500}#names .hl circle{fill:#c98500}#names .c line,#names .cg line{stroke:#d2463c}#names .c circle,#names .cg circle{fill:#d2463c}
 .hl span{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #f5a91f;border-radius:4px;padding:0 3px;font:700 calc(11px*var(--f,1))/1.3 Figtree,"Segoe UI",sans-serif;color:#33475f;white-space:nowrap}.hl.c span{border-color:#e5544a;color:#d2463c}
-aside h2.hd{font-size:21px}.row small{grid-column:1/-1;font-size:14px;color:var(--mut);line-height:1.35;margin-top:-1px}
+aside h2.hd{font-size:21px}.vs{margin-top:0}.vs+h2{margin-top:20px}aside .hd~.vs{margin-top:16px}.vs summary{cursor:pointer;font-size:17px;font-weight:700;line-height:1.25;margin-bottom:4px}.row[aria-pressed=true]{background:#e4eefc;box-shadow:-8px 0 0 #e4eefc,8px 0 0 #e4eefc}.row[aria-pressed=true] b{color:var(--deep)}.row small{grid-column:1/-1;font-size:14px;color:var(--mut);line-height:1.35;margin-top:-1px}
 .ft{margin:12px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px}.ft dt{font-size:14px;color:var(--mut)}.ft dd{margin:0 0 8px;font-size:15px}.ft dd:last-child{margin:0}
 .rt{margin-top:6px}.rt button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:6px 0 8px 24px;position:relative;min-height:38px}.rt b{font-weight:600}.rt button:hover b{color:var(--blue)}.rt button::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:3px;background:#f5b942}.rt button:first-child::before{top:14px}.rt button:last-child::before{bottom:calc(100% - 20px)}.rt button::after{content:"";position:absolute;left:1px;top:11px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--blue)}.rt .z{color:var(--mut)}.rt .z b{font-weight:400}.rt .z::after{border-color:#b4c0ce}
 #lg input[type=range]{width:100%;height:28px;margin:0}#lg .ns{display:block}#nr{border:1px solid var(--line);background:#fff;border-radius:6px;min-height:34px;padding:0 10px;margin-top:4px;cursor:pointer;font-weight:600;color:var(--deep)}.nl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 28px;margin-top:8px}#nf .nl b{color:var(--ink);font-size:16px;display:inline}#nf .nl p{margin:0}#nf h3{font-size:15px;color:var(--mut);margin:12px 0 0;font-weight:600}
@@ -101,7 +102,7 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 <section class="w" id="nf"></section>
 <section class="w"><h2 style="color:var(--chd)">Highways passing Chandigarh</h2><p class="sub">NH 5 runs through Chandigarh. NH 7, NH 152 and SH 12A pass within 2 km of its boundary. They are red on the Highway map.</p><div id="cc"></div></section>
 <section><h2>Sites by PC</h2><div class="key"><span><i class="dot" style="--c:var(--flex)"></i>Flex</span><span><i class="dot" style="--c:var(--wall)"></i>Wall painting</span><span><i class="dot" style="--c:var(--ooh)"></i>OOH</span></div><div class="hb" id="bp"></div></section>
-<section><h2>Sites by date</h2><p class="sub">Flex and wall painting by submission date, OOH by first photo.</p><div class="hb" id="bd"></div><h2 style="margin-top:22px">Sites by agency or vendor</h2><div class="hb" id="bg"></div></section>
+<section><h2>Sites by date</h2><p class="sub">Flex and wall painting by submission date, OOH by first photo.</p><div class="hb" id="bd"></div><h2 style="margin-top:22px">Sites by vendor</h2><div class="hb" id="bg"></div></section>
 <section class="w"><h2>Sites by AC</h2><input id="q" type="search" placeholder="Search AC or PC" aria-label="Search AC or PC"><div class="scroll"><table class="stack" id="ta"></table></div></section>
 <section class="w"><h2 id="nh"></h2><div id="nz"></div></section>
 <section class="w"><h2>Data notes</h2><ul id="ck"></ul></section>
@@ -111,16 +112,16 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>n.toLocaleString('en-IN');
 const pl=(n,w)=>nf(n)+' '+w+(n===1?'':'s'),NEAR=100; // metres from the road line that count as "on" a highway
-const st={ty:'a',view:'ac',ns:4,dots:{ac:true,pc:false,hw:true},pc:'',ac:'',hw:'',sort:'t',dir:-1};
+const st={ty:'a',vn:'',vo:true,view:'ac',ns:4,dots:{ac:true,pc:false,hw:true},pc:'',ac:'',hw:'',sort:'t',dir:-1};
 const PHOTO='https://varpb-publicity-monitoring-62539689633.us-central1.run.app/api/vendor-portals/';
 // a copy without the vendor portal keys has {key} in its links; the team link carries the keys after #photos= and this browser remembers them
 let KEYS=[];try{const m=location.hash.match(/^#photos=([\w-]+)\.([\w-]+)$/);if(m){localStorage.setItem('md-keys',JSON.stringify([m[1],m[2]]));history.replaceState(null,'',location.pathname+location.search);KEYS=[m[1],m[2]]}else KEYS=JSON.parse(localStorage.getItem('md-keys'))||[]}catch{}
-function photo(s){if(s.u[0]==='@')return{};if(s.t==='O')return{url:G.oohUrl+s.u,img:G.oohUrl+s.u};const f=s.t==='F',b=(f?G.flexUrl:G.wallUrl).replace('{key}',KEYS[f?0:1]||'{key}'),k=b.match(/\/(?:vendor|wall)\/([^/]+)\//)[1];return k==='{key}'?{lock:1}:{url:b+s.u,img:PHOTO+k+'/submissions/'+(f?'PB-':'PW-')+s.u+'/vendor-captures/1/photo'}}
+function photo(s){if(s.u[0]==='@')return{};if(s.u[0]==='~')return{url:'https://drive.google.com/file/d/'+s.u.slice(1)+'/view',img:'https://drive.google.com/thumbnail?id='+s.u.slice(1)+'&sz=w1000'};if(s.t==='O')return{url:G.oohUrl+s.u,img:G.oohUrl+s.u};const f=s.t==='F',b=(f?G.flexUrl:G.wallUrl).replace('{key}',KEYS[f?0:1]||'{key}'),k=b.match(/\/(?:vendor|wall)\/([^/]+)\//)[1];return k==='{key}'?{lock:1}:{url:b+s.u,img:PHOTO+k+'/submissions/'+(f?'PB-':'PW-')+s.u+'/vendor-captures/1/photo'}}
 const FC='#1a66d9',WC='#188038',OC='#b5179e';
 let G,S,RD=[],acBy={},pcBy={},V=[],map,P={},R={},marks=[],ready=false;
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r.json()};
 const near=s=>s.hw.length&&s.dist<=NEAR;
-const typed=s=>st.ty==='a'||s.t===st.ty,placed=s=>(!st.pc||s.pc===+st.pc)&&(!st.ac||s.ac===+st.ac);
+const kind=s=>st.ty==='a'||s.t===st.ty,typed=s=>kind(s)&&(!st.vn||s.ag===st.vn),placed=s=>(!st.pc||s.pc===+st.pc)&&(!st.ac||s.ac===+st.ac);
 const cnt=a=>{const c={f:0,w:0,o:0,t:a.length};for(const s of a)c[s.t.toLowerCase()]++;return c};
 const split=c=>[c.f&&nf(c.f)+' flex',c.w&&nf(c.w)+' wall painting',c.o&&nf(c.o)+' OOH'].filter(Boolean).join(', ');
 const TY={F:['flex','Flex'],W:['wall','Wall painting'],O:['ooh','OOH']};
@@ -142,11 +143,13 @@ function opts(){
  const g=(l,f)=>{const v=hs.filter(f);return v.length?`<optgroup label="${l}">${v.map(x=>o(x.h.id,`${x.h.name} (${x.t})`)).join('')}</optgroup>`:''};
  $('hw').innerHTML=ph('Select highway')+o('all','All highways')+[['N','All national highways'],['S','All state highways'],['C','All Chandigarh highways']].filter(([k])=>hs.some(K[k])).map(([k,t])=>o(k,t)).join('')+g('Chandigarh',x=>x.h.chd)+g('National highways',x=>x.h.k==='N'&&!x.h.chd)+g('State highways',x=>x.h.k==='S'&&!x.h.chd);
  $('pc').value=st.pc||(st.view==='pc'?'all':'');$('ac').value=st.ac||(st.view==='ac'&&!st.pc?'all':'');$('hw').value=st.hw||(st.view==='hw'?'all':'');
+ $('vn').innerHTML=o('','All vendors')+vendors(true).map(([k,c])=>o(k,`${k} (${nf(c.t)})`)).join('');$('vn').value=st.vn;
  document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.ty));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
 }
 function set(p,fit=true){
  Object.assign(st,p);
+ if(st.vn&&!S.some(s=>s.ag===st.vn&&kind(s)))st.vn='';
  if(st.view!=='hw')st.hw='';
  if('ac'in p&&st.ac)st.pc=String(acBy[st.ac].pc);
  if('pc'in p&&!('ac'in p)&&st.ac&&(!st.pc||acBy[st.ac].pc!==+st.pc))st.ac='';
@@ -363,7 +366,7 @@ function pop(a,i,at){
  <h3><i class="dot" style="--c:var(--${TY[s.t][0]})"></i>${O?esc(x[0]):TY[s.t][1]}${s.sr?' '+esc(s.sr):''}</h3><div class="ph">${file?'':'<p class="wn">Loading photo…</p>'}</div>
  ${O&&x[1]?`<p>${esc(x[1])}</p>`:''}<p><b>${ac?'AC '+esc(ac.n+' · '+ac.name):s.fl===4?'Inside Chandigarh':'AC blank in the sheet'}</b></p>${ac?`<p>PC ${esc(ac.pc+' · '+pcBy[ac.pc].name)}</p>`:''}
  ${near(s)?`<p>On ${esc(s.hw.map(x=>G.hw[x].name).join(' / '))}</p>`:''}
- <p>${esc(s.ag)}${s.d?`, ${esc(+s.d)} Dec 2026`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):''}</p><p class="wn">${s.lat}, ${s.lng}</p>
+ <p>Vendor: ${esc(s.ag)}${s.d?`, ${esc(+s.d)} Dec 2026`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):''}</p><p class="wn">${s.lat}, ${s.lng}</p>
  ${note.map(t=>`<p class="wn">${esc(t)}</p>`).join('')}
  <div class="a">${file?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(url)}">Open photo</a>`}<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}">Google Maps</a>${map.getZoom()<17.5?'<button type="button" class="btn zh">Zoom to site</button>':''}</div>`;
  const zh=d.querySelector('.zh');if(zh)zh.onclick=()=>{foc=L.latLng(s.lat,s.lng);map.closePopup();glide(foc,19)};
@@ -372,27 +375,30 @@ function pop(a,i,at){
  P.pop=L.popup({maxWidth:300,minWidth:250}).setLatLng(at).setContent(d).openOn(map);
 }
 // ---------- lists
-function noFlex(full){ // highways crossing the chosen area with no flex in it
- const fl=new Set(tally(S.filter(s=>s.t==='F'&&placed(s))).map(x=>x.i)),wl=new Map(tally(S.filter(s=>s.t!=='F'&&placed(s))).map(x=>[x.i,x])),A=G.acs.filter(acOn).map(a=>a.n);
+function noFlex(full){const own=st.vn&&S.some(s=>s.t==='F'&&s.ag===st.vn)?s=>s.ag===st.vn:()=>true,say=own({ag:null})?'No flex installed on these highways':`No flex by ${esc(st.vn)} on these highways`; // highways crossing the chosen area with no flex in it
+ const fl=new Set(tally(S.filter(s=>s.t==='F'&&placed(s)&&own(s))).map(x=>x.i)),wl=new Map(tally(S.filter(s=>s.t!=='F'&&placed(s)&&own(s))).map(x=>[x.i,x])),A=G.acs.filter(acOn).map(a=>a.n);
  const z=G.hw.map((h,i)=>({h,i})).filter(({h,i})=>!fl.has(i)&&!h.id.includes('no')&&(!st.pc&&!st.ac||h.acs.some(n=>A.includes(n))));
- if(full&&z.length){const g=k=>z.filter(x=>x.h.k===k).map(({h,i})=>`<p><b>${h.id}</b>${tagC(h)} ${esc(h.r.join(' → '))}${wl.has(i)?` (has ${split(wl.get(i))})`:''}</p>`).join(''),n=g('N'),s=g('S');return`<h2>No flex installed on these highways</h2>${n?`<h3>National highways</h3><div class="nl">${n}</div>`:''}${s?`<h3>State highways</h3><div class="nl">${s}</div>`:''}`}
+ if(full&&z.length){const g=k=>z.filter(x=>x.h.k===k).map(({h,i})=>`<p><b>${h.id}</b>${tagC(h)} ${esc(h.r.join(' → '))}${wl.has(i)?` (has ${split(wl.get(i))})`:''}</p>`).join(''),n=g('N'),s=g('S');return`<h2>${say}</h2>${n?`<h3>National highways</h3><div class="nl">${n}</div>`:''}${s?`<h3>State highways</h3><div class="nl">${s}</div>`:''}`}
  const f=k=>z.filter(x=>x.h.k===k).map(({h,i})=>`${h.id}${h.chd?' <span class="tag" style="margin:0">Chandigarh</span>':''}${wl.has(i)?` (has ${split(wl.get(i))})`:''}`).join(', ');
  const n=f('N'),s=f('S');
- return n||s?`<h2>No flex installed on these highways</h2>${n?`<p><b>National highways</b>${n}</p>`:''}${s?`<p><b>State highways</b>${s}</p>`:''}`:'<h2>Flex on every highway here</h2><p>Each numbered highway in this area has at least one flex.</p>';
+ return n||s?`<h2>${say}</h2>${n?`<p><b>National highways</b>${n}</p>`:''}${s?`<p><b>State highways</b>${s}</p>`:''}`:'<h2>Flex on every highway here</h2><p>Each numbered highway in this area has at least one flex.</p>';
 }
+// every vendor for the chosen type and area, whichever vendor is picked, so it is easy to switch
+const vendors=wide=>{const h=wide?null:hwTest(),m=group(S.filter(s=>kind(s)&&placed(s)&&(!h||near(s)&&s.hw.some(h))),s=>s.ag);if(wide)for(const s of S)if(kind(s)&&!m.has(s.ag))m.set(s.ag,[]);return[...m].map(([k,a])=>[k,cnt(a),new Set(a.map(s=>s.ac).filter(Boolean)).size]).sort((a,b)=>b[1].t-a[1].t)};
+const vat=k=>`data-vn="${esc(k)}" aria-pressed="${st.vn===k}"`;
 const ends=h=>h.r?h.r.length>1?h.r[0].replace(/^n/,'N')+' to '+h.r[h.r.length-1]:h.r[0]:'';
 function side(){
  const v=st.view,a=[...group(V.filter(s=>s.ac),s=>s.ac)].map(([k,x])=>[acBy[k],cnt(x)]).sort((x,y)=>y[1].t-x[1].t),h=tally(V),c=cnt(V),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw);
  const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=`<div class="no">${noFlex()}</div>`;
- const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${st.ty==='a'?'sites':TY[st.ty][1]} here yet.</p>`;
+ const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${st.ty==='a'?'sites':TY[st.ty][1]}${st.vn?' by '+esc(st.vn):''} here yet.</p>`,vl=vendors(),vn=vl.length?`<details class="vs"${st.vo===false?'':' open'}><summary>Sites by vendor (${vl.length})</summary>${vl.map(([k,x])=>rowB(k,x,vl[0][1].t,vat(k))).join('')}</details>`:'';
  let o;
  if(sp){const by=group(V,s=>s.ac),l=sp.acs.map(n=>acBy[n]).filter(acOn),z=l.filter(x=>!by.has(x.n)).length,mx=a.length?a[0][1].t:1;
   o=head(sp.name,`${pl(c.t,'site')}${c.t?': '+split(c):''}`)+(sp.r?`<dl class="ft"><dt>Route in Punjab</dt><dd>${esc(sp.r.join(' → '))}</dd>${sp.f?`<dt>Whole highway</dt><dd>${esc(sp.f)}</dd>`:''}<dt>Length in Punjab</dt><dd>about ${nf(sp.km)} km${sp.chd===2?', including Chandigarh':''}</dd><dt>ACs on the route</dt><dd>${l.length}, of which ${z} ${z===1?'has':'have'} no sites</dd></dl>`:'<p>State roads that carry no number in the road data.</p>')
-   +`<h2>AC by AC along the road</h2><div class="rt">${l.map(x=>{const k=cnt(by.get(x.n)||[]);return`<button type="button" class="${k.t?'':'z'}" data-ac="${x.n}" title="${esc(x.name)}: ${k.t?split(k):'no sites'}"><b>${esc(x.name)}</b><span>${k.t?nf(k.t):'No sites'}</span>${k.t?bar(k,mx):''}</button>`}).join('')}</div>`}
- else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+hws('Highways with sites')+no;
- else if(v==='hw')o=(st.pc?head(pcBy[st.pc].name+' PC',pl(c.t,'site')+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
- else if(v==='pc'&&!st.pc){const p=G.pcs.map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),cv:new Set(V.filter(s=>s.pc===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>Sites by PC</h2>${p.map(x=>rowB(x.p.n+' · '+x.p.name,x,p[0].t||1,`data-pc="${x.p.n}"`)).join('')}`+no}
- else o=(st.pc?head(pcBy[st.pc].name+' PC',`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
+   +vn+`<h2>AC by AC along the road</h2><div class="rt">${l.map(x=>{const k=cnt(by.get(x.n)||[]);return`<button type="button" class="${k.t?'':'z'}" data-ac="${x.n}" title="${esc(x.name)}: ${k.t?split(k):'no sites'}"><b>${esc(x.name)}</b><span>${k.t?nf(k.t):'No sites'}</span>${k.t?bar(k,mx):''}</button>`}).join('')}</div>`}
+ else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name)+(c.t?`<p>${pl(c.t,'site')}: ${split(c)}</p>`:none)+vn+hws('Highways with sites')+no;
+ else if(v==='hw')o=(st.pc?head(pcBy[st.pc].name+' PC',pl(c.t,'site')+' on highways'):'')+vn+hws('Highways with sites')+no+acs('Highway sites by AC');
+ else if(v==='pc'&&!st.pc){const p=G.pcs.map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),cv:new Set(V.filter(s=>s.pc===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=vn+`<h2>Sites by PC</h2>${p.map(x=>rowB(x.p.n+' · '+x.p.name,x,p[0].t||1,`data-pc="${x.p.n}"`)).join('')}`+no}
+ else o=(st.pc?head(pcBy[st.pc].name+' PC',`${pl(c.t,'site')} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+vn+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o;$('side').scrollTop=0;
 }
 function analysis(){
@@ -403,7 +409,7 @@ function analysis(){
  const ps=G.pcs.filter(p=>!st.pc||p.n===+st.pc).map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),of:A.filter(a=>a.pc===p.n).length,cv:A.filter(a=>a.pc===p.n&&by.has(a.n)).length})).sort((a,b)=>b.t-a.t),mp=ps[0]?.t||1;
  $('bp').innerHTML=ps.map(p=>rowB(p.p.n+' · '+p.p.name,p,mp,`data-pc="${p.p.n}" data-go="1"`,` in ${p.cv} of ${p.of} ACs`)).join('');
  const dy=['14','15','16','17','18','19','20','21','22','23'].map(d=>[d,cnt(V.filter(s=>s.d===d))]),md=Math.max(1,...dy.map(d=>d[1].t));$('bd').innerHTML=dy.map(([d,k])=>rowB(d+' Dec',k,md)).join('');
- const ag=[...group(V,s=>s.ag)].map(([k,v])=>[k,cnt(v)]).sort((a,b)=>b[1].t-a[1].t);$('bg').innerHTML=ag.map(([d,k])=>rowB(d,k,ag[0][1].t)).join('');
+ const ag=vendors();$('bg').innerHTML=ag.map(([d,k,n])=>rowB(d,k,ag[0][1].t,vat(d),n?` in ${pl(n,'AC')}`:'')).join('');
  const q=$('q').value.trim().toLowerCase(),rows=A.map(a=>{const v=by.get(a.n)||[];return{n:a.n,name:a.name,pc:pcBy[a.pc].name,...cnt(v),h:v.filter(near).length}}).filter(r=>!q||(r.n+' '+r.name+' '+r.pc).toLowerCase().includes(q)).sort((x,y)=>(typeof x[st.sort]==='string'?x[st.sort].localeCompare(y[st.sort]):x[st.sort]-y[st.sort])*st.dir||x.n-y.n);
  $('ta').innerHTML=`<thead><tr>${[['n','AC'],['pc','PC'],['f','Flex'],['w','Wall painting'],['o','OOH'],['t','Total'],['h','On highways']].map(([k,l])=>`<th scope="col" ${st.sort===k?`aria-sort="${st.dir<0?'descending':'ascending'}"`:''}><button type="button" data-s="${k}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><button type="button" data-ac="${r.n}" data-go="1">${r.n} · ${esc(r.name)}</button></td><td>${esc(r.pc)}</td><td data-l="Flex">${r.f}</td><td data-l="Wall">${r.w}</td><td data-l="OOH">${r.o}</td><td data-l="Total"><b>${r.t}</b></td><td data-l="Highway">${r.h}</td></tr>`).join('')||'<tr><td>No AC matches that search.</td></tr>'}</tbody>`;
  $('nh').textContent=zero.length?`${pl(zero.length,'AC')} with no sites`:'Every AC here has sites';
@@ -416,7 +422,7 @@ function notes(){
  `${spot[0].length} flex rows share one GPS point and ${spot[1].length} share another. A larger dot means several rows at one point.`,
  `${off.length} wall paintings have a GPS point in a different AC from the one in the sheet: ${[...group(off,s=>s.ac+'>'+s.g)].map(([k,v])=>{const[x,y]=k.split('>');return`${v.length} listed in ${acBy[x].name} are in ${acBy[y]?.name||'another AC'}`}).join(', and ')}.`,
  `${S.filter(s=>s.t==='O'&&s.lat==null).length} of ${S.filter(s=>s.t==='O').length} OOH sites have placeholder coordinates (1, 2), so they are in the total but not on the map or in any AC. ${S.filter(s=>s.fl===3).length} OOH sites have a photo taken more than 500 m from the listed point. ${S.filter(s=>s.fl===4).length} is inside Chandigarh.`,
- `${W.filter(s=>s.lat==null).length} wall paintings have no GPS, so they are counted but not on the map. ${W.filter(s=>s.u[0]==='@').length} have no photo link. Flex row ${F.filter(s=>!s.ac).map(s=>s.no)} has no AC or PC.`,
+ `${W.filter(s=>s.lat==null).length} wall paintings have no GPS, so they are counted but not on the map. ${W.some(s=>s.u[0]==='@')?W.filter(s=>s.u[0]==='@').length+' have no photo link. ':''}Flex row ${F.filter(s=>!s.ac).map(s=>s.no)} has no AC or PC.`,
  `A site is on a highway if it is within ${NEAR} m of the road, and counts for the nearest one. A road with two numbers counts for both. State highways later made national are listed under the national number. Routes follow the road lines on this map and were checked against Wikipedia’s highway lists; lengths are approximate.`].map(x=>`<li>${esc(x)}</li>`).join('');
 }
 // ---------- events
@@ -434,9 +440,12 @@ $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[x,y]=
 $('ns').oninput=e=>{st.ns=+e.target.value;labels();try{localStorage.setItem('md-ns',st.ns)}catch{}};
 $('nr').onclick=()=>{const k=here();for(const i in moved)if(i.startsWith(k))delete moved[i];keep();labels()};
 $('dt').onchange=e=>{st.dots[st.view]=e.target.checked;dots();labels()};
-$('rs').onclick=()=>{$('q').value='';set({ty:'a',view:'ac',pc:'',ac:'',hw:''})};
+$('rs').onclick=()=>{$('q').value='';set({ty:'a',vn:'',view:'ac',pc:'',ac:'',hw:''})};
+$('vn').onchange=e=>set({vn:e.target.value},false);
+$('side').addEventListener('toggle',e=>{if(e.target.className==='vs')st.vo=e.target.open},true);
 $('q').oninput=()=>analysis();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-pc],[data-hw],[data-s]');if(!b||!ready)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-pc],[data-hw],[data-s],[data-vn]');if(!b||!ready)return;const d=b.dataset;
+ if(d.vn){set({vn:st.vn===d.vn?'':d.vn},false);return}
  if(d.s){st.dir=st.sort===d.s?-st.dir:(d.s==='n'||d.s==='pc'?1:-1);st.sort=d.s;analysis();return}
  const p=d.ac?{view:st.view==='hw'&&!d.go?'hw':'ac',ac:d.ac}:d.pc?{view:'pc',pc:d.pc,ac:''}:{view:'hw',hw:st.hw===d.hw&&!d.go?'':d.hw};if(d.go)location.hash='map';set(p)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map&&!$('vm').hidden)show(true)},200)});

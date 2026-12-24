@@ -2,7 +2,7 @@
 
 Map and analysis of flex, wall painting and OOH sites across Punjab, as of 23 December 2026.
 
-- **AC map, PC map and Highway map**, with filters for type, PC, AC and highway
+- **AC map, PC map and Highway map**, with filters for type, PC, AC, highway and vendor
 - **Analysis** tab with counts by highway, PC, AC, date and agency
 
 ## Run it
@@ -24,7 +24,7 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | `geo.json` | AC and PC boundaries, highways and towns |
 | `roads.json` | Local roads shown when zoomed in |
 
-OOH photos open for everyone. Flex and wall painting photos need the private team link, because the vendor portal keys are not stored in this repository. Opening the team link once is enough: that browser remembers it.
+OOH and caretaker photos open for everyone. Other flex and wall painting photos need the private team link, because the vendor portal keys are not stored in this repository. Opening the team link once is enough: that browser remembers it.
 
 ## Sources
 
