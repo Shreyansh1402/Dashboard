@@ -1,6 +1,6 @@
 # Monitoring Dashboard
 
-Map and analysis of flex, wall painting, OOH and DWP (digital wall painting) sites across Punjab, as of 23 December 2026 (DWP as of 24 December). The map stays blank until a type is chosen.
+Map and analysis of flex, wall painting, OOH and DWP (digital wall painting) sites across Punjab, as of 23 December 2026. The map stays blank until a type is chosen.
 
 - **AC map, PC map, District map and Highway map**, with filters for type, PC, AC, district, highway and vendor
 - **Analysis** tab with counts by highway, PC, district, AC, date and agency
