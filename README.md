@@ -24,7 +24,7 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | `geo.json` | AC and PC boundaries, highways and towns |
 | `roads.json` | Local roads shown when zoomed in |
 
-OOH and caretaker photos open for everyone. Other flex and wall painting photos need the private team link, because the vendor portal keys are not stored in this repository. Opening the team link once is enough: that browser remembers it.
+Every site with a photo links to it. Caretaker wall painting photos are in Google Drive.
 
 ## Sources
 
