@@ -1,6 +1,6 @@
 # Monitoring Dashboard
 
-Map and analysis of flex, wall painting and OOH sites across Punjab, as of 23 December 2026.
+Map and analysis of flex, wall painting, OOH and DWP (digital wall painting) sites across Punjab, as of 23 December 2026 (DWP as of 24 December). The map stays blank until a type is chosen.
 
 - **AC map, PC map, District map and Highway map**, with filters for type, PC, AC, district, highway and vendor
 - **Analysis** tab with counts by highway, PC, district, AC, date and agency
@@ -20,8 +20,9 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | File | Contents |
 |---|---|
 | `index.html` | The whole app: layout, styles and code |
-| `sites.json` | One row per site |
+| `sites.json` | One row per flex, wall painting and OOH site |
 | `geo.json` | AC and PC boundaries, highways and towns |
+| `dwp.json` | Visited DWP (digital wall painting) sites with their photo links. Loaded only when DWP is chosen |
 | `roads.json` | Local roads shown when zoomed in |
 
 Every site with a photo links to it. Caretaker wall painting photos are in Google Drive.
