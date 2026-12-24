@@ -97,18 +97,26 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 #va:not(.none) #pick,#va.none section:not(#pick){display:none}.pn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.pn button{min-width:44px;height:36px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:18px;color:var(--deep)}#nz{columns:2 320px;column-gap:40px;margin-top:8px}#nz p{break-inside:avoid;padding-bottom:8px}#ck{padding-left:20px}#ck li{margin:6px 0;max-width:85ch}
 @media(max-width:800px){#va{padding:12px}#va>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(2,1fr);padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;text-align:left}.stack td:nth-child(-n+3){grid-column:1/-1}.stack td:nth-child(n+4)::before{content:attr(data-l);color:var(--mut);font-size:13px;display:block}.scroll{max-height:none}}
+
+body.an #f,body.an #kp{display:none}
+#va #an{display:block;max-width:1180px}#va #an section{margin-bottom:18px;padding:22px 24px}#an h2{font-size:22px;margin:0}#an .sub{max-width:none;margin:2px 0 0}
+.big{margin:10px 0 14px}.big b{display:block;font-size:clamp(52px,8vw,84px);line-height:1;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}.big span{font-size:17px;color:var(--mut)}
+.mix{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden}.mix i,.lr .br i{display:block;background:var(--c);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}.cards div{padding-top:4px}.cards b,.facts b{display:block;font-variant-numeric:tabular-nums;line-height:1.15}.cards b{font-size:34px}.cards span{display:flex;gap:7px;align-items:center;font-size:16px}.cards small{font-size:14px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.facts b{font-size:24px}.facts span{font-size:15px;color:var(--mut)}
+#an .ls{margin-top:12px}.lr{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) repeat(4,64px) 76px;gap:0 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}.lr.in{opacity:1;transform:none}
+.lr>span{text-align:right}.lr>b{text-align:right;font-size:17px}.lr .nm_{font-weight:600;text-align:left}.lr small{display:block;font-size:13.5px;line-height:1.35;font-weight:400;color:var(--mut)}.lr .z{color:#6b7785}.lr .br{display:flex;gap:1px;height:12px}.lr .br i{border-radius:2px;flex:none}
+.lh{opacity:1;transform:none;border:0;font-size:14px;color:var(--mut);padding:4px 0}.lh span{white-space:nowrap}.lh .dot{width:9px;height:9px;margin-right:4px}.lh b{font-size:14px;font-weight:600}
+.mo{margin-top:12px;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--deep);font-weight:600;cursor:pointer}
+@media(max-width:760px){.cards,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}#va #an section{padding:16px}.lh{display:none}.lr{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 8px}.lr .nm_{grid-column:1/4}.lr>b{grid-column:4;grid-row:1;align-self:start}.lr .br{grid-column:1/-1}.lr>span{text-align:left}.lr>span:not(.nm_):not(.br)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){.lr,.mix i,.lr .br i{transition:none}}
 </style>
-<main id="va" hidden><div>
-<section class="w" id="pick"></section>
-<section class="w"><h2>Highways with sites</h2><p class="sub">Sites within 100 m of the road, with each highway’s route inside Punjab. Click one to see it on the map.</p><div class="hb" id="bh"></div></section>
-<section class="w" id="nf"></section>
-<section class="w"><h2 style="color:var(--chd)">Highways passing Chandigarh</h2><p class="sub">NH 5 runs through Chandigarh. NH 7, NH 152 and SH 12A pass within 2 km of its boundary. They are red on the Highway map.</p><div id="cc"></div></section>
-<section><h2>Sites by PC</h2><div class="key"><span><i class="dot" style="--c:var(--flex)"></i>Flex</span><span><i class="dot" style="--c:var(--wall)"></i>Wall painting</span><span><i class="dot" style="--c:var(--ooh)"></i>OOH</span><span><i class="dot" style="--c:var(--dwp)"></i>DWP</span></div><div class="hb" id="bp"></div></section>
-<section><h2>Sites by date</h2><p class="sub">Flex and wall painting by submission date, OOH and DWP by first photo.</p><div class="hb" id="bd"></div><h2 style="margin-top:22px">Sites by vendor</h2><div class="hb" id="bg"></div></section>
-<section class="w"><h2>Sites by district</h2><p class="sub">The 23 districts of Punjab. Each AC is counted in its official district. Click one to open it on the map.</p><div class="hb" id="bi"></div></section>
-<section class="w"><h2>Sites by AC</h2><input id="q" type="search" placeholder="Search AC, PC or district" aria-label="Search AC, PC or district"><div class="scroll"><table class="stack" id="ta"></table></div></section>
-<section class="w"><h2 id="nh"></h2><div id="nz"></div></section>
-<section class="w"><h2>Data notes</h2><ul id="ck"></ul></section>
+<main id="va" hidden><div id="an">
+<section id="a0"><h2>Overall</h2><div class="big"><b data-n="0">0</b><span>Total sites</span></div><div class="mix" id="mx"></div><div class="cards" id="cd"></div><div class="facts" id="fa"></div></section>
+<section id="a1"><h2>AC analysis</h2><p class="sub"></p><input id="q" type="search" placeholder="Search AC, PC or district" aria-label="Search AC, PC or district"><div class="ls"></div></section>
+<section id="a2"><h2>PC analysis</h2><p class="sub"></p><div class="ls"></div></section>
+<section id="a3"><h2>District analysis</h2><p class="sub"></p><div class="ls"></div></section>
+<section id="a4"><h2>Highway analysis</h2><p class="sub"></p><div class="ls"></div></section>
 </div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -427,36 +435,41 @@ function side(){
  else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o+vn;$('side').scrollTop=0;
 }
-function analysis(){
- const none=!st.ty||wait();$('va').classList.toggle('none',none);if(none){$('pick').innerHTML=st.ty?'<h2>Loading DWP sites…</h2>':'<h2>Choose a type</h2><p>Choose Flex, Wall painting, OOH or DWP at the top to see its analysis.</p>';return}
- const A=G.acs.filter(acOn),by=group(V,s=>s.ac),zero=A.filter(a=>!by.has(a.n)),hs=tally(V);
- $('bh').innerHTML=hs.length?hs.map(x=>rowB(x.h.name,x,hs[0].t,`data-hw="${esc(x.h.id)}" data-go="1"`,'',tagC(x.h),x.h.r?`${x.h.r.join(' → ')}. About ${nf(x.h.km)} km, ${new Set(x.a.map(s=>s.ac).filter(Boolean)).size} of ${x.h.acs.filter(n=>acOn(acBy[n])).length} ACs have sites.${x.h.f?' Whole highway: '+x.h.f+'.':''}`:'')).join(''):'<p>No sites on a highway in this selection.</p>';
- $('nf').innerHTML=noFlex(true);
- $('cc').innerHTML=G.hw.map((h,i)=>({h,...(hs.find(x=>x.i===i)||{f:0,w:0,o:0,d:0,t:0,a:[]})})).filter(x=>x.h.chd).sort((a,b)=>b.h.chd-a.h.chd||b.t-a.t).map(x=>`<div><b>${x.h.id}: ${x.t?pl(x.t,'site'):'no sites'}</b>${x.t?`<span>${esc([...new Set(x.a.map(s=>acBy[s.ac]?.name).filter(Boolean))].join(', '))}</span>`:''}</div>`).join('');
- const ps=G.pcs.filter(p=>A.some(a=>a.pc===p.n)).map(p=>({p,...cnt(V.filter(s=>s.pc===p.n)),of:A.filter(a=>a.pc===p.n).length,cv:A.filter(a=>a.pc===p.n&&by.has(a.n)).length})).sort((a,b)=>b.t-a.t),mp=ps[0]?.t||1;
- $('bp').innerHTML=ps.map(p=>rowB(p.p.n+' · '+p.p.name,p,mp,`data-pc="${p.p.n}" data-go="1"`,` in ${p.cv} of ${p.of} ACs`)).join('');
- const ds=G.dis.filter(p=>A.some(a=>a.di===p.n)).map(p=>{const m=A.filter(a=>a.di===p.n);return{p,...cnt(V.filter(s=>s.di===p.n)),of:m.length,cv:m.filter(a=>by.has(a.n)).length}}).sort((a,b)=>b.t-a.t);$('bi').innerHTML=ds.map(x=>rowB(x.p.name,x,ds[0].t||1,`data-di="${x.p.n}" data-go="1"`,` in ${x.cv} of ${pl(x.of,'AC')}`)).join('');
- const dy=[...new Set(S.filter(kind).map(s=>s.d))].filter(Boolean).sort((a,b)=>(a>25?a-31:a)-(b>25?b-31:b)).map(d=>[d,cnt(V.filter(s=>s.d===d))]),md=Math.max(1,...dy.map(d=>d[1].t));$('bd').innerHTML=dy.map(([d,k])=>rowB(fd(d),k,md)).join('');
- const ag=vendors();$('bg').innerHTML=ag.map(([d,k,n])=>rowB(d,k,ag[0][1].t,vat(d),n?` in ${pl(n,'AC')}`:'')).join('');
- const q=$('q').value.trim().toLowerCase(),rows=A.map(a=>{const v=by.get(a.n)||[];return{n:a.n,name:a.name,pc:pcBy[a.pc].name,di:diBy[a.di].name,...cnt(v),h:v.filter(near).length}}).filter(r=>!q||(r.n+' '+r.name+' '+r.pc+' '+r.di).toLowerCase().includes(q)).sort((x,y)=>(typeof x[st.sort]==='string'?x[st.sort].localeCompare(y[st.sort]):x[st.sort]-y[st.sort])*st.dir||x.n-y.n);
- $('ta').innerHTML=`<thead><tr>${[['n','AC'],['pc','PC'],['di','District'],['t',TY[st.ty][1]+' sites'],['h','On highways']].map(([k,l])=>`<th scope="col" ${st.sort===k?`aria-sort="${st.dir<0?'descending':'ascending'}"`:''}><button type="button" data-s="${k}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td><button type="button" data-ac="${r.n}" data-go="1">${r.n} · ${esc(r.name)}</button></td><td>${esc(r.pc)}</td><td>${esc(r.di)}</td><td data-l="${TY[st.ty][1]} sites"><b>${nf(r.t)}</b></td><td data-l="On highways">${nf(r.h)}</td></tr>`).join('')||'<tr><td>No AC matches that search.</td></tr>'}</tbody>`;
- $('nh').textContent=zero.length?`${pl(zero.length,'AC')} with no ${TY[st.ty][2]} sites`:`Every AC here has ${TY[st.ty][2]} sites`;
- $('nz').innerHTML=G.pcs.map(p=>[p,zero.filter(a=>a.pc===p.n)]).filter(x=>x[1].length).map(([p,z])=>`<p><b>${esc(p.name)} PC (${z.length})</b><br>${z.map(a=>esc(a.name.replace(' (SC)',''))).join(', ')}</p>`).join('');
+// Analysis: all four types across Punjab, whatever is chosen on the map. Numbers count up and bars grow as they come into view.
+const TK=['F','W','O','D'];let full_=false,badD=false;
+const seen_='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen_.unobserve(e.target);reveal(e.target)}}),{rootMargin:'0px 0px -4% 0px'}):null;
+function reveal(e){e.classList.add('in');e.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');const n=[...e.querySelectorAll('[data-n]')];tween(e.id==='a0'?1500:700,k=>{const q=1-(1-k)**3;for(const x of n)x.textContent=nf(Math.round(x.dataset.n*q))})}
+const watch=l=>l.forEach(e=>seen_?seen_.observe(e):reveal(e));
+const num=n=>`<b data-n="${n}">0</b>`,dot=t=>`<i class="dot" style="--c:var(--${TY[t][0]})"></i>`;
+const segs=(c,mx)=>TK.map(t=>[t,c[t.toLowerCase()]]).filter(x=>x[1]).map(([t,n])=>`<i style="--c:var(--${TY[t][0]})" data-w="${n/mx*100}"></i>`).join('');
+function list(id,rows,what,max){
+ const mx=Math.max(1,...rows.map(x=>x.t)),l=max?rows.slice(0,max):rows,e=$(id).querySelector('.ls');
+ e.innerHTML=rows.length?`<div class="lr lh"><span class="nm_">${what}</span><span></span>${TK.map(t=>`<span>${dot(t)}${t==='W'?'Wall':TY[t][1]}</span>`).join('')}<b>Total</b></div>`+l.map(x=>`<div class="lr"><span class="nm_">${esc(x.name)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><span class="br">${segs(x,mx)}</span>${TK.map(t=>{const n=x[t.toLowerCase()];return`<span data-l="${t==='W'?'Wall':TY[t][1]}"${n?'':' class="z"'}>${nf(n)}</span>`}).join('')}${num(x.t)}</div>`).join('')+(l.length<rows.length?`<button type="button" class="mo">Show all ${rows.length} ACs</button>`:''):'<p>No AC matches that search.</p>';
+ watch([...e.querySelectorAll('.lr:not(.lh)')]);const b=e.querySelector('.mo');if(b)b.onclick=()=>{full_=true;acList()};
 }
-function notes(){
- const F=S.filter(s=>s.t==='F'),W=S.filter(s=>s.t==='W'),m=group(F.filter(s=>s.sr),s=>[s.sr+'|'+s.ag+'|'+s.lat+'|'+s.lng]),rep=[...m.values()].reduce((n,a)=>n+a.length-1,0),spot=[...group(F.filter(s=>s.lat!=null),s=>s.lat+','+s.lng).values()].sort((a,b)=>b.length-a.length),off=W.filter(s=>s.fl===1);
- $('ck').innerHTML=[`Districts are the 23 administrative districts of Punjab. Each AC is counted whole in its official district.`,
- `Dots are placed at the latitude and longitude in the sheet. For flex and wall painting, counts use the AC and PC in the sheet. The OOH sheet often gives a city or district instead, so OOH uses the AC and PC its GPS point falls in.`,
- `${rep} flex rows repeat an earlier row's serial number, agency and location. They are counted, but may be duplicates.`,
- `${spot[0].length} flex rows share one GPS point and ${spot[1].length} share another. A larger dot means several rows at one point.`,
- `${off.length} wall paintings have a GPS point in a different AC from the one in the sheet: ${[...group(off,s=>s.ac+'>'+s.g)].map(([k,v])=>{const[x,y]=k.split('>');return`${v.length} listed in ${acBy[x].name} are in ${acBy[y]?.name||'another AC'}`}).join(', and ')}.`,
- `OOH shows visited sites only. The 21 marked Not visited in the OOH file are left out. ${S.filter(s=>s.t==='O'&&s.lat==null).length} of ${S.filter(s=>s.t==='O').length} visited OOH sites have placeholder coordinates (1, 2), so they are in the total but not on the map or in any AC. ${S.filter(s=>s.fl===3).length} OOH sites have a photo taken more than 500 m from the listed point. ${S.filter(s=>s.fl===4).length} is inside Chandigarh.`,
- `DWP shows the 26,834 sites marked Visited in the DWP sheet, up to 24 December 2026. The 12,101 marked Not visited are left out. Counts use the AC in the sheet and dots use its latitude and longitude. For 5,245 DWP sites that point is more than 1 km outside the AC in the sheet, so the dot falls in another AC.`,
- `${W.filter(s=>s.lat==null).length} wall paintings have no GPS, so they are counted but not on the map. ${W.some(s=>s.u[0]==='@')?W.filter(s=>s.u[0]==='@').length+' have no photo link. ':''}Flex row ${F.filter(s=>!s.ac).map(s=>s.no)} has no AC or PC.`,
- `A site is on a highway if it is within ${NEAR} m of the road, and counts for the nearest one. A road with two numbers counts for both. State highways later made national are listed under the national number. Routes follow the road lines on this map and were checked against Wikipedia’s highway lists; lengths are approximate.`].map(x=>`<li>${esc(x)}</li>`).join('');
+const desc=(a,b)=>b.t-a.t;let ACR=[];
+function acList(){const q=$('q').value.trim().toLowerCase();list('a1',ACR.filter(x=>!q||(x.name+' '+x.sub).toLowerCase().includes(q)),'AC',full_||q?0:20)}
+function analysis(){
+ if($('va').hidden)return;
+ if(DW!==2){$('an').hidden=true;$('load').hidden=false;$('load').textContent=badD?'The DWP data did not load. Check the connection and reload the page.':'Loading the analysis…';
+  if(!DW&&!badD)loadD().then(()=>{badD=!DW;if(!DW&&st.ty==='D')st.ty='';if(DW)$('load').hidden=true;set({},false)});return}
+ $('load').hidden=true;$('an').hidden=false;if(ACR.length){watch(document.querySelectorAll('#an .lr:not(.in):not(.lh)'));return}
+ const c=cnt(S),by=group(S.filter(s=>s.ac),s=>s.ac),zero={f:0,w:0,o:0,d:0,t:0},of=a=>a.length?cnt(a):zero,on=S.filter(near).length;
+ ACR=G.acs.map(a=>({name:a.n+' · '+a.name,sub:'PC '+pcBy[a.pc].name+', '+diBy[a.di].name+' district',pc:a.pc,di:a.di,...of(by.get(a.n)||[])})).sort(desc);
+ const reg=(l,k,nm)=>l.map(p=>{const m=ACR.filter(a=>a[k]===p.n),v=m.reduce((s,a)=>{for(const i in zero)s[i]+=a[i];return s},{...zero});return{name:nm(p),sub:`${m.filter(a=>a.t).length} of ${pl(m.length,'AC')} with sites`,...v}}).sort(desc);
+ const pcs=reg(G.pcs,'pc',p=>p.n+' · '+p.name),dis=reg(G.dis,'di',p=>p.name),hm=new Map(tally(S).map(x=>[x.i,x]));
+ const hws=G.hw.map((x,i)=>({name:x.name,sub:x.r?ends(x)+', about '+nf(x.km)+' km':'',num:!x.id.includes('no'),...zero,...(({f,w,o,d,t})=>({f,w,o,d,t}))(hm.get(i)||zero)})).sort(desc);
+ const has=l=>l.filter(x=>x.t).length,say=(l,w)=>`${has(l)} of ${l.length} ${w} have sites. Most: ${l[0].name} (${nf(l[0].t)}).`,no=S.filter(s=>!s.ac).length;
+ $('a0').querySelector('.big b').dataset.n=c.t;$('mx').innerHTML=segs(c,c.t);
+ $('cd').innerHTML=TK.map(t=>{const n=c[t.toLowerCase()];return`<div>${num(n)}<span>${dot(t)}${TY[t][1]}</span><small>${(n/c.t*100).toFixed(1)}% of all sites</small></div>`}).join('');
+ $('fa').innerHTML=[[has(ACR),`of ${ACR.length} ACs with sites`],[has(pcs),`of ${pcs.length} PCs with sites`],[has(dis),`of ${dis.length} districts with sites`],[on,'sites on highways']].map(([n,l])=>`<div>${num(n)}<span>${l}</span></div>`).join('');
+ const sub=(id,t)=>$(id).querySelector('.sub').textContent=t;
+ sub('a1',say(ACR,'ACs')+(no?` ${pl(no,'site')} with no AC ${no===1?'is':'are'} counted only in the overall total.`:''));sub('a2',say(pcs,'PCs'));sub('a3',say(dis,'districts'));
+ sub('a4',`${nf(on)} sites are within ${NEAR} m of a highway. ${has(hws)} of ${hws.length} roads have sites. A stretch with two highway numbers counts for both.`);
+ acList();list('a2',pcs,'PC');list('a3',dis,'District');list('a4',hws,'Highway');watch([$('a0')]);
 }
 // ---------- events
-function view(){const an=location.hash==='#analysis';$('vm').hidden=an||!ready;$('va').hidden=!an||!ready;document.body.classList.toggle('m',!an);$('t-map').toggleAttribute('aria-current',!an);$('t-an').toggleAttribute('aria-current',an);if(ready&&!an)show(true);scrollTo(0,0)}
+function view(){const an=location.hash==='#analysis';$('vm').hidden=an||!ready;$('va').hidden=!an||!ready;document.body.classList.toggle('m',!an);document.body.classList.toggle('an',an);$('t-map').toggleAttribute('aria-current',!an);$('t-an').toggleAttribute('aria-current',an);if(ready&&an)analysis();if(ready&&!an){$('load').hidden=true;show(true)}scrollTo(0,0)}
 addEventListener('hashchange',()=>{if(unlock(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(ready)again?.()}view()});
 $('ty').onclick=e=>{const b=e.target.closest('button');if(b&&ready)set({ty:b.dataset.v},!st.ty)};
 $('pc').onchange=e=>{const v=e.target.value;set(v==='all'?{view:'pc',pc:'',ac:''}:{view:st.view==='hw'?'hw':'pc',pc:v,ac:''})};
@@ -471,10 +484,10 @@ $('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[x,y]=
 $('ns').oninput=e=>{st.ns=+e.target.value;labels();try{localStorage.setItem('md-ns',st.ns)}catch{}};
 $('nr').onclick=()=>{const k=here();for(const i in moved)if(i.startsWith(k))delete moved[i];keep();labels()};
 $('dt').onchange=e=>{st.dots[st.view]=e.target.checked;dots();labels()};
-$('rs').onclick=()=>{$('q').value='';set({ty:'',vn:'',view:'ac',pc:'',di:'',ac:'',hw:''})};
+$('rs').onclick=()=>{set({ty:'',vn:'',view:'ac',pc:'',di:'',ac:'',hw:''})};
 $('vn').onchange=e=>set({vn:e.target.value},false);
 $('side').addEventListener('toggle',e=>{if(e.target.className==='vs')st.vo=e.target.open},true);
-$('q').oninput=()=>analysis();
+$('q').oninput=()=>{if(ACR.length)acList()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-di],[data-pc],[data-hw],[data-s],[data-vn]');if(!b||!ready)return;const d=b.dataset;
  if(d.vn){const inPanel=b.closest('#side');set({vn:st.vn===d.vn?'':d.vn},false);if(inPanel)$('side').querySelector('.vs')?.scrollIntoView({block:'nearest'});return}
  if(d.s){st.dir=st.sort===d.s?-st.dir:(d.s==='n'||d.s==='pc'||d.s==='di'?1:-1);st.sort=d.s;analysis();return}
@@ -485,7 +498,7 @@ async function start(saved){
  G.acs.forEach(a=>acBy[a.n]=a);G.pcs.forEach(p=>pcBy[p.n]=p);G.dis.forEach(p=>diBy[p.n]=p);
  S=S.map(r=>({t:r[0],no:r[1],ac:r[2],pc:r[2]?acBy[r[2]].pc:null,di:r[2]?acBy[r[2]].di:null,ag:r[3],sr:r[4],d:r[5],tm:r[6],lat:r[7],lng:r[8],hw:r[9],dist:r[10],fl:r[11],g:r[12],u:r[13],x:r[14]}));
  if(saved?.st)for(const k in st)if(k in saved.st)st[k]=saved.st[k];
- ready=true;$('load').hidden=true;if(innerWidth<900)$('lg').open=false;$('lg').ontoggle=()=>labels();try{const n=localStorage.getItem('md-ns');if(n!==null&&!saved)st.ns=Math.min(10,Math.max(0,+n||0))}catch{}$('ns').value=st.ns;$('vm').hidden=false;boot();notes();$('vm').hidden=true;set({});view();
+ ready=true;$('load').hidden=true;if(innerWidth<900)$('lg').open=false;$('lg').ontoggle=()=>labels();try{const n=localStorage.getItem('md-ns');if(n!==null&&!saved)st.ns=Math.min(10,Math.max(0,+n||0))}catch{}$('ns').value=st.ns;$('vm').hidden=false;boot();$('vm').hidden=true;set({});view();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
