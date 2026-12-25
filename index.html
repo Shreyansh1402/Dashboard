@@ -13,7 +13,7 @@ h1,h2,h3,p,ul{margin:0}h2{font-size:19px;line-height:1.25;font-weight:700}button
 :focus-visible{outline:3px solid #8ab4f8;outline-offset:1px}[hidden]{display:none!important}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
+#f fieldset{flex:1 1 470px}@media(min-width:1280px){#f label{flex:1 1 110px;min-width:0}}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style></head><body>
 <style>
 header{background:var(--blue);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
@@ -27,7 +27,7 @@ nav{display:flex;gap:4px}nav a{min-height:44px;padding:9px 18px;border-radius:6p
 #rs{flex:0 0 auto;width:auto;cursor:pointer;font-weight:600;color:var(--deep)}
 #kp p{grid-column:1/-1;font-size:16px;line-height:29px}#kp{display:grid;grid-template-columns:repeat(3,minmax(0,280px));background:var(--soft);border-bottom:1px solid var(--line);padding:8px 20px;gap:4px 16px}#kp div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}#kp b{font-size:24px;line-height:1.2}#kp div>span{font-size:14px;color:var(--mut);display:inline-flex;gap:5px;align-items:center}#kp .n{font-variant-numeric:tabular-nums}
 @media(max-width:700px){#kp{grid-template-columns:repeat(3,minmax(0,1fr))}#kp div{display:block}#kp div>span{display:flex}}
-#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
+#f fieldset{flex:1 1 470px}@media(min-width:1280px){#f label{flex:1 1 110px;min-width:0}}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
 <header><div><h1>Monitoring Dashboard</h1><p>Flex, wall painting, OOH, DWP and LED vans, Punjab. As of 23 December 2026</p></div>
 <nav aria-label="Views"><a href="#map" id="t-map">Map</a><a href="#analysis" id="t-an">Analysis</a></nav></header>
@@ -79,7 +79,7 @@ aside h2.hd{font-size:21px}.vs{margin-top:20px;border-top:1px solid var(--line)}
 .pp h3{margin:0 0 6px;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:center;padding-right:16px}.pp.sm .btn{min-height:36px}.pp.sm .pn button{height:32px}.pp .ph:not(:empty){height:var(--ph,200px);margin:6px 0;background:var(--soft);border-radius:4px;display:grid;place-items:center}.pp img{width:100%;height:var(--ph,200px);object-fit:contain;display:block}.pp p a{color:var(--deep)}.pp .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pp .pg{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}.pp .pg button{min-width:44px;height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.wn{color:var(--mut)}
 @media(min-width:900px){body.m{overflow:hidden}}
 @media(max-width:899px){#vm{display:block;flex:none}#mw{height:68vh}#tabs{right:70px}#tabs button{flex:1 1 auto;padding:0 5px;font-size:15px;white-space:nowrap}#tabs button span{display:none}#tabs button:disabled{opacity:.45;cursor:not-allowed}aside{border:0;border-top:1px solid var(--line)}}
-#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
+#f fieldset{flex:1 1 470px}@media(min-width:1280px){#f label{flex:1 1 110px;min-width:0}}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
 <main id="vm" hidden><div id="mw"><div id="map" aria-label="Map of Punjab by AC, PC or highway"></div>
 <div id="tabs" class="ov" role="group" aria-label="Map type"><button type="button" data-view="ac">AC<span> map</span></button><button type="button" data-view="pc">PC<span> map</span></button><button type="button" data-view="di">District<span> map</span></button><button type="button" data-view="hw">Highway<span> map</span></button></div>
@@ -106,7 +106,7 @@ body.an #f,body.an #kp{display:none}
 .t1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;gap:5px;margin-bottom:18px}.t1 button{height:52px;border:0;border-radius:6px;background:none;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}.t1 button:hover{background:#eef4fc}.t1 [aria-selected=true],.t1 [aria-selected=true]:hover{background:#1a66d9;color:#fff}.t1 [aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
 .t2{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-x:auto}.t2 button{flex:none;height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;font-size:16px;font-weight:600;color:var(--mut);cursor:pointer}.t2 button:hover{color:var(--deep)}.t2 [aria-selected=true]{color:var(--deep);border-bottom-color:#1a66d9}
 .hd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hd b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--deep)}.hd span{font-size:16px;color:var(--mut)}
-.tb{overflow-x:auto}#an table{width:100%;border-collapse:collapse;font-size:15.5px}#an th,#an td{position:static;text-align:left;white-space:normal;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);background:none;vertical-align:top;font-variant-numeric:tabular-nums}#an th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom}#an th.r,#an td.r{text-align:right}#an th button{border:0;background:none;padding:4px 0;font:inherit;color:inherit;text-align:inherit;cursor:pointer}#an th button:hover{color:var(--deep);text-decoration:underline}#an th[aria-sort] button{color:var(--deep)}#an th[aria-sort=ascending] button::after{content:" ↑"}#an th[aria-sort=descending] button::after{content:" ↓"}
+.tb{overflow-x:auto;overflow-y:hidden}#an table{width:100%;border-collapse:collapse;font-size:15.5px}#an th,#an td{position:static;text-align:left;white-space:normal;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);background:none;vertical-align:top;font-variant-numeric:tabular-nums}#an th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom}#an th.r,#an td.r{text-align:right}#an th button{border:0;background:none;padding:4px 0;font:inherit;color:inherit;text-align:inherit;cursor:pointer}#an th button:hover{color:var(--deep);text-decoration:underline}#an th[aria-sort] button{color:var(--deep)}#an th[aria-sort=ascending] button::after{content:" ↑"}#an th[aria-sort=descending] button::after{content:" ↓"}
 #an td:last-child,#an th:last-child{padding-right:0}#an table[data-id] td:last-child,#an table[data-id] th:last-child{padding-left:10px}#an .to td{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}#an .pm td:first-child{font-weight:600;width:200px}#an .pm th.r,#an .pm td.r{width:170px;padding-right:32px}#an .pm td b{font-size:18px}#an .pm td:last-child{color:var(--mut)}
 .st{white-space:nowrap}.st.y{color:#146c2e;font-weight:600}.st.n{color:#b3261e;font-weight:600}
 #an tbody tr{animation:rowin .4s both;animation-delay:calc(var(--k,0)*28ms)}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
@@ -122,7 +122,7 @@ body.an #f,body.an #kp{display:none}
 .mo{transition:background .2s,transform .15s}.mo:hover{transform:translateY(-1px)}.mo:active{transform:scale(.98)}
 @media(max-width:760px){.t1{grid-template-columns:1fr 1fr}.hd{grid-template-columns:1fr 1fr}#va #an section{padding:16px}#an table[data-id]{min-width:640px}#an table[data-id=hw]{min-width:500px}#an .pm td:first-child,#an .pm td.r,#an .pm th.r{width:auto;padding-right:14px}.t2 button{padding:0 11px}#an table[data-id] td:first-child,#an table[data-id] th:first-child{position:sticky;left:0;background:#fff;max-width:150px}}
 @media(max-width:760px){.wk{gap:10px}.ring.lg_{width:38px;height:38px}#an .wk b{font-size:24px}#an .hd>div{padding:12px}}@media(prefers-reduced-motion:reduce){#an *,#an *::before{animation:none!important;transition:none!important}}
-#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
+#f fieldset{flex:1 1 470px}@media(min-width:1280px){#f label{flex:1 1 110px;min-width:0}}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
 <main id="va" hidden><div id="an"><div id="a0"></div><section id="a1"></section><section id="a2"></section><section id="a3"></section></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -148,9 +148,9 @@ const TY={F:['flex','Flex','flex'],W:['wall','Wall painting','wall painting'],O:
 // DWP has far more rows, so its file is fetched only when DWP is first chosen
 let DW=0,PG=null;const wait=()=>st.ty==='D'&&DW!==2;
 async function loadD(){DW=1;try{const d=window.DATA?.dwp||await get('dwp.json?v=738e94bd'),p2=n=>String(n).padStart(2,'0');
- PG=window.DATA?.progress||await get('progress.json?v=f65533b6').catch(()=>null);S=S.concat(d.r.map(r=>{const t=new Date((d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;DW=2}catch(e){DW=0}}
-let DB;const shots=s=>s.t==='D'?s.u.split(',').map(p=>{const[t,c]=p.split(':').reverse();return DB.base+encodeURI(`${c||s.sr}_${DB.start}000_${DB.start+parseInt(t,36)}000_${s.k}`)}):[];
-const fd=d=>+d+(+d>25?' Nov':' Dec');
+ PG=window.DATA?.progress||await get('progress.json?v=f65533b6').catch(()=>null);z_mergePG();S=S.concat(d.r.map(r=>{const t=new Date((d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;DW=2;z_dwp()}catch(e){DW=0}}
+let DB;const shots=s=>s.t==='D'?s.ph||s.u.split(',').map(p=>{const[t,c]=p.split(':').reverse();return DB.base+encodeURI(`${c||s.sr}_${DB.start}000_${DB.start+parseInt(t,36)}000_${s.k}`)}):[];
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),fd=d=>d.length>2?`${+d.slice(8)} ${MON[d.slice(5,7)-1]}`:+d+(+d>25?' Nov':' Dec'),fy=d=>d.length>2?d.slice(0,4):'2026';
 const group=(a,k)=>{const m=new Map;for(const s of a)for(const x of [].concat(k(s))){if(!m.has(x))m.set(x,[]);m.get(x).push(s)}return m};
 const tally=a=>[...group(a.filter(near),s=>s.hw)].map(([i,v])=>({i,h:G.hw[i],...cnt(v),a:v})).sort((x,y)=>y.t-x.t);
 const bar=(c,mx)=>`<span class="bar">${c.f?`<i style="--c:var(--flex);width:${c.f/mx*100}%"></i>`:''}${c.w?`<i style="--c:var(--wall);width:${c.w/mx*100}%"></i>`:''}${c.o?`<i style="--c:var(--ooh);width:${c.o/mx*100}%"></i>`:''}${c.d?`<i style="--c:var(--dwp);width:${c.d/mx*100}%"></i>`:''}${c.l?`<i style="--c:var(--led);width:${c.l/mx*100}%"></i>`:''}</span>`;
@@ -408,7 +408,7 @@ function pop(a,i,at){
  <h3><i class="dot" style="--c:var(--${TY[s.t][0]})"></i>${O?esc(x[0]):TY[s.t][1]}${s.sr?' '+esc(s.sr):''}</h3><div class="ph">${file?'':'<p class="wn">Loading photo…</p>'}</div>${sh.length>1?`<div class="pn"><button type="button" aria-label="Previous photo">‹</button><span>Photo 1 of ${sh.length}</span><button type="button" aria-label="Next photo">›</button></div>`:''}
  ${O&&x[1]?`<p>${esc(x[1])}</p>`:''}<p><b>${ac?'AC '+esc(ac.n+' · '+ac.name):s.fl===4?'Inside Chandigarh':'AC blank in the sheet'}</b></p>${ac?`<p>PC ${esc(ac.pc+' · '+pcBy[ac.pc].name)}. District ${esc(diBy[ac.di].name)}</p>`:''}
  ${near(s)?`<p>On ${esc(s.hw.map(x=>G.hw[x].name).join(' / '))}</p>`:''}
- <p>Vendor: ${esc(s.ag)}${s.d?`, ${esc(fd(s.d))} 2026`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):D?', size 6 x 4':''}</p><p class="wn">${D&&s.c?esc(s.c)+' · ':''}${s.lat}, ${s.lng}</p>
+ <p>Vendor: ${esc(s.ag)}${s.d?`, ${esc(fd(s.d))} ${fy(s.d)}`:''}${s.tm?', '+esc(s.tm):''}${O?', size '+esc(x[2]):D?', size 6 x 4':''}</p><p class="wn">${D&&s.c?esc(s.c)+' · ':''}${s.lat}, ${s.lng}</p>
  ${note.map(t=>`<p class="wn">${esc(t)}</p>`).join('')}
  ${lock?'<label class="tkey">To see photos, paste the team link here once<input type="text" id="tkl" autocomplete="off" placeholder="Team link"></label>':''}
  <div class="a">${file?'':`<a class="btn" target="_blank" rel="noopener" href="${esc(url)}">Open photo</a>`}<a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}">Google Maps</a>${map.getZoom()<17.5?'<button type="button" class="btn zh">Zoom to site</button>':''}</div>`;
@@ -444,7 +444,7 @@ function side(){
  else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name+'. District '+diBy[st.di].name)+(c.t?`<p>${sites(c.t)}</p>`:none)+hws('Highways with sites')+no;
  else if(v==='hw')o=(R?head(R,sites(c.t)+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
  else if(whole()){const K=rk(),p=regs().map(p=>({p,...cnt(V.filter(s=>s[K]===p.n)),cv:new Set(V.filter(s=>s[K]===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>${LV()?'LED vans':'Sites'} by ${K==='di'?'district':'PC'} (${p.length})</h2>${p.map(x=>rowB(rname(x.p),x,p[0].t||1,`data-${K}="${x.p.n}"`)).join('')}`+no}
- else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs(LV()?'LED vans by AC':'Sites by AC'):none)+hws('Highways with sites')+no;
+ else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?(LV()&&a.every(x=>x[1].t===1)?`<p>${a.length===G.acs.filter(acOn).length?(a.length===1?'This AC':'Each AC'):`Each of these ${a.length} ACs`} has one LED van assigned.</p>`:acs(LV()?'LED vans by AC':'Sites by AC')):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o+vn;$('side').scrollTop=0;
 }
 // Analysis: one tab per creative. Focus, non-focus and vendor status first, then district, PC and highway.
@@ -554,5 +554,85 @@ async function start(saved){
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
+// ---------- live data from the Google Sheet. Each tab of the sheet holds one data set in the format it is supplied in. The page opens with its saved copy; the sheet is read alongside and takes over when it arrives. A tab that cannot be read keeps its saved copy.
+const SHEET={"id":"1pnJqb-kawgfcdLtHFgpKDXjBMyzAS-1wbMj5n5f3fv0","tabs":{"Key":0,"Flex":1192835639,"Wall":650049321,"OOH":779221600,"OOHlist":1649350329,"OOHsum":1334281340,"DWP":921860732,"DWPalloc":307764595,"Flexalloc":2036313361,"Wallalloc":1155069664,"LED":40536165,"Analysis":964014003}},LIVE={warn:[]};
+function z_csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);R.push(r);r=[];c=''}else c+=ch}if(c!==''||r.length){r.push(c);R.push(r)}return R}
+const z_nm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),z_n=v=>{const s=String(v??'').replace(/[,\s]/g,'');return s===''||isNaN(+s)?null:+s},z_i=v=>Math.trunc(z_n(v)||0),z_t=v=>String(v??'').replace(/\s+/g,' ').trim(),
+ z_ph=v=>[...new Set(z_t(v).match(/(?<!\d)[6-9]\d{9}(?!\d)/g)||[])].join(' / '),z_ac=v=>{const n=z_n(v);return Number.isInteger(n)&&n>=1&&n<=117?n:null},
+ z_skip=(tab,n,why)=>{if(n)LIVE.warn.push(`${tab}: ${n} row${n===1?'':'s'} skipped (${why})`)},z_base=()=>`https://docs.google.com/spreadsheets/d/${SHEET.id}/`;
+async function z_get(u){const r=await fetch(u+'&_='+Date.now(),{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('not readable ('+r.status+')');const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw Error('the sheet is not shared by link');return z_csv(t)}
+const z_tab=k=>z_get(z_base()+'export?format=csv&gid='+SHEET.tabs[k]);
+function z_head(R,need){const k=need.map(z_nm),i=R.findIndex(r=>{const h=r.map(z_nm);return k.every(x=>h.includes(x))});if(i<0)throw Error('heading missing: '+need.join(', '));const H=R[i].map(z_nm);return{c:n=>H.indexOf(z_nm(n)),rows:R.slice(i+1).filter(r=>r.some(x=>x&&x.trim()))}}
+// dates and times as the sheet shows them
+const z_date=v=>{v=z_t(v);let m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m){if(+m[2]>12&&+m[1]<=12)[m[1],m[2]]=[m[2],m[1]];return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:''},
+ z_day=v=>{const d=z_date(v);if(!d)return'';const[y,m,dd]=d.split('-');return y==='2026'&&(m==='12'&&+dd<=25||m==='11'&&+dd>25)?dd:d},z_hm=v=>{const m=z_t(v).match(/^(\d{1,2}):(\d{2})/);return m?m[1].padStart(2,'0')+':'+m[2]:''};
+// where a point is: its AC, and the highways within 1 km (the same rules as the saved data)
+function z_seg(lat,lng,L){const kx=Math.cos(lat*Math.PI/180)*111320,ky=110574;let m=1e9;for(const g of L)for(let i=1;i<g.length;i++){const ax=(g[i-1][1]-lng)*kx,ay=(g[i-1][0]-lat)*ky,dx=(g[i][1]-lng)*kx-ax,dy=(g[i][0]-lat)*ky-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0,d=Math.hypot(ax+t*dx,ay+t*dy);if(d<m)m=d}return m}
+const z_box=L=>{let a=99,b=0,c=99,d=0;for(const g of L)for(const[p,q]of g){if(p<a)a=p;if(p>b)b=p;if(q<c)c=q;if(q>d)d=q}return[a,b,c,d]};let z_ab,z_hb;
+function z_gac(lat,lng){z_ab||(z_ab=G.acs.map(a=>z_box(a.g)));for(let k=0;k<G.acs.length;k++){const b=z_ab[k];if(lat<b[0]||lat>b[1]||lng<b[2]||lng>b[3])continue;let inn=false;for(const g of G.acs[k].g)for(let i=0,j=g.length-1;i<g.length;j=i++){const[a,c]=g[i],[d,e]=g[j];if((c>lng)!==(e>lng)&&lat<(d-a)*(lng-c)/(e-c)+a)inn=!inn}if(inn)return G.acs[k].n}return null}
+function z_near(lat,lng){z_hb||(z_hb=G.hw.map(h=>z_box(h.g)));const d=[];G.hw.forEach((h,i)=>{const b=z_hb[i];if(lat<b[0]-.011||lat>b[1]+.011||lng<b[2]-.013||lng>b[3]+.013)return;const x=Math.round(z_seg(lat,lng,h.g));if(x<=1000)d.push([i,x])});if(!d.length)return[[],null];const mn=Math.min(...d.map(x=>x[1]));return[d.filter(x=>x[1]<=mn+1).map(x=>x[0]),mn]}
+const z_ok=(lat,lng)=>lat!=null&&lng!=null&&lat>29&&lat<33&&lng>73&&lng<77.6,z_fl=(ac,g,lat,lng)=>!ac?2:g!==ac&&z_seg(lat,lng,acBy[ac].g)>500?1:0,z_put=(o,ac)=>{const a=ac?acBy[ac]:null;o.ac=ac;o.pc=a?a.pc:null;o.di=a?a.di:null;return o};
+const z_read={
+ // first tab: settings in the first two columns, and the fixed AC table (only its Focus AC column is read)
+ Key(R){const set={};for(const r of R){const k=z_nm(r[0]),v=z_t(r[1]);if(k&&v)set[k]=v}const hi=R.findIndex(r=>{const h=r.map(z_nm);return h.includes('ac no')&&h.includes('focus ac')});let focus=null;if(hi>=0){const H=R[hi].map(z_nm),a=H.indexOf('ac no'),f=H.indexOf('focus ac');focus=new Set;let n=0;for(const r of R.slice(hi+1)){const k=z_ac(r[a]);if(k){n++;if(/^y/i.test(z_t(r[f])))focus.add(k)}}if(n!==117)throw Error(`the AC table must list all 117 ACs, found ${n}`)}return{set,focus}},
+ Analysis(R){const m=new Map;for(const r of R.slice(1)){const a=z_t(r[0]),b=z_t(r[1]);if(a&&b&&a!==b)m.set(a,b)}return m},
+ Flex:R=>z_sites(R,'F'),Wall:R=>z_sites(R,'W'),
+ OOH(R){const h=z_head(R,['site_code','vendor','latitude','longitude','visit_status']),c=h.c,g=(r,n)=>z_t(r[c(n)]),out=[],names=new Map(S.filter(s=>s.t==='O').map(s=>[s.ag.toLowerCase(),s.ag]));let bad=0;
+  for(const r of h.rows){if(z_nm(g(r,'visit_status'))!=='visited')continue;const code=g(r,'site_code'),old=z_sv.get('O|'+code.toLowerCase()),lat=z_n(g(r,'latitude')),lng=z_n(g(r,'longitude')),ok=z_ok(lat,lng);if(old&&old.lat===(ok?lat:null)&&old.lng===(ok?lng:null)){out.push({...old});continue}
+   if(!code){bad++;continue}const ac=ok?z_gac(lat,lng):null,[hw,dist]=ok?z_near(lat,lng):[[],null],ph=(g(r,'photos')||g(r,'starting_photo')).split(',')[0].trim(),ag=g(r,'vendor');
+   out.push(z_put({t:'O',no:z_n(g(r,'Sl. No.'))||out.length+1,ag:names.get(ag.toLowerCase())||ag,sr:code,d:z_day(g(r,'clickedAtDate').split(',')[0]||g(r,'starting_clickedAt')),tm:'',lat:ok?lat:null,lng:ok?lng:null,hw,dist,fl:0,g:ac,u:ph?ph.startsWith(G.oohUrl)?ph.slice(G.oohUrl.length):ph.split('/').pop():'@',x:[g(r,'media_type'),g(r,'location'),g(r,'width')&&g(r,'height')?g(r,'width')+' x '+g(r,'height'):'','',g(r,'comments')]},ac))}
+  z_skip('OOH',bad,'site code missing');if(!out.length)throw Error('no visited rows');return out},
+ // newer OOH list: visited sites per vendor and per AC, for the Analysis tab (some rows sit one column to the left)
+ OOHlist(R){const h=z_head(R,['site_code','vendor','visit_status','starting_latitude']),c=h.c,v=c('visit_status'),la=c('starting_latitude'),vc=new Map,ac={};let off=0;
+  for(const r of h.rows){const sh=z_nm(r[v])==='visited'?0:z_nm(r[v-1])==='visited'?-1:null;if(sh==null)continue;const ven=z_t(r[c('vendor')]);vc.set(ven,(vc.get(ven)||0)+1);
+   const m=z_sv.get('O|'+z_t(r[c('site_code')]).toLowerCase()),y=z_t(r[la+sh]),a=m&&m.ac||(/^(29|3[0-2])\.\d{2,}$/.test(y)?z_gac(+y,+z_t(r[la+sh+1])):null);if(a)ac[a]=(ac[a]||0)+1;else off++}
+  if(!vc.size)throw Error('no visited rows');return{vc,ac,off}},
+ OOHsum(R){const h=z_head(R,['Vendors Name','Total OOH']),l=h.rows.map(r=>[z_t(r[h.c('Vendors Name')]),z_n(r[h.c('Total OOH')])]).filter(r=>r[0]&&r[1]!=null&&!/^total/i.test(r[0]));if(!l.length)throw Error('no vendor rows');return l},
+ // allocation tabs
+ DWPalloc(R){const h=z_head(R,['AC No.','Assigned Vendor','Target DWP Units','Pasted Till Date']),c=h.c,d={};for(const r of h.rows){const n=z_ac(r[c('AC No.')]),v=z_t(r[c('Assigned Vendor')]);if(n&&v&&!d[n])d[n]=[v,z_i(r[c('Target DWP Units')]),z_i(r[c('Pasted Till Date')]),z_i(r[c('Approved Till Date')]),z_i(r[c('Disapproved Till Date')])]}return z_pack(d)},
+ Flexalloc(R){const h=z_head(R,['Vendor','AC No.','10*8 creatives per VS']),c=h.c,d={};for(const r of h.rows){const n=z_ac(r[c('AC No.')]),v=z_t(r[c('Vendor')]);if(n&&v&&!d[n])d[n]=[v,z_i(r[c('10*8 creatives per VS')])+z_i(r[c('8*6 creatives per VS')])]}return z_pack(d)},
+ Wallalloc(R){const h=z_head(R,['Vendor','AC No.','Sq. ft Alloted']),c=h.c,d={};let v='';for(const r of h.rows){v=z_t(r[c('Vendor')])||v;const n=z_ac(r[c('AC No.')]);if(n&&v&&!d[n])d[n]=[v,z_i(r[c('Sq. ft Alloted')])]}return z_pack(d)},
+ // LED van sheet: only AC, vendor, vehicle, driver and operator are read
+ LED(R){const h=z_head(R,['Vendor Name','AC No.','Vehicle No.','Driver Name','Operator Name','Operator No.']),c=h.c,dn=c('Driver Name')+1,nm=v=>/[A-Za-z]/.test(z_t(v))?z_t(v):'',ven=[],r=[],seen=new Set;let bad=0;
+  for(const o of h.rows){const v=z_t(o[c('Vendor Name')]).replace(/\s*\(.*$/,''),n=z_ac(o[c('AC No.')]);if(!v&&!z_t(o[c('AC No.')]))continue;if(!n||!v||seen.has(n)){bad++;continue}seen.add(n);let i=ven.indexOf(v);if(i<0)i=ven.push(v)-1;const veh=z_t(o[c('Vehicle No.')]);r.push([n,i,/^[6-9]\d{9}$/.test(veh)?'':veh,nm(o[c('Driver Name')]),z_ph(o[dn]),nm(o[c('Operator Name')]),z_ph(o[c('Operator No.')])])}
+  z_skip('LED vans',bad,'AC no. must be 1 to 117, not repeated, and the vendor filled');if(!r.length)throw Error('no van rows');return{ven,r:r.sort((a,b)=>a[0]-b[0])}}};
+function z_pack(d){const ven=[],ac={},K=Object.keys(d).map(Number).sort((a,b)=>a-b);if(K.length!==117)throw Error(`it must list all 117 ACs, found ${K.length}`);for(const n of K){const[v,...x]=d[n];let i=ven.indexOf(v);if(i<0)i=ven.push(v)-1;ac[n]=[i,...x]}return{ven,ac}}
+// flex and wall painting rows. A row already in the saved data (same photo link, same point) keeps its saved highway and checks; a new or moved row is worked out here.
+let z_sv=new Map;
+function z_sites(R,t){const h=z_head(R,['AC','Agency','Location']),c=h.c,cu=c(t==='F'?'Vendor URL':'Photo URL'),out=[];let bad=0;
+ for(const r of h.rows){const ag=z_t(r[c('Agency')]);if(!ag){bad++;continue}const m=z_t(r[c('Location')]).match(/(-?\d+\.\d+)\s*(?:%2C|,)\s*(-?\d+\.\d+)/i),lat=m?+m[1]:null,lng=m?+m[2]:null,ac=z_ac((z_t(r[c('AC')]).match(/^\d+/)||[])[0]),id=(z_t(r[cu]).match(/\/sites\/P[BW]-([\w-]+)/)||[])[1],no=z_n(r[c('S. No.')])||out.length+1,old=id&&z_sv.get(t+'|'+id)||z_sv.get(t+'#'+no);let o;
+  if(old&&old.lat===lat&&old.lng===lng){o={...old};if(id&&!/^[@~]/.test(old.u))o.u=id;if(old.ac!==ac)o.fl=lat==null?0:z_fl(ac,o.g,lat,lng)}
+  else{const ok=z_ok(lat,lng),[hw,dist]=ok?z_near(lat,lng):[[],null],g=ok?z_gac(lat,lng):null;o={t,lat:ok?lat:null,lng:ok?lng:null,hw,dist,g,fl:ok?z_fl(ac,g,lat,lng):ac?0:2,u:id||(old&&old.lat===lat?old.u:'@')}}
+  o.no=no;o.ag=ag;o.sr=t==='F'?z_t(r[c('Serial number')]):'';o.d=z_day(r[c('Submitted date')]);o.tm=z_hm(r[c('Submitted time (IST)')]);out.push(z_put(o,ac))}
+ z_skip(t==='F'?'Flex':'Wall painting',bad,'Agency is blank');if(!out.length)throw Error('no rows');return out}
+function z_mergePG(){if(!PG)return;const L=LIVE;if(L.DWPalloc)PG.DWP={...PG.DWP,...L.DWPalloc};if(L.Flexalloc)PG.Flex={...PG.Flex,...L.Flexalloc};if(L.Wallalloc)PG.Wall={...PG.Wall,...L.Wallalloc};
+ if(PG.OOH&&(L.OOHlist||L.OOHsum)){const cur=PG.OOH.vendors,vc=L.OOHlist?L.OOHlist.vc:null,cnt=n=>{if(!vc)return(cur.find(x=>x[0]===n)||[])[1]||0;let s=0;for(const[k,v]of vc)if(k.toLowerCase().startsWith(n.toLowerCase())||n.toLowerCase().startsWith(k.toLowerCase()))s+=v;return s};
+  PG.OOH={...PG.OOH,vendors:(L.OOHsum||cur.map(x=>[x[0],x[2]])).map(([n,a])=>[n,cnt(n),a]),...(L.OOHlist?{ac:L.OOHlist.ac,off:L.OOHlist.off}:{})}}}
+// wording of the Analysis tab, from the sheet's Analysis tab
+function z_word(n){const W=LIVE.Analysis;if(!W||!W.size)return;const one=x=>{const t=x.nodeValue,k=t.trim();if(!k)return;if(W.has(k))x.nodeValue=t.replace(k,W.get(k));else{const m=k.match(/^(.+?)(\s*\(.*\))$/);if(m&&W.has(m[1]))x.nodeValue=t.replace(m[1],W.get(m[1]))}};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);for(const e of[n,...n.querySelectorAll('[placeholder],[aria-label],[title]')])for(const a of['placeholder','aria-label','title']){const k=e.getAttribute&&e.getAttribute(a);if(k&&W.has(k))e.setAttribute(a,W.get(k))}}
+let z_ob;function z_words(){const v=$('va');if(!v||!LIVE.Analysis||!LIVE.Analysis.size)return;z_ob||(z_ob=new MutationObserver(M=>{z_ob.disconnect();for(const m of M){if(m.type==='characterData')z_word(m.target);else for(const n of m.addedNodes)z_word(n)}z_ob.observe(v,{childList:true,subtree:true,characterData:true})}));z_ob.disconnect();z_word(v);z_ob.observe(v,{childList:true,subtree:true,characterData:true})}
+function z_merge(){const K=LIVE.Key,s=K?K.set:null,row=o=>o;
+ if(s){const t=s['dashboard title'],p=s['line under the title'],d=s['data date'],e=document.querySelector('header p');if(t){document.querySelector('header h1').textContent=t;document.title=t}if(p||d)e.textContent=(p||e.textContent.replace(/[.,]?\s*As of .*$/i,'')).replace(/[.\s]+$/,'')+(d?'. As of '+d:(e.textContent.match(/[.,]?\s*As of .*$/i)||[''])[0])}
+ if(K&&K.focus){FOCUS.clear();for(const n of K.focus)FOCUS.add(n)}
+ const live=['Flex','Wall','OOH'].filter(k=>LIVE[k]),tt={Flex:'F',Wall:'W',OOH:'O'};if(live.length)S=S.filter(x=>!live.some(k=>tt[k]===x.t)).concat(...live.map(k=>LIVE[k]));
+ if(LIVE.LED){LED={asof:s&&s['data date']||LED&&LED.asof||'',...LIVE.LED};S=S.filter(x=>x.t!=='L').concat(LED.r.map((r,i)=>{const a=acBy[r[0]];return{t:'L',no:i+1,ac:a.n,pc:a.pc,di:a.di,ag:LED.ven[r[1]],sr:'',d:'',tm:'',lat:a.c[0],lng:a.c[1],hw:[],dist:0,fl:0,g:a.n,u:'@',x:r.slice(2)}}))}
+ z_mergePG();$('a2').innerHTML='';set({},false);if(!$('va').hidden)analysis();z_words()}
+function z_bar(){document.documentElement.dataset.note=LIVE.warn.join('. ')} // nothing is shown on the page: a tab that cannot be read quietly keeps its saved copy
+async function z_live(){if(!SHEET)return;const K=Object.keys(SHEET.tabs).filter(k=>z_read[k]),raw=await Promise.allSettled(K.map(z_tab));
+ for(let i=0;i<300&&!ready;i++)await new Promise(r=>setTimeout(r,100));if(!ready)return;
+ for(const s of S){if(s.t==='F'||s.t==='W'){if(!/^[@~]/.test(s.u))z_sv.set(s.t+'|'+s.u,s);z_sv.set(s.t+'#'+s.no,s)}else if(s.t==='O')z_sv.set('O|'+s.sr.toLowerCase(),s)}
+ const name={Key:'Key',Wall:'Wall painting',OOHlist:'OOH list',OOHsum:'OOH summary',DWPalloc:'DWP allocation',Flexalloc:'Flex allocation',Wallalloc:'Wall painting allocation',LED:'LED vans'};let ok=0;K.forEach((k,i)=>{try{if(raw[i].status!=='fulfilled')throw raw[i].reason;LIVE[k]=z_read[k](raw[i].value);ok++}catch(e){LIVE.warn.push(`${name[k]||k}: ${/fetch|network|load/i.test(e.message)?'could not be reached':e.message}. Showing the last saved data for it`)}});
+ if(ok)z_merge();document.documentElement.dataset.live=ok+'/'+K.length;z_bar()}
+// DWP: a small read first (code and point of every visited site). Only when that differs from the saved copy is the full tab read.
+async function z_dwp(){if(!SHEET||!SHEET.tabs.DWP)return;try{const gv=q=>z_get(z_base()+`gviz/tq?tqx=out:csv&headers=1&gid=${SHEET.tabs.DWP}&tq=`+encodeURIComponent(q)),H=(await gv('select * limit 0'))[0].map(z_t),L=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s},col=n=>{const i=H.indexOf(n);if(i<0)throw Error('heading missing: '+n);return L(i)},
+  sel=c=>gv(`select ${c.map(col).join(',')} where ${col('visit_status')}='Visited'`).then(r=>r.slice(1)),A=await sel(['site_code','latitude','longitude']),cur=new Map(S.filter(s=>s.t==='D').map(s=>[s.sr,s]));
+  if(!A.length)throw Error('no visited rows');let same=A.length===S.filter(s=>s.t==='D').length;if(same)for(const r of A){const o=cur.get(r[0]);if(!o||o.lat!==+r[1]||o.lng!==+r[2]){same=false;break}}
+  if(same){document.documentElement.dataset.dwp='same';return}
+  const B=await sel(['site_code','vendor','city','latitude','longitude','photos','comments','clickedAtTimes','clickedAtDate','constituency_serial']),rows=[],tc=s=>z_t(s).toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());let bad=0;
+  for(const r of B){const code=z_t(r[0]),lat=z_n(r[3]),lng=z_n(r[4]),old=cur.get(code);if(old&&old.lat===lat&&old.lng===lng){rows.push(old);continue}if(!code||!z_ok(lat,lng)){bad++;continue}const g=z_gac(lat,lng),ac=z_ac(r[9])||g;if(!ac){bad++;continue}const[hw,dist]=z_near(lat,lng);
+   rows.push(z_put({t:'D',no:0,ag:z_t(r[1]),sr:code,d:z_day(r[8].split(',')[0]),tm:z_hm(r[7].split(',')[0]),lat,lng,hw,dist:dist||0,fl:g&&g!==ac&&z_seg(lat,lng,acBy[ac].g)>500?1:0,g:g||ac,u:'',ph:r[5].split(',').map(z_t).filter(Boolean),k:'',c:tc(r[2]),q:z_t(r[6])},ac))}
+  z_skip('DWP',bad,'coordinates or AC missing');S=S.filter(s=>s.t!=='D').concat(rows);document.documentElement.dataset.dwp=rows.length;set({},false);z_bar()}
+ catch(e){LIVE.warn.push(`DWP: ${/fetch|network|load/i.test(e.message)?'could not be reached':e.message}. Showing the last saved data for it`);z_bar()}}
+z_live();
 }
 </script></body></html>
