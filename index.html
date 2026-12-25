@@ -99,28 +99,19 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(2,1fr);padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;text-align:left}.stack td:nth-child(-n+3){grid-column:1/-1}.stack td:nth-child(n+4)::before{content:attr(data-l);color:var(--mut);font-size:13px;display:block}.scroll{max-height:none}}
 
 body.an #f,body.an #kp{display:none}
-#va #an{display:block;max-width:1180px}#va #an section{margin-bottom:18px;padding:22px 24px}#an h2{font-size:22px;margin:0}#an .sub{max-width:none;margin:2px 0 0}
-.big{margin:10px 0 14px}.big b{display:block;font-size:clamp(52px,8vw,84px);line-height:1;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}.big span{font-size:17px;color:var(--mut)}
-.mix{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden}.mix i,.lr .br i{display:block;background:var(--c);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}.cards div{padding-top:4px}.cards b,.facts b{display:block;font-variant-numeric:tabular-nums;line-height:1.15}.cards b{font-size:34px}.cards span{display:flex;gap:7px;align-items:center;font-size:16px}.cards small{font-size:14px;color:var(--mut)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.facts b{font-size:24px}.facts span{font-size:15px;color:var(--mut)}
-#a6 .tt{margin:8px 0 0;font-size:17px;line-height:1.5}#a6 h3{font-size:18px;margin:16px 0 8px;color:var(--deep)}#a6 h4{font-size:16px;margin:0 0 4px;display:flex;gap:7px;align-items:center}#a6 .ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}#a6 ul{margin:0;padding-left:18px}#a6 li{font-size:15.5px;line-height:1.5;margin:0 0 6px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}#a6 li.in{opacity:1;transform:none}#an #a6 .sub{margin-top:12px}@media(max-width:760px){#a6 .ob{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#a6 li{transition:none}}
-#va #an #a5{border-top:4px solid #1a66d9}#an #a5 .big b{font-size:clamp(40px,6vw,60px)}#a5 .ls{margin-top:20px}#an .ls{margin-top:12px}.lr{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) repeat(4,64px) 76px;gap:0 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}.lr.in{opacity:1;transform:none}
-.lr>span{text-align:right}.lr>b{text-align:right;font-size:17px}.lr .nm_{font-weight:600;text-align:left}.lr small{display:block;font-size:13.5px;line-height:1.35;font-weight:400;color:var(--mut)}.lr .z{color:#6b7785}.lr .br{display:flex;gap:1px;height:12px}.lr .br i{border-radius:2px;flex:none}
-.lh{opacity:1;transform:none;border:0;font-size:14px;color:var(--mut);padding:4px 0}.lh span{white-space:nowrap}.lh .dot{width:9px;height:9px;margin-right:4px}.lh b{font-size:14px;font-weight:600}
-.mo{margin-top:12px;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--deep);font-weight:600;cursor:pointer}
-@media(max-width:760px){.cards,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}#va #an section{padding:16px}.lh{display:none}.lr{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 8px}.lr .nm_{grid-column:1/4}.lr>b{grid-column:4;grid-row:1;align-self:start}.lr .br{grid-column:1/-1}.lr>span{text-align:left}.lr>span:not(.nm_):not(.br)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
-@media(prefers-reduced-motion:reduce){.lr,.mix i,.lr .br i{transition:none}}
+#va #an{display:block;max-width:1180px}#va #an section{margin-bottom:18px;padding:22px 24px}#an h2{font-size:24px;margin:0 0 10px}#an h3{font-size:19px;margin:0 0 12px;color:var(--ink)}#an .sub{max-width:none;margin:10px 0 0}
+.t1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;gap:5px;margin-bottom:18px}.t1 button{height:52px;border:0;border-radius:6px;background:none;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}.t1 button:hover{background:#eef4fc}.t1 [aria-selected=true],.t1 [aria-selected=true]:hover{background:#1a66d9;color:#fff}.t1 [aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
+.t2{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-x:auto}.t2 button{flex:none;height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;font-size:16px;font-weight:600;color:var(--mut);cursor:pointer}.t2 button:hover{color:var(--deep)}.t2 [aria-selected=true]{color:var(--deep);border-bottom-color:#1a66d9}
+.hd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hd b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--deep)}.hd span{font-size:16px;color:var(--mut)}
+.tb{overflow-x:auto}#an table{width:100%;border-collapse:collapse;font-size:15.5px}#an th,#an td{position:static;text-align:left;white-space:normal;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);background:none;vertical-align:top;font-variant-numeric:tabular-nums}#an th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom}#an th.r,#an td.r{text-align:right}#an th button{border:0;background:none;padding:4px 0;font:inherit;color:inherit;text-align:inherit;cursor:pointer}#an th button:hover{color:var(--deep);text-decoration:underline}#an th[aria-sort] button{color:var(--deep)}#an th[aria-sort=ascending] button::after{content:" ↑"}#an th[aria-sort=descending] button::after{content:" ↓"}
+#an td:last-child,#an th:last-child{padding-right:0}#an table[data-id] td:last-child,#an table[data-id] th:last-child{padding-left:10px}#an .to td{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}#an .pm td:first-child{font-weight:600;width:200px}#an .pm th.r,#an .pm td.r{width:170px;padding-right:32px}#an .pm td b{font-size:18px}#an .pm td:last-child{color:var(--mut)}
+.st{white-space:nowrap}.st.y{color:#146c2e;font-weight:600}.st.n{color:#b3261e;font-weight:600}
+#an tbody tr{animation:rowin .4s both;animation-delay:calc(var(--k,0)*28ms)}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
+.mo{margin-top:14px;height:46px;padding:0 20px;border:1px solid #1a66d9;border-radius:6px;background:#fff;color:var(--deep);font-weight:600;cursor:pointer}.mo:hover{background:#eef4fc}#an #q{display:block;margin:14px 0 6px;max-width:340px;width:100%}
+@media(max-width:760px){.t1{grid-template-columns:1fr 1fr}.hd{grid-template-columns:1fr 1fr}#va #an section{padding:16px}#an table[data-id]{min-width:640px}#an table[data-id=hw]{min-width:500px}#an .pm td:first-child,#an .pm td.r,#an .pm th.r{width:auto;padding-right:14px}.t2 button{padding:0 11px}#an table[data-id] td:first-child,#an table[data-id] th:first-child{position:sticky;left:0;background:#fff;max-width:150px}}
+@media(prefers-reduced-motion:reduce){#an tbody tr{animation:none}}
 </style>
-<main id="va" hidden><div id="an">
-<section id="a0"><h2>Overall</h2><div class="big"><b data-n="0">0</b><span>Total sites</span></div><div class="mix" id="mx"></div><div class="cards" id="cd"></div><div class="facts" id="fa"></div></section>
-<section id="a6"><h2>Observations</h2><div id="ob"></div></section>
-<section id="a5"><h2>Focus ACs</h2><p class="sub"></p><div class="big"><b data-n="0">0</b><span></span></div><div class="mix" id="fx"></div><div class="cards" id="fd"></div><div class="ls"></div></section>
-<section id="a1"><h2>AC analysis</h2><p class="sub"></p><input id="q" type="search" placeholder="Search AC, PC or district" aria-label="Search AC, PC or district"><div class="ls"></div></section>
-<section id="a2"><h2>PC analysis</h2><p class="sub"></p><div class="ls"></div></section>
-<section id="a3"><h2>District analysis</h2><p class="sub"></p><div class="ls"></div></section>
-<section id="a4"><h2>Highway analysis</h2><p class="sub"></p><div class="ls"></div></section>
-</div></main>
+<main id="va" hidden><div id="an"><div id="a0"></div><section id="a1"></section><section id="a2"></section><section id="a3"></section></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -144,7 +135,7 @@ const TY={F:['flex','Flex','flex'],W:['wall','Wall painting','wall painting'],O:
 // DWP has far more rows, so its file is fetched only when DWP is first chosen
 let DW=0,PG=null;const wait=()=>st.ty==='D'&&DW!==2;
 async function loadD(){DW=1;try{const d=window.DATA?.dwp||await get('dwp.json?v=738e94bd'),p2=n=>String(n).padStart(2,'0');
- PG=window.DATA?.progress||await get('progress.json?v=ca8db124').catch(()=>null);S=S.concat(d.r.map(r=>{const t=new Date((d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;DW=2}catch(e){DW=0}}
+ PG=window.DATA?.progress||await get('progress.json?v=f65533b6').catch(()=>null);S=S.concat(d.r.map(r=>{const t=new Date((d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;DW=2}catch(e){DW=0}}
 let DB;const shots=s=>s.t==='D'?s.u.split(',').map(p=>{const[t,c]=p.split(':').reverse();return DB.base+encodeURI(`${c||s.sr}_${DB.start}000_${DB.start+parseInt(t,36)}000_${s.k}`)}):[];
 const fd=d=>+d+(+d>25?' Nov':' Dec');
 const group=(a,k)=>{const m=new Map;for(const s of a)for(const x of [].concat(k(s))){if(!m.has(x))m.set(x,[]);m.get(x).push(s)}return m};
@@ -438,69 +429,57 @@ function side(){
  else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o+vn;$('side').scrollTop=0;
 }
-// Analysis: all four types across Punjab, whatever is chosen on the map. Numbers count up and bars grow as they come into view.
-const FOCUS=new Set([1,2,3,4,5,7,15,16,17,18,29,30,31,33,34,35,36,37,39,40,41,42,43,45,47,49,50,52,55,56,57,59,60,61,62,63,64,65,66,73,76,80,81,82,92,101,103,108,110,111,112,114,115,116,117]),TK=['F','W','O','D'];const open_=new Set;let badD=false;
-const seen_='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen_.unobserve(e.target);reveal(e.target)}}),{rootMargin:'0px 0px -4% 0px'}):null;
-function reveal(e){e.classList.add('in');e.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');const n=[...e.querySelectorAll('[data-n]')];tween(e.id==='a0'||e.id==='f0'?1500:700,k=>{const q=1-(1-k)**3;for(const x of n)x.textContent=nf(Math.round(x.dataset.n*q))})}
-const watch=l=>l.forEach(e=>seen_?seen_.observe(e):reveal(e));
-const num=n=>`<b data-n="${n}">0</b>`,dot=t=>`<i class="dot" style="--c:var(--${TY[t][0]})"></i>`;
-const segs=(c,mx)=>TK.map(t=>[t,c[t.toLowerCase()]]).filter(x=>x[1]).map(([t,n])=>`<i style="--c:var(--${TY[t][0]})" data-w="${n/mx*100}"></i>`).join('');
-function list(id,rows,what,all){
- const mx=Math.max(1,...rows.map(x=>x.t)),ex=open_.has(id),l=all||ex?rows:rows.slice(0,10),e=$(id).querySelector('.ls');
- e.innerHTML=rows.length?`<div class="lr lh"><span class="nm_">${what}</span><span></span>${TK.map(t=>`<span>${dot(t)}${t==='W'?'Wall':TY[t][1]}</span>`).join('')}<b>Total</b></div>`+l.map(x=>`<div class="lr"><span class="nm_">${esc(x.name)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><span class="br">${segs(x,mx)}</span>${TK.map(t=>{const n=x[t.toLowerCase()];return`<span data-l="${t==='W'?'Wall':TY[t][1]}"${n?'':' class="z"'}>${nf(n)}</span>`}).join('')}${num(x.t)}</div>`).join('')+(!all&&rows.length>10?`<button type="button" class="mo" aria-expanded="${ex}">${ex?'Show only 10':`Show all ${rows.length} ${/C$/.test(what)?what.replace('Focus','focus'):what.toLowerCase()}s`}</button>`:''):'<p>No AC matches that search.</p>';
- watch([...e.querySelectorAll('.lr:not(.lh)')]);const b=e.querySelector('.mo');if(b)b.onclick=()=>{ex?open_.delete(id):open_.add(id);list(id,rows,what,all);if(ex)$(id).scrollIntoView({block:'start'})};
-}
-const desc=(a,b)=>b.t-a.t;let ACR=[];
-// Observations: every line is a rule. The wording stays, the numbers and names come from the data, and a gap is left out when there is none.
-const OB={few:100,names:8,nearly:95};
-function observe(c,fo,fc,dis){
- const B=x=>`<b>${x}</b>`,I=n=>n.toLocaleString('en-IN'),p=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%',sum=(l,f)=>l.reduce((s,x)=>s+f(x),0),nm=a=>esc(a.name.replace(/^\d+ · /,'').replace(' (SC)','')),
-  and=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||'',some=l=>l.length>OB.names+1?l.slice(0,OB.names).join(', ')+` and ${l.length-OB.names} more`:and(l),is=(n,a,b)=>n===1?a:b,
-  card=(h,l,t)=>{l=l.filter(Boolean);return l.length?`<div><h4>${t?dot(t):''}${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''},box=(h,l)=>{l=l.filter(Boolean);return l.length?`<h3>${h}</h3><div class="ob">${l.join('')}</div>`:''};
- const N={F:'Flex',W:'Wall painting',O:'OOH',D:'DWP'},v=(a,t)=>a[t.toLowerCase()];
- // work done against the plan, per vendor
- const plan=(d,t)=>{if(!d?.vendors?.length)return'';const V=d.vendors.map(([n,a,b])=>({n:esc(n),a,b,q:b?a/b:1,r:Math.max(0,b-a)})).sort((x,y)=>y.q-x.q),a=sum(V,x=>x.a),b=sum(V,x=>x.b),r=sum(V,x=>x.r),slow=V.filter(x=>x.r&&x.q<a/b),near_=V.filter(x=>x.r&&x.q*100>=OB.nearly),over=V.filter(x=>x.a>x.b),done=V.filter(x=>x.a===x.b);
-  return card(N[t],[`${B(p(a,b))} done: ${I(a)} of ${I(b)}. ${r?`${I(r)} still pending.`:'Nothing is pending.'}`,d.sizes&&'Sizes allocated: '+and(d.sizes.map(([s,n])=>`${I(n)} of ${esc(s)}`))+'.','By vendor: '+V.map(x=>`${x.n} ${p(x.a,x.b)} (${I(x.a)} of ${I(x.b)})`).join('; ')+'.',
-   slow.length&&`Below the average: ${and(slow.map(x=>x.n).reverse())}. ${is(slow.length,'It holds','They hold')} ${B(p(sum(slow,x=>x.r),r))} of the pending work (${I(sum(slow,x=>x.r))}).`,
-   done.length&&`Finished: ${and(done.map(x=>x.n))}.`,near_.length&&`Almost finished: ${and(near_.map(x=>`${x.n} (${I(x.r)} left)`))}.`,over.length&&`Above plan: ${and(over.map(x=>`${x.n} by ${I(x.a-x.b)}`))}.`,...(d.notes||[]).map(esc)],t)};
- const P=PG||{},w=P.Wall,al=['DWP','Flex','OOH'].flatMap(k=>P[k]?.vendors||[]);
- // focus seats
- const n=fo.length,oth=ACR.filter(a=>!FOCUS.has(a.n)),ot=sum(oth,a=>a.t),top=fo.slice(0,10),low=fo.filter(a=>a.t<OB.few),types=a=>TK.filter(t=>v(a,t)).length,one=fo.filter(a=>types(a)===1),all4=fo.filter(a=>types(a)===4),seats=k=>`${k} focus ${is(k,'seat','seats')}`,
-  fh=S.filter(s=>FOCUS.has(s.ac)&&near(s)).length,ah=S.filter(near).length;
- const share=t=>{const m=new Map;for(const s of S)if(s.t===t&&s.ag){const x=m.get(s.ag)||{n:esc(s.ag),f:0,t:0};x.t++;if(FOCUS.has(s.ac))x.f++;m.set(s.ag,x)}const l=[...m.values()].filter(x=>x.t>=50).sort((a,b)=>a.f/a.t-b.f/b.t);return l.length>1&&l[0].f/l[0].t<.5?`${N[t]} vendor with the least work in focus seats: ${l[0].n}, ${I(l[0].f)} of its ${I(l[0].t)} sites (${p(l[0].f,l[0].t)}).`:''};
- // districts
- const dt=dis.map(d=>({...d,avg:d.t/d.acs,fs:fo.filter(a=>a.di===d.n)})),lowD=[...dt].sort((a,b)=>a.avg-b.avg),avgAll=sum(dt,d=>d.t)/ACR.length,fd_=dt.filter(d=>d.fs.length).map(d=>({...d,fa:sum(d.fs,a=>a.t)/d.fs.length})).sort((a,b)=>a.fa-b.fa),r0=Math.round,most=[...dt].sort((a,b)=>b.t-a.t);
- return`<p class="tt">${B(I(c.t))} sites in total: ${and(TK.map(t=>`${I(v(c,t))} ${N[t]}`))}. They cover ${ACR.filter(a=>a.t).length} of ${ACR.length} ACs and ${dt.filter(d=>d.t).length} of ${dt.length} districts.${al.length?` Work done across DWP, Flex and OOH is ${B(p(sum(al,x=>x[1]),sum(al,x=>x[2])))} (${I(sum(al,x=>x[1]))} of ${I(sum(al,x=>x[2]))}).`:''}</p>`
- +box('Work done so far',[plan(P.DWP,'D'),plan(P.Flex,'F'),plan(P.OOH,'O'),w&&card(N.W,[w.vendors?'':w.sqft&&`${B(I(w.sqft)+' sq. ft.')} allocated for designing.`,`${B(I(c.w))} wall ${is(c.w,'painting','paintings')} on this dashboard.`,...(w.notes||[]).map(esc)],'W')])
- +box('Focus seats',[card('Where we stand',[`${n} focus seats are ${B(p(n,ACR.length))} of all ACs and have ${B(p(fc.t,c.t))} of all sites (${I(fc.t)} of ${I(c.t)}).`,`Average per focus seat: ${B(I(r0(fc.t/n)))} sites. Average in the other ${oth.length} ACs: ${B(I(r0(ot/oth.length)))}.`,'Share of each type in focus seats: '+and(TK.map(t=>`${N[t]} ${p(v(fc,t),v(c,t))}`))+'.',`Top 3: ${and(fo.slice(0,3).map(a=>`${nm(a)} (${I(a.t)})`))}. The top 10 have ${B(p(sum(top,a=>a.t),fc.t))} of focus sites.`,`On highways: ${I(fh)} focus sites, ${p(fh,ah)} of all highway sites.`,all4.length&&`${B(seats(all4.length))} ${is(all4.length,'has','have')} all four types: ${some(all4.map(nm))}.`]),
-  card('Gaps to act on',[low.length&&`${B(seats(low.length))} ${is(low.length,'has','have')} fewer than ${OB.few} sites: ${some([...low].reverse().map(a=>`${nm(a)} (${a.t})`))}.`,...['F','D','O','W'].map(t=>{const z=fo.filter(a=>!v(a,t));return z.length&&`${B(`${N[t]} is missing in ${z.length} of ${n}`)}: ${some(z.map(nm))}.`}),one.length&&`${B(seats(one.length))} ${is(one.length,'depends','depend')} on a single type: ${some(one.map(nm))}.`,ot&&`${B(p(ot,c.t))} of sites (${I(ot)}) are outside focus seats. Highest: ${and([...oth].sort(desc).slice(0,3).map(a=>`${nm(a)} (${I(a.t)})`))}.`,share('F'),share('D')])])
- +box('Districts',[card('Coverage',[`Most sites: ${and(most.slice(0,3).map(d=>`${nm(d)} (${I(d.t)})`))}.`,`Fewest per AC: ${and(lowD.slice(0,3).map(d=>`${nm(d)} (${r0(d.avg)})`))}. The Punjab average is ${r0(avgAll)}.`,fd_.length>3&&`Fewest per focus seat: ${and(fd_.slice(0,3).map(d=>`${nm(d)} (${r0(d.fa)})`))}. The focus average is ${r0(fc.t/n)}.`]),
-  card('What is missing',['F','D','O','W'].map(t=>{const z=lowD.filter(d=>!v(d,t));return z.length&&`${B(`No ${N[t]} in ${z.length} ${is(z.length,'district','districts')}`)}: ${some(z.map(nm))}.`}))]);
-}
-function acList(){const q=$('q').value.trim().toLowerCase();list('a1',ACR.filter(x=>!q||(x.name+' '+x.sub).toLowerCase().includes(q)),'AC',!!q)}
-function analysis(){
+// Analysis: one tab per creative. Focus, non-focus and vendor status first, then district, PC and highway.
+const FOCUS=new Set([1,2,3,4,5,7,15,16,17,18,29,30,31,33,34,35,36,37,39,40,41,42,43,45,47,49,50,52,55,56,57,59,60,61,62,63,64,65,66,73,76,80,81,82,92,101,103,108,110,111,112,114,115,116,117]),AN={c:'D',s:'f',g:'di',ac:false,hw:false,q:''},NA={D:'DWP',F:'Flex',O:'OOH',W:'Wall painting'},KP={D:'DWP',F:'Flex',O:'OOH',W:'Wall'};let badD=false,z_sortBy={};
+const z_In=n=>n.toLocaleString('en-IN'),z_cap=(d,a)=>a==null?d:Math.min(d,a),z_pct=(d,a)=>!a?'–':d>=a?'100%':Math.min(99.9,d/a*100).toFixed(1)+'%',z_add=(l,f)=>l.reduce((s,x)=>s+(f(x)||0),0),z_bare=s=>s.replace(' (SC)','');
+const z_num=n=>`<b data-n="${n}">0</b>`,z_desc=(a,b)=>b.dn-a.dn;
+// done never shows more than what was allotted, on every line
+function z_rowsOf(t){const P=PG?.[KP[t]],by=group(S.filter(s=>s.t===t&&s.ac),s=>s.ac);
+ return G.acs.map(a=>{const p=t==='O'?null:P?.ac?.[a.n],al=p?p[1]:null,raw=t==='O'?P?.ac?.[a.n]||0:t==='D'&&p?p[2]:(by.get(a.n)||[]).length,sq=t==='W';return{n:a.n,name:a.name,di:a.di,pc:a.pc,fo:FOCUS.has(a.n),ven:p?P.ven[p[0]]:'',al,dn:sq?raw:z_cap(raw,al),raw,ok:t==='D'&&p?p[3]:null,no:t==='D'&&p?p[4]:null}})}
+const z_sumUp=(l,t)=>{const al=l.some(x=>x.al!=null)?z_add(l,x=>x.al):null,raw=z_add(l,x=>x.raw);return{al,dn:t==='W'?raw:z_cap(raw,al),ok:z_add(l,x=>x.ok),no:z_add(l,x=>x.no)}};
+function z_vendorsOf(t,R){const P=PG?.[KP[t]];if(P?.vendors)return P.vendors.map(([v,d,a])=>({name:v,al:a,dn:z_cap(d,a)}));if(!P?.ven)return[];
+ const by=group(S.filter(s=>s.t===t),s=>s.ag);return P.ven.map(v=>{const l=R.filter(a=>a.ven===v),al=z_add(l,x=>x.al),raw=t==='D'?z_add(l,x=>x.raw):(by.get(v)||[]).length;return{name:v,acs:l.length,fo:l.filter(a=>a.fo).length,al,dn:t==='W'?raw:z_cap(raw,al),no:z_add(l,x=>x.no)}})}
+// tables: a click on a heading sorts by it
+function z_table(id,cols,rows,o={}){const s=z_sortBy[id];let l=[...rows];if(s){const f=cols[s.i]?.v;if(f)l.sort((a,b)=>{const x=f(a),y=f(b);return(typeof x==='string'?x.localeCompare(y):(x??-1)-(y??-1))*s.d})}if(o.max)l=l.slice(0,o.max);
+ return`<div class="tb"><table data-id="${id}"><thead><tr>${cols.map((c,i)=>`<th${c.t?'':' class="r"'}${s?.i===i?` aria-sort="${s.d>0?'ascending':'descending'}"`:''}><button type="button" data-i="${i}">${c.h}</button></th>`).join('')}</tr></thead><tbody>${l.map((x,k)=>`<tr style="--k:${Math.min(k,14)}">${cols.map(c=>`<td${c.t?'':' class="r"'}>${c.f?c.f(x):c.t?esc(String(c.v(x))):c.v(x)==null?'–':z_In(c.v(x))}</td>`).join('')}</tr>`).join('')}${o.total?`<tr class="to">${cols.map(c=>`<td${c.t?'':' class="r"'}>${c.s===undefined?'':c.s}</td>`).join('')}</tr>`:''}</tbody></table></div>`}
+const z_state=(x,t)=>{const c=x.dn===0?'n':x.al!=null&&t!=='W'&&x.dn>=x.al?'y':'p';return`<span class="st ${c}">${{n:'Not started',y:'Completed',p:x.al==null||t==='W'?'Started':'In progress'}[c]}</span>`};
+// allocated / done / pending / % columns; Wall painting is allotted in sq. ft. but reported as paintings, so it has no pending or %
+const z_work=t=>t==='W'?[{h:'Allocated (sq. ft.)',v:x=>x.al},{h:'Paintings done',v:x=>x.dn}]:[{h:'Allocated',v:x=>x.al},{h:'Done',v:x=>x.dn},{h:'Pending',v:x=>x.al==null?null:x.al-x.dn},{h:'Done %',v:x=>x.al?x.dn/x.al:null,f:x=>`<b>${z_pct(x.dn,x.al)}</b>`}];
+const z_works=t=>AN.c==='O'?[{h:'Sites done',v:x=>x.dn}]:z_work(t);
+function z_status(t,R){const f=AN.s==='f',l=R.filter(a=>a.fo===f),k=z_sumUp(l,t),all=z_sumUp(R,t),W=t==='W',has=k.al!=null&&!W,done=l.filter(a=>has&&a.dn>=a.al&&a.dn),zero=l.filter(a=>!a.dn),mid=l.length-done.length-zero.length,nm=(a,n)=>`${esc(z_bare(a.name))}${n==null?'':` (${z_In(n)})`}`,few=(a,g)=>a.slice(0,5).map(x=>nm(x,g?.(x))).join(', ')+(a.length>5?` and ${a.length-5} more`:''),w=f?'focus':'non-focus',
+  top=[...l].filter(a=>a.dn).sort(z_desc).slice(0,3),pend=has?[...l].filter(a=>a.al>a.dn).sort((a,b)=>b.al-b.dn-a.al+a.dn).slice(0,3):[];
+ const p=[['ACs',l.length,`${z_pct(l.length,R.length)} of all ACs`],k.al!=null&&[W?'Allocated (sq. ft.)':'Allocated',z_In(k.al),`${z_pct(k.al,all.al)} of total allocation`],[W?'Paintings done':t==='O'?'Sites done':'Done',z_In(k.dn),has?`${z_pct(k.dn,k.al)} of ${w} allocation`:`${z_pct(k.dn,all.dn)} of all ${NA[t]}`],has&&['Pending',z_In(k.al-k.dn),pend.length?'Most pending: '+few(pend,a=>a.al-a.dn):''],
+  t==='D'&&['Approved',z_In(k.ok),`${z_pct(k.ok,k.ok+k.no)} of pasted`],t==='D'&&['Disapproved',z_In(k.no),k.no?'Most: '+few([...l].filter(a=>a.no).sort((a,b)=>b.no-a.no).slice(0,3),a=>a.no):''],
+  has&&['ACs completed',done.length,few(done)],[has?'ACs in progress':'ACs started',mid,top.length?`Most done: ${few(top,a=>a.dn)}`:''],['ACs not started',zero.length,few(zero)]].filter(Boolean);
+ return`<div class="tb"><table class="pm"><thead><tr><th>Parameter</th><th class="r">${f?'Focus ACs':'Non-focus ACs'}</th><th>Details</th></tr></thead><tbody>${p.map((x,i)=>`<tr style="--k:${i}"><td>${x[0]}</td><td class="r"><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>
+ <button type="button" class="mo" data-x="ac" aria-expanded="${AN.ac}">${AN.ac?'Hide AC analysis':`Expand AC analysis (${l.length} ACs)`}</button>${AN.ac?`<input id="q" type="search" value="${esc(AN.q)}" placeholder="Search AC, district or vendor" aria-label="Search AC, district or vendor"><div id="al">${z_acTable(t,l)}</div>`:''}`}
+function z_acTable(t,l){const q=AN.q.trim().toLowerCase(),r=l.filter(a=>!q||`${a.n} ${a.name} ${diBy[a.di].name} ${a.ven}`.toLowerCase().includes(q));
+ return r.length?z_table('ac',[{h:'AC',t:1,v:x=>x.name,f:x=>`<b>${x.n} · ${esc(x.name)}</b>`},{h:'District',t:1,v:x=>diBy[x.di].name},...(t==='O'?[]:[{h:'Vendor',t:1,v:x=>x.ven}]),...z_works(t),...(t==='D'?[{h:'Disapproved',v:x=>x.no}]:[]),{h:'Status',t:1,v:x=>x.dn?x.al!=null&&x.dn>=x.al?2:1:0,f:x=>z_state(x,t)}],r):'<p>No AC matches that search.</p>'}
+function z_vendorTab(t,R){const l=z_vendorsOf(t,R).sort((a,b)=>t==='W'?b.dn-a.dn:b.dn/b.al-a.dn/a.al),k={al:z_add(l,x=>x.al),dn:z_add(l,x=>x.dn)},ex=t!=='O',W=t==='W',c=z_work(t);c[0].s=z_In(k.al);c[1].s=z_In(k.dn);if(!W){c[2].s=z_In(k.al-k.dn);c[3].s=z_pct(k.dn,k.al)}
+ return z_table('ve',[{h:'Vendor',t:1,v:x=>x.name,f:x=>`<b>${esc(x.name)}</b>`,s:`Total (${l.length} vendors)`},...(ex?[{h:'ACs allotted',v:x=>x.acs,s:z_add(l,x=>x.acs)},{h:'Focus ACs',v:x=>x.fo,s:z_add(l,x=>x.fo)}]:[]),...c,...(t==='D'?[{h:'Disapproved',v:x=>x.no,s:z_In(z_add(l,x=>x.no))}]:[]),{h:'Status',t:1,v:x=>x.dn,f:x=>z_state(x,t)}],l,{total:1})}
+function z_region(t,R){const g=AN.g;if(g==='hw'){const m=new Map(tally(S.filter(s=>s.t===t)).map(x=>[x.i,x.t])),l=G.hw.map((x,i)=>({name:x.name,r:x.r?ends(x):'',km:x.km,dn:m.get(i)||0})).sort(z_desc);
+  return z_table('hw',[{h:'Highway',t:1,v:x=>x.name,f:x=>`<b>${esc(x.name)}</b>`},{h:'Route',t:1,v:x=>x.r},{h:'Length (km)',v:x=>x.r?Math.round(x.km):null},{h:`${NA[t]} on highway`,v:x=>x.dn}],l,{max:AN.hw?0:10})+`<button type="button" class="mo" data-x="hw" aria-expanded="${AN.hw}">${AN.hw?'Show only 10':`Show all ${l.length} highways`}</button>`}
+ const l=(g==='di'?G.dis:G.pcs).map(p=>{const m=R.filter(a=>a[g]===p.n);return{name:p.name,pre:g==='pc'?p.n+' · ':'',acs:m.length,fo:m.filter(a=>a.fo).length,zero:m.filter(a=>!a.dn).length,...z_sumUp(m,t),dn:z_add(m,a=>a.dn)}}).sort((a,b)=>t==='O'||t==='W'?b.dn-a.dn:b.dn/b.al-a.dn/a.al);
+ return z_table(g,[{h:g==='di'?'District':'PC',t:1,v:x=>x.name,f:x=>`<b>${x.pre}${esc(x.name)}</b>`},{h:'ACs',v:x=>x.acs},{h:'Focus ACs',v:x=>x.fo},...z_works(t),{h:'ACs not started',v:x=>x.zero},{h:'Status',t:1,v:x=>x.dn,f:x=>z_state(x,t)}],l)}
+const z_tabs=(k,l,cl)=>`<div class="${cl}" role="tablist">${l.map(([v,n])=>`<button type="button" role="tab" data-k="${k}" data-v="${v}" aria-selected="${AN[k]===v}">${n}</button>`).join('')}</div>`;
+function analysis(why){
  if($('va').hidden)return;
  if(DW!==2){$('an').hidden=true;$('load').hidden=false;$('load').textContent=badD?'The DWP data did not load. Check the connection and reload the page.':'Loading the analysis…';
   if(!DW&&!badD)loadD().then(()=>{badD=!DW;if(!DW&&st.ty==='D')st.ty='';if(DW)$('load').hidden=true;set({},false)});return}
- $('load').hidden=true;$('an').hidden=false;if(ACR.length){watch(document.querySelectorAll('#an .lr:not(.in):not(.lh)'));return}
- const c=cnt(S),by=group(S.filter(s=>s.ac),s=>s.ac),zero={f:0,w:0,o:0,d:0,t:0},of=a=>a.length?cnt(a):zero,on=S.filter(near).length;
- ACR=G.acs.map(a=>({n:a.n,name:a.n+' · '+a.name,sub:'PC '+pcBy[a.pc].name+', '+diBy[a.di].name+' district',pc:a.pc,di:a.di,...of(by.get(a.n)||[])})).sort(desc);
- const reg=(l,k,nm)=>l.map(p=>{const m=ACR.filter(a=>a[k]===p.n),v=m.reduce((s,a)=>{for(const i in zero)s[i]+=a[i];return s},{...zero});return{n:p.n,acs:m.length,name:nm(p),sub:`${m.filter(a=>a.t).length} of ${pl(m.length,'AC')} with sites`,...v}}).sort(desc);
- const pcs=reg(G.pcs,'pc',p=>p.n+' · '+p.name),dis=reg(G.dis,'di',p=>p.name),hm=new Map(tally(S).map(x=>[x.i,x]));
- const hws=G.hw.map((x,i)=>({name:x.name,sub:x.r?ends(x)+', about '+nf(x.km)+' km':'',num:!x.id.includes('no'),...zero,...(({f,w,o,d,t})=>({f,w,o,d,t}))(hm.get(i)||zero)})).sort(desc);
- const has=l=>l.filter(x=>x.t).length,say=(l,w)=>`${has(l)} of ${l.length} ${w} have sites. Most: ${l[0].name} (${nf(l[0].t)}).`,no=S.filter(s=>!s.ac).length;
- $('a0').querySelector('.big b').dataset.n=c.t;$('mx').innerHTML=segs(c,c.t);
- $('cd').innerHTML=TK.map(t=>{const n=c[t.toLowerCase()];return`<div>${num(n)}<span>${dot(t)}${TY[t][1]}</span><small>${(n/c.t*100).toFixed(1)}% of all sites</small></div>`}).join('');
- $('fa').innerHTML=[[has(ACR),`of ${ACR.length} ACs with sites`],[has(pcs),`of ${pcs.length} PCs with sites`],[has(dis),`of ${dis.length} districts with sites`],[on,'sites on highways']].map(([n,l])=>`<div>${num(n)}<span>${l}</span></div>`).join('');
- const sub=(id,t)=>$(id).querySelector('.sub').textContent=t;
- sub('a1',say(ACR,'ACs')+(no?` ${pl(no,'site')} with no AC ${no===1?'is':'are'} counted only in the overall total.`:''));sub('a2',say(pcs,'PCs'));sub('a3',say(dis,'districts'));
- sub('a4',`${nf(on)} sites are within ${NEAR} m of a highway. ${has(hws)} of ${hws.length} roads have sites. A stretch with two highway numbers counts for both.`);
- const fo=ACR.filter(a=>FOCUS.has(a.n)),fc=fo.reduce((s,a)=>{for(const i in zero)s[i]+=a[i];return s},{...zero}),fe=$('a5');
- sub('a5',say(fo,'focus ACs'));fe.querySelector('.big b').dataset.n=fc.t;fe.querySelector('.big span').textContent=`sites in ${fo.length} focus ACs, ${(fc.t/c.t*100).toFixed(1)}% of all sites`;$('fx').innerHTML=segs(fc,fc.t);
- $('fd').innerHTML=TK.map(t=>{const n=fc[t.toLowerCase()];return`<div>${num(n)}<span>${dot(t)}${TY[t][1]}</span><small>${(n/c[t.toLowerCase()]*100).toFixed(1)}% of all ${TY[t][1]}</small></div>`}).join('');
- list('a5',fo,'Focus AC');$('ob').innerHTML=observe(c,fo,fc,dis);watch([...fe.querySelectorAll('.big,.cards'),$('fx')]);
- acList();list('a2',pcs,'PC');list('a3',dis,'District');list('a4',hws,'Highway');watch([$('a0'),...document.querySelectorAll('#a6 li')]);
+ $('load').hidden=true;$('an').hidden=false;if(!why&&$('a2').innerHTML)return;
+ const t=AN.c,R=z_rowsOf(t),V=z_vendorsOf(t,R),W=t==='W',al=z_add(V,x=>x.al),dn=z_add(V,x=>x.dn),nf_=R.filter(a=>a.fo).length,off=t==='O'?PG?.OOH?.off||0:S.filter(s=>s.t===t&&!s.ac).length;
+ $('a0').innerHTML=z_tabs('c',['D','F','O','W'].map(k=>[k,z_dot(k)+NA[k]]),'t1');
+ if(!why||why==='c'){$('a1').innerHTML=`<h2>${NA[t]}</h2><div class="hd">${(W?[[al,'Sq. ft. allocated'],[dn,'Paintings done'],[R.filter(a=>a.dn).length,'ACs started'],[R.filter(a=>!a.dn).length,'ACs not started']]:[[al,'Allocated'],[dn,'Done'],[al-dn,'Pending']]).map(([n,l])=>`<div>${z_num(n)}<span>${l}</span></div>`).join('')}${W?'':`<div><b class="gr">${z_pct(dn,al)}</b><span>Work done</span></div>`}</div>`;count_($('a1'))}
+ if(why!=='g')$('a2').innerHTML=`<h3>Focus, non-focus and vendor status</h3>${z_tabs('s',[['f',`Focus ACs (${nf_})`],['n',`Non-focus ACs (${R.length-nf_})`],['v','Vendor-wise']],'t2')}${AN.s==='v'?z_vendorTab(t,R):z_status(t,R)+(off?`<p class="sub">${pl(off,'site')} with no AC ${off===1?'is':'are'} not in this table.</p>`:'')}${t==='O'&&AN.s!=='v'?'<p class="sub">The OOH list has no AC-wise allocation, so this shows visited sites only.</p>':''}`;
+ if(why!=='s')$('a3').innerHTML=`<h3>District and PC analysis</h3>${z_tabs('g',[['di','District'],['pc','PC'],['hw','Highway']],'t2')}${z_region(t,R)}`;
 }
+const z_dot=t=>`<i class="dot" style="--c:var(--${TY[t][0]})"></i>`;
+function count_(e){const l=[...e.querySelectorAll('[data-n]')];if(RM)l.forEach(x=>x.textContent=z_In(+x.dataset.n));else tween(1100,k=>{const q=1-(1-k)**3;for(const x of l)x.textContent=z_In(Math.round(x.dataset.n*q))})}
+$('an').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){if(AN[d.k]===d.v)return;AN[d.k]=d.v;if(d.k!=='g'){AN.q='';if(d.k==='c')AN.ac=false}if(d.k==='c'){z_sortBy={}}analysis(d.k);document.querySelector(`#an [data-k="${d.k}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
+ else if(d.x){AN[d.x]=!AN[d.x];AN.q='';analysis(d.x==='ac'?'s':'g');const n=document.querySelector(`#an [data-x="${d.x}"]`);n?.focus({preventScroll:true});if(!AN[d.x])n?.scrollIntoView({block:'nearest'})}
+ else if(d.i!=null){const id=b.closest('table').dataset.id,i=+d.i,s=z_sortBy[id];z_sortBy[id]={i,d:s?.i===i?-s.d:b.parentNode.classList.contains('r')?-1:1};if(id==='ac'){const t=AN.c;$('al').innerHTML=z_acTable(t,z_rowsOf(t).filter(a=>a.fo===(AN.s==='f')))}else analysis(id==='ve'?'s':'g');document.querySelector(`#an z_table[data-id="${id}"] [data-i="${i}"]`)?.focus({preventScroll:true})}});
+$('an').addEventListener('input',e=>{if(e.target.id==='q'){AN.q=e.target.value;$('al').innerHTML=z_acTable(AN.c,z_rowsOf(AN.c).filter(a=>a.fo===(AN.s==='f')))}});
 // ---------- events
 function view(){const an=location.hash==='#analysis';$('vm').hidden=an||!ready;$('va').hidden=!an||!ready;document.body.classList.toggle('m',!an);document.body.classList.toggle('an',an);$('t-map').toggleAttribute('aria-current',!an);$('t-an').toggleAttribute('aria-current',an);if(ready&&an)analysis();if(ready&&!an){$('load').hidden=true;show(true)}scrollTo(0,0)}
 addEventListener('hashchange',()=>{if(unlock(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(ready)again?.()}view()});
@@ -520,7 +499,7 @@ $('dt').onchange=e=>{st.dots[st.view]=e.target.checked;dots();labels()};
 $('rs').onclick=()=>{set({ty:'',vn:'',view:'ac',pc:'',di:'',ac:'',hw:''})};
 $('vn').onchange=e=>set({vn:e.target.value},false);
 $('side').addEventListener('toggle',e=>{if(e.target.className==='vs')st.vo=e.target.open},true);
-$('q').oninput=()=>{if(ACR.length)acList()};
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ac],[data-di],[data-pc],[data-hw],[data-s],[data-vn]');if(!b||!ready)return;const d=b.dataset;
  if(d.vn){const inPanel=b.closest('#side');set({vn:st.vn===d.vn?'':d.vn},false);if(inPanel)$('side').querySelector('.vs')?.scrollIntoView({block:'nearest'});return}
  if(d.s){st.dir=st.sort===d.s?-st.dir:(d.s==='n'||d.s==='pc'||d.s==='di'?1:-1);st.sort=d.s;analysis();return}
