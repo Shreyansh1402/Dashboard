@@ -6,13 +6,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light;--bg:#fff;--soft:#f3f6fa;--ink:#1f2933;--mut:#55616e;--line:#d8dee6;--blue:#1a66d9;--deep:#123f8a;--flex:#1a66d9;--wall:#188038;--ooh:#b5179e;--dwp:#cc5200;--chd:#d93025;--hw:#f5a400;--none:#8a95a3}
+:root{color-scheme:light;--bg:#fff;--soft:#f3f6fa;--ink:#1f2933;--mut:#55616e;--line:#d8dee6;--blue:#1a66d9;--deep:#123f8a;--flex:#1a66d9;--wall:#188038;--ooh:#b5179e;--dwp:#cc5200;--led:#37474f;--chd:#d93025;--hw:#f5a400;--none:#8a95a3}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 h1,h2,h3,p,ul{margin:0}h2{font-size:19px;line-height:1.25;font-weight:700}button,select,input{font:inherit;color:inherit}a{color:var(--blue)}
 :focus-visible{outline:3px solid #8ab4f8;outline-offset:1px}[hidden]{display:none!important}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style></head><body>
 <style>
 header{background:var(--blue);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
@@ -26,11 +27,12 @@ nav{display:flex;gap:4px}nav a{min-height:44px;padding:9px 18px;border-radius:6p
 #rs{flex:0 0 auto;width:auto;cursor:pointer;font-weight:600;color:var(--deep)}
 #kp p{grid-column:1/-1;font-size:16px;line-height:29px}#kp{display:grid;grid-template-columns:repeat(3,minmax(0,280px));background:var(--soft);border-bottom:1px solid var(--line);padding:8px 20px;gap:4px 16px}#kp div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}#kp b{font-size:24px;line-height:1.2}#kp div>span{font-size:14px;color:var(--mut);display:inline-flex;gap:5px;align-items:center}#kp .n{font-variant-numeric:tabular-nums}
 @media(max-width:700px){#kp{grid-template-columns:repeat(3,minmax(0,1fr))}#kp div{display:block}#kp div>span{display:flex}}
+#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
-<header><div><h1>Monitoring Dashboard</h1><p>Flex, wall painting, OOH and DWP, Punjab. As of 23 December 2026</p></div>
+<header><div><h1>Monitoring Dashboard</h1><p>Flex, wall painting, OOH, DWP and LED vans, Punjab. As of 23 December 2026</p></div>
 <nav aria-label="Views"><a href="#map" id="t-map">Map</a><a href="#analysis" id="t-an">Analysis</a></nav></header>
 <div id="f">
-<fieldset><legend>Type</legend><div class="seg" id="ty"><button type="button" data-v="F"><i class="dot" style="--c:var(--flex)"></i>Flex</button><button type="button" data-v="W"><i class="dot" style="--c:var(--wall)"></i>Wall painting</button><button type="button" data-v="O"><i class="dot" style="--c:var(--ooh)"></i>OOH</button><button type="button" data-v="D"><i class="dot" style="--c:var(--dwp)"></i>DWP</button></div></fieldset>
+<fieldset><legend>Type</legend><div class="seg" id="ty"><button type="button" data-v="F"><i class="dot" style="--c:var(--flex)"></i>Flex</button><button type="button" data-v="W"><i class="dot" style="--c:var(--wall)"></i>Wall painting</button><button type="button" data-v="O"><i class="dot" style="--c:var(--ooh)"></i>OOH</button><button type="button" data-v="D"><i class="dot" style="--c:var(--dwp)"></i>DWP</button><button type="button" data-v="L"><i class="dot" style="--c:var(--led)"></i>LED vans</button></div></fieldset>
 <label>PC<select id="pc"></select></label>
 <label>AC<select id="ac"></select></label>
 <label>District<select id="di"></select></label>
@@ -74,16 +76,17 @@ aside h2.hd{font-size:21px}.vs{margin-top:20px;border-top:1px solid var(--line)}
 #lg input[type=range]{width:100%;height:28px;margin:0}#lg .ns{display:block}#nr{border:1px solid var(--line);background:#fff;border-radius:6px;min-height:34px;padding:0 10px;margin-top:4px;cursor:pointer;font-weight:600;color:var(--deep)}.nl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 28px;margin-top:8px}#nf .nl b{color:var(--ink);font-size:16px;display:inline}#nf .nl p{margin:0}#nf h3{font-size:15px;color:var(--mut);margin:12px 0 0;font-weight:600}
 .leaflet-popup-content{margin:14px;font:15px/1.45 Figtree,"Segoe UI",sans-serif}.leaflet-popup-content p{margin:0 0 4px}.leaflet-container a.btn,.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px}.leaflet-container a.btn.g{background:#fff;color:var(--deep);border:1px solid var(--line)}
 .leaflet-control-attribution{font-size:13px!important}
-.pp h3{margin:0 0 6px;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:center;padding-right:16px}.pp.sm .btn{min-height:36px}.pp.sm .pn button{height:32px}.pp .ph:not(:empty){height:var(--ph,200px);margin:6px 0;background:var(--soft);border-radius:4px;display:grid;place-items:center}.pp img{width:100%;height:var(--ph,200px);object-fit:contain;display:block}.pp .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pp .pg{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}.pp .pg button{min-width:44px;height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.wn{color:var(--mut)}
+.pp h3{margin:0 0 6px;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:center;padding-right:16px}.pp.sm .btn{min-height:36px}.pp.sm .pn button{height:32px}.pp .ph:not(:empty){height:var(--ph,200px);margin:6px 0;background:var(--soft);border-radius:4px;display:grid;place-items:center}.pp img{width:100%;height:var(--ph,200px);object-fit:contain;display:block}.pp p a{color:var(--deep)}.pp .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pp .pg{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:6px}.pp .pg button{min-width:44px;height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}.wn{color:var(--mut)}
 @media(min-width:900px){body.m{overflow:hidden}}
-@media(max-width:899px){#vm{display:block;flex:none}#mw{height:68vh}#tabs{right:70px}#tabs button{flex:1 1 auto;padding:0 5px;font-size:15px;white-space:nowrap}#tabs button span{display:none}aside{border:0;border-top:1px solid var(--line)}}
+@media(max-width:899px){#vm{display:block;flex:none}#mw{height:68vh}#tabs{right:70px}#tabs button{flex:1 1 auto;padding:0 5px;font-size:15px;white-space:nowrap}#tabs button span{display:none}#tabs button:disabled{opacity:.45;cursor:not-allowed}aside{border:0;border-top:1px solid var(--line)}}
+#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
 <main id="vm" hidden><div id="mw"><div id="map" aria-label="Map of Punjab by AC, PC or highway"></div>
 <div id="tabs" class="ov" role="group" aria-label="Map type"><button type="button" data-view="ac">AC<span> map</span></button><button type="button" data-view="pc">PC<span> map</span></button><button type="button" data-view="di">District<span> map</span></button><button type="button" data-view="hw">Highway<span> map</span></button></div>
 <button type="button" id="back" class="ov" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
 <div id="nav" class="ov"><button type="button" id="zi" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div id="zw"><input type="range" id="zs" step=".05" aria-label="Zoom level" title="Drag to zoom"></div><button type="button" id="zo" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zf" aria-label="Show full map" title="Show full map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="pad" class="ov" hidden><i></i><button type="button" data-m="0,-1" aria-label="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><i></i><button type="button" data-m="-1,0" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button type="button" data-m="1,0" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button type="button" data-m="0,1" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
-<details id="lg" class="ov" open><summary>Map key</summary><div id="ramp"></div><div class="tk"><i class="dot" style="--c:var(--flex)"></i>Flex <i class="dot" style="--c:var(--wall)"></i>Wall painting <i class="dot" style="--c:var(--ooh)"></i>OOH <i class="dot" style="--c:var(--dwp)"></i>DWP</div><label><input type="checkbox" id="dt">Show site dots</label><label class="ns" for="ns">Name size</label><input type="range" id="ns" min="0" max="10" step="1" aria-label="Name size on the map"><p id="fh" hidden>Close sites are spread apart. Each line ends at the exact spot.</p><p>Drag any name to move it.</p><button type="button" id="nr" hidden>Put names back</button></details>
+<details id="lg" class="ov" open><summary>Map key</summary><div id="ramp"></div><div class="tk"><i class="dot" style="--c:var(--flex)"></i>Flex <i class="dot" style="--c:var(--wall)"></i>Wall painting <i class="dot" style="--c:var(--ooh)"></i>OOH <i class="dot" style="--c:var(--dwp)"></i>DWP <i class="dot" style="--c:var(--led)"></i>LED vans</div><label><input type="checkbox" id="dt">Show site dots</label><label class="ns" for="ns">Name size</label><input type="range" id="ns" min="0" max="10" step="1" aria-label="Name size on the map"><p id="fh" hidden>Close sites are spread apart. Each line ends at the exact spot.</p><p>Drag any name to move it.</p><button type="button" id="nr" hidden>Put names back</button></details>
 <div id="tip" class="ov" hidden></div></div><aside id="side" aria-live="polite"></aside></main>
 <style>
 #va{background:var(--soft);padding:20px;flex:1 0 auto}#va>div{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -100,16 +103,17 @@ td button{all:unset;cursor:pointer;font-weight:600}td button:hover{color:var(--b
 
 body.an #f,body.an #kp{display:none}
 #va #an{display:block;max-width:1180px}#va #an section{margin-bottom:18px;padding:22px 24px}#an h2{font-size:24px;margin:0 0 10px}#an h3{font-size:19px;margin:0 0 12px;color:var(--ink)}#an .sub{max-width:none;margin:10px 0 0}
-.t1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;gap:5px;margin-bottom:18px}.t1 button{height:52px;border:0;border-radius:6px;background:none;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}.t1 button:hover{background:#eef4fc}.t1 [aria-selected=true],.t1 [aria-selected=true]:hover{background:#1a66d9;color:#fff}.t1 [aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
+.t1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;gap:5px;margin-bottom:18px}.t1 button{height:52px;border:0;border-radius:6px;background:none;font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}.t1 button:hover{background:#eef4fc}.t1 [aria-selected=true],.t1 [aria-selected=true]:hover{background:#1a66d9;color:#fff}.t1 [aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
 .t2{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-x:auto}.t2 button{flex:none;height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;font-size:16px;font-weight:600;color:var(--mut);cursor:pointer}.t2 button:hover{color:var(--deep)}.t2 [aria-selected=true]{color:var(--deep);border-bottom-color:#1a66d9}
 .hd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hd b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--deep)}.hd span{font-size:16px;color:var(--mut)}
 .tb{overflow-x:auto}#an table{width:100%;border-collapse:collapse;font-size:15.5px}#an th,#an td{position:static;text-align:left;white-space:normal;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);background:none;vertical-align:top;font-variant-numeric:tabular-nums}#an th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom}#an th.r,#an td.r{text-align:right}#an th button{border:0;background:none;padding:4px 0;font:inherit;color:inherit;text-align:inherit;cursor:pointer}#an th button:hover{color:var(--deep);text-decoration:underline}#an th[aria-sort] button{color:var(--deep)}#an th[aria-sort=ascending] button::after{content:" ↑"}#an th[aria-sort=descending] button::after{content:" ↓"}
 #an td:last-child,#an th:last-child{padding-right:0}#an table[data-id] td:last-child,#an table[data-id] th:last-child{padding-left:10px}#an .to td{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}#an .pm td:first-child{font-weight:600;width:200px}#an .pm th.r,#an .pm td.r{width:170px;padding-right:32px}#an .pm td b{font-size:18px}#an .pm td:last-child{color:var(--mut)}
 .st{white-space:nowrap}.st.y{color:#146c2e;font-weight:600}.st.n{color:#b3261e;font-weight:600}
 #an tbody tr{animation:rowin .4s both;animation-delay:calc(var(--k,0)*28ms)}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
-.mo{margin-top:14px;height:46px;padding:0 20px;border:1px solid #1a66d9;border-radius:6px;background:#fff;color:var(--deep);font-weight:600;cursor:pointer}.mo:hover{background:#eef4fc}#an #q{display:block;margin:14px 0 6px;max-width:340px;width:100%}
+.mo{margin-top:14px;height:46px;padding:0 20px;border:1px solid #1a66d9;border-radius:6px;background:#fff;color:var(--deep);font-weight:600;cursor:pointer}.mo:hover{background:#eef4fc}#an #q{display:block;margin:14px 0 6px;max-width:420px;width:100%}#an td a{color:var(--deep)}#an table[data-id=lv]{min-width:1040px}#an table[data-id=lv] td{vertical-align:top}
 @media(max-width:760px){.t1{grid-template-columns:1fr 1fr}.hd{grid-template-columns:1fr 1fr}#va #an section{padding:16px}#an table[data-id]{min-width:640px}#an table[data-id=hw]{min-width:500px}#an .pm td:first-child,#an .pm td.r,#an .pm th.r{width:auto;padding-right:14px}.t2 button{padding:0 11px}#an table[data-id] td:first-child,#an table[data-id] th:first-child{position:sticky;left:0;background:#fff;max-width:150px}}
 @media(prefers-reduced-motion:reduce){#an tbody tr{animation:none}}
+#f fieldset{flex:1 1 480px}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
 </style>
 <main id="va" hidden><div id="an"><div id="a0"></div><section id="a1"></section><section id="a2"></section><section id="a3"></section></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -124,14 +128,14 @@ let KEYS=[];try{KEYS=JSON.parse(localStorage.getItem('md-keys'))||[]}catch{}
 function unlock(text){let t=String(text);try{t=decodeURIComponent(t)}catch{}const m=t.match(/photos=([\w-]{20,})\.([\w-]{20,})/);if(!m)return false;KEYS=[m[1],m[2]];try{localStorage.setItem('md-keys',JSON.stringify(KEYS))}catch{}return true}
 if(unlock(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 function photo(s,i=0){if(s.t==='D'){const u=shots(s)[i];return{url:u,img:u}}if(s.u[0]==='@')return{};if(s.u[0]==='~')return{url:'https://drive.google.com/file/d/'+s.u.slice(1)+'/view',img:'https://drive.google.com/thumbnail?id='+s.u.slice(1)+'&sz=w1000'};if(s.t==='O')return{url:G.oohUrl+s.u,img:G.oohUrl+s.u};const f=s.t==='F',raw=f?G.flexUrl:G.wallUrl;if(raw.startsWith(PHOTO)){const u=raw+s.u+'/vendor-captures/1/photo';return{url:u,img:u}}const b=(f?G.flexUrl:G.wallUrl).replace('{key}',KEYS[f?0:1]||'{key}'),k=b.match(/\/(?:vendor|wall)\/([^/]+)\//)[1];return k==='{key}'?{lock:1}:{url:b+s.u,img:PHOTO+k+'/submissions/'+(f?'PB-':'PW-')+s.u+'/vendor-captures/1/photo'}}
-const FC='#1a66d9',WC='#188038',OC='#b5179e',DC='#cc5200',DOT={F:FC,W:WC,O:OC,D:DC};
+const FC='#1a66d9',WC='#188038',OC='#b5179e',DC='#cc5200',DOT={F:FC,W:WC,O:OC,D:DC,L:'#37474f'};
 let G,S,RD=[],acBy={},pcBy={},diBy={},V=[],map,P={},R={},marks=[],ready=false;
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r.json()};
 const near=s=>s.hw.length&&s.dist<=NEAR;
 const kind=s=>s.t===st.ty,typed=s=>kind(s)&&(!st.vn||s.ag===st.vn),placed=s=>(!st.pc||s.pc===+st.pc)&&(!st.di||s.di===+st.di)&&(!st.ac||s.ac===+st.ac);
-const cnt=a=>{const c={f:0,w:0,o:0,d:0,t:a.length};for(const s of a)c[s.t.toLowerCase()]++;return c};
-const split=c=>[c.f&&nf(c.f)+' flex',c.w&&nf(c.w)+' wall painting',c.o&&nf(c.o)+' OOH',c.d&&nf(c.d)+' DWP'].filter(Boolean).join(', ');
-const TY={F:['flex','Flex','flex'],W:['wall','Wall painting','wall painting'],O:['ooh','OOH','OOH'],D:['dwp','DWP','DWP']},sites=n=>`${nf(n)} ${TY[st.ty][1]} site${n===1?'':'s'}`;
+const cnt=a=>{const c={f:0,w:0,o:0,d:0,l:0,t:a.length};for(const s of a)c[s.t.toLowerCase()]++;return c};
+const split=c=>[c.f&&nf(c.f)+' flex',c.w&&nf(c.w)+' wall painting',c.o&&nf(c.o)+' OOH',c.d&&nf(c.d)+' DWP',c.l&&nf(c.l)+(c.l===1?' LED van':' LED vans')].filter(Boolean).join(', ');
+const TY={F:['flex','Flex','flex'],W:['wall','Wall painting','wall painting'],O:['ooh','OOH','OOH'],D:['dwp','DWP','DWP'],L:['led','LED vans','LED van']},LV=()=>st.ty==='L',sites=n=>LV()?`${nf(n)} LED van${n===1?'':'s'}`:`${nf(n)} ${TY[st.ty][1]} site${n===1?'':'s'}`;let LED=null;
 // DWP has far more rows, so its file is fetched only when DWP is first chosen
 let DW=0,PG=null;const wait=()=>st.ty==='D'&&DW!==2;
 async function loadD(){DW=1;try{const d=window.DATA?.dwp||await get('dwp.json?v=738e94bd'),p2=n=>String(n).padStart(2,'0');
@@ -140,7 +144,7 @@ let DB;const shots=s=>s.t==='D'?s.u.split(',').map(p=>{const[t,c]=p.split(':').r
 const fd=d=>+d+(+d>25?' Nov':' Dec');
 const group=(a,k)=>{const m=new Map;for(const s of a)for(const x of [].concat(k(s))){if(!m.has(x))m.set(x,[]);m.get(x).push(s)}return m};
 const tally=a=>[...group(a.filter(near),s=>s.hw)].map(([i,v])=>({i,h:G.hw[i],...cnt(v),a:v})).sort((x,y)=>y.t-x.t);
-const bar=(c,mx)=>`<span class="bar">${c.f?`<i style="--c:var(--flex);width:${c.f/mx*100}%"></i>`:''}${c.w?`<i style="--c:var(--wall);width:${c.w/mx*100}%"></i>`:''}${c.o?`<i style="--c:var(--ooh);width:${c.o/mx*100}%"></i>`:''}${c.d?`<i style="--c:var(--dwp);width:${c.d/mx*100}%"></i>`:''}</span>`;
+const bar=(c,mx)=>`<span class="bar">${c.f?`<i style="--c:var(--flex);width:${c.f/mx*100}%"></i>`:''}${c.w?`<i style="--c:var(--wall);width:${c.w/mx*100}%"></i>`:''}${c.o?`<i style="--c:var(--ooh);width:${c.o/mx*100}%"></i>`:''}${c.d?`<i style="--c:var(--dwp);width:${c.d/mx*100}%"></i>`:''}${c.l?`<i style="--c:var(--led);width:${c.l/mx*100}%"></i>`:''}</span>`;
 const rowB=(n,c,mx,at,x='',tag='',sub='')=>`<${at?'button type="button" '+at:'div'} class="row"${at?'':' style="cursor:default"'} title="${esc(n)}: ${split(c)}"><b>${esc(n)}${tag}</b><span>${nf(c.t)}${x}</span>${sub?`<small>${esc(sub)}</small>`:''}${bar(c,mx)}</${at?'button':'div'}>`;
 const tagC=h=>h.chd?'<span class="tag">Chandigarh</span>':'';
 
@@ -161,14 +165,14 @@ function opts(){
  const g=(l,f)=>{const v=hs.filter(f);return v.length?`<optgroup label="${l}">${v.map(x=>o(x.h.id,x.h.name+(x.t?` (${nf(x.t)})`:''))).join('')}</optgroup>`:''};
  $('hw').innerHTML=ph('Select highway')+o('all','All highways')+[['N','All national highways'],['S','All state highways'],['C','All Chandigarh highways']].filter(([k])=>hs.some(K[k])).map(([k,t])=>o(k,t)).join('')+g('Chandigarh',x=>x.h.chd)+g('National highways',x=>x.h.k==='N'&&!x.h.chd)+g('State highways',x=>x.h.k==='S'&&!x.h.chd);
  $('pc').value=st.pc||(st.view==='pc'?'all':'');$('ac').value=st.ac||(st.view==='ac'&&!st.pc&&!st.di?'all':'');$('di').value=st.di||(st.view==='di'?'all':'');$('hw').value=st.hw||(st.view==='hw'?'all':'');
- $('vn').innerHTML=o('','All vendors')+vendors(true).map(([k,c])=>o(k,`${k} (${nf(c.t)})`)).join('');$('vn').disabled=!st.ty;$('vn').value=st.vn;
+ $('vn').innerHTML=o('','All vendors')+vendors(true).map(([k,c])=>o(k,`${k} (${nf(c.t)})`)).join('');$('vn').disabled=!st.ty;$('hw').disabled=LV();document.querySelector('#tabs [data-view=hw]').disabled=LV();$('vn').value=st.vn;
  document.querySelectorAll('#ty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.ty));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
 }
 function set(p,fit=true){
  if('ac'in p&&p.ac){if(!st.ac)st.by=st.di?'di':'pc'}else if(p.pc&&!p.di)p={...p,di:''};else if(p.di&&!p.pc)p={...p,pc:'',ac:''};else if(p.pc===''&&!('di'in p))p={...p,di:''};
  Object.assign(st,p);
- if(!TY[st.ty])st.ty='';if(st.ty==='D'&&!DW)loadD().then(()=>{if(st.ty!=='D')return;if(DW)set({},fit);else{st.ty='';set({},false);$('kp').innerHTML='<p>The DWP data did not load. Check the connection and choose DWP again.</p>'}});
+ if(!TY[st.ty]||st.ty==='L'&&!LED)st.ty='';if(LV()&&st.view==='hw'){st.view='ac';st.hw=''}if(st.ty==='D'&&!DW)loadD().then(()=>{if(st.ty!=='D')return;if(DW)set({},fit);else{st.ty='';set({},false);$('kp').innerHTML='<p>The DWP data did not load. Check the connection and choose DWP again.</p>'}});
  if(st.vn&&!wait()&&!S.some(s=>s.ag===st.vn&&kind(s)))st.vn='';
  if(st.view!=='hw')st.hw='';
  if('ac'in p&&st.ac){st.pc=String(acBy[st.ac].pc);st.di=String(acBy[st.ac].di)}
@@ -183,13 +187,13 @@ let stopK=()=>{};
 function kpi(){
  if(!st.ty||wait()){last=[];stopK();$('kp').innerHTML=`<p>${st.ty?'Loading DWP sites…':'Choose a type above to see its sites on the map.'}</p>`;return}
  const A=G.acs.filter(acOn),cv=new Set(V.map(s=>s.ac)),n=[V.length,A.filter(a=>cv.has(a.n)).length,V.filter(near).length],from=last;last=n;
- $('kp').innerHTML=[`<i class="dot" style="--c:var(--${TY[st.ty][0]})"></i>${TY[st.ty][1]}`,'ACs with sites','On highways'].map((l,i)=>`<div><b><span class="n">${nf(n[i])}</span>${i===1?' of '+A.length:''}</b><span>${l}</span></div>`).join('');
+ $('kp').innerHTML=[`<i class="dot" style="--c:var(--${TY[st.ty][0]})"></i>${LV()&&V.length===1?'LED van':TY[st.ty][1]}`,LV()?'ACs with a van':'ACs with sites',...(LV()?[]:['On highways'])].map((l,i)=>`<div><b><span class="n">${nf(n[i])}</span>${i===1?' of '+A.length:''}</b><span>${l}</span></div>`).join('');
  const e=[...document.querySelectorAll('#kp .n')];stopK();stopK=tween(600,k=>{const q=1-(1-k)**3;e.forEach((x,i)=>x.textContent=nf(Math.round((from[i]||0)+(n[i]-(from[i]||0))*q)))});
 }
 // ---------- map
 const RM=matchMedia('(prefers-reduced-motion:reduce)');
 const TINT=['#f4f7fb','#e2eefd','#cbe0fc','#aecffa','#8dbaf6'],LINE='#b4c6dc',PCL='#8eaed6';
-const STEPS={F:{ac:[25,75,150],pc:[100,300,600],di:[100,300,600],hw:[5,15,40]},W:{ac:[8,14,20],pc:[10,15,20],di:[12,15,20],hw:[4,8,15]},O:{ac:[3,8,15],pc:[10,20,50],di:[5,15,30],hw:[2,5,10]},D:{ac:[100,250,450],pc:[1000,2000,3000],di:[500,1000,2500],hw:[20,50,100]}},steps=()=>STEPS[st.ty]||STEPS.F;
+const STEPS={F:{ac:[25,75,150],pc:[100,300,600],di:[100,300,600],hw:[5,15,40]},W:{ac:[8,14,20],pc:[10,15,20],di:[12,15,20],hw:[4,8,15]},O:{ac:[3,8,15],pc:[10,20,50],di:[5,15,30],hw:[2,5,10]},D:{ac:[100,250,450],pc:[1000,2000,3000],di:[500,1000,2500],hw:[20,50,100]},L:{ac:[1,2,3],pc:[6,9,12],di:[3,6,10],hw:[1,2,3]}},steps=()=>STEPS[st.ty]||STEPS.F;
 const lev=(n,v)=>!n?0:1+steps()[v].filter(x=>n>x).length;
 const inside=(p,rs)=>{let r=false;for(const g of rs)for(let i=0,j=g.length-1;i<g.length;j=i++){const[a,b]=g[i],[c,d]=g[j];if((a>p.lat)!==(c>p.lat)&&p.lng<(d-b)*(p.lat-a)/(c-a)+b)r=!r}return r};
 const acAt=p=>G.acs.find(a=>p.lat>=a.b[0]&&p.lat<=a.b[2]&&p.lng>=a.b[1]&&p.lng<=a.b[3]&&inside(p,a.g));
@@ -261,7 +265,7 @@ function hover(e){
  if(!a){hk='';tip.hidden=true;P.hov.setLatLngs([]);return}
  if(k!==hk||tip.hidden){hk=k;P.hov.setLatLngs((pc||a).g.map(r=>[r]));
   const h=hwTest(),v=S.filter(s=>typed(s)&&(pc?s[rk()]===pc.n:s.ac===a.n)&&(!h||near(s)&&s.hw.some(h))),c=cnt(v),l=(n,x)=>n?`<div><i class="dot" style="--c:var(--${x[0]})"></i>${x[1]}<b>${nf(n)}</b></div>`:'';
-  tip.innerHTML=`<strong>${esc(pc?rname(pc):a.n+' · '+a.name)}</strong>${pc?'':`<p>PC ${esc(pcBy[a.pc].name)}</p><p>District ${esc(diBy[a.di].name)}</p>`}${c.t?l(c.t,TY[st.ty]):st.ty&&!wait()?`<p>No ${TY[st.ty][2]} sites${h?' on highways':''}</p>`:''}${h&&c.t?`<p>${esc(tally(v).filter(x=>h(x.i)).slice(0,5).map(x=>`${x.h.id.includes('no')?'Other roads':x.h.id}: ${x.t}`).join(', '))}</p>`:''}`;tip.hidden=false}
+  tip.innerHTML=`<strong>${esc(pc?rname(pc):a.n+' · '+a.name)}</strong>${pc?'':`<p>PC ${esc(pcBy[a.pc].name)}</p><p>District ${esc(diBy[a.di].name)}</p>`}${c.t?l(c.t,TY[st.ty]):st.ty&&!wait()?`<p>No ${LV()?'LED vans':TY[st.ty][2]+' sites'}${h?' on highways':''}</p>`:''}${h&&c.t?`<p>${esc(tally(v).filter(x=>h(x.i)).slice(0,5).map(x=>`${x.h.id.includes('no')?'Other roads':x.h.id}: ${x.t}`).join(', '))}</p>`:''}`;tip.hidden=false}
  const q=e.containerPoint,s=map.getSize(),w=tip.offsetWidth,t=tip.offsetHeight;tip.style.transform=`translate(${Math.round(q.x+18+w>s.x?q.x-w-14:q.x+18)}px,${Math.round(Math.min(Math.max(6,q.y-t/2),s.y-t-6))}px)`;
 }
 let dn; // a press that slides is not a click, so the map never jumps by accident
@@ -315,8 +319,9 @@ function show(fit){ // recolour, move, then drop the dots in
 }
 function nav(){const z=map.getZoom(),out=z<=map.getMinZoom()+.01;$('zo').disabled=$('zf').disabled=out;$('zi').disabled=z>=map.getMaxZoom()-.01;$('zs').min=map.getMinZoom();$('zs').max=map.getMaxZoom();$('zs').value=z;$('pad').hidden=out}
 function key(){
- const v=st.view,k=whole()?rk():v==='hw'?'hw':'ac',s=steps()[k],q=n=>n>=1000?n/1000+'k':n,p=n=>n>=1000?q(n):n+1,l=['0','1–'+q(s[0]),p(s[0])+'–'+q(s[1]),p(s[1])+'–'+q(s[2]),q(s[2])+'+'];if(!st.ty){$('ramp').innerHTML='';$('dt').disabled=true;$('dt').checked=false;return}
+ const v=st.view,k=whole()?rk():v==='hw'?'hw':'ac',s=steps()[k],q=n=>n>=1000?n/1000+'k':n,p=n=>n>=1000?q(n):n+1,rg=(a,b)=>a===b?''+a:a+'–'+b,l=LV()?['0',rg(1,s[0]),rg(s[0]+1,s[1]),rg(s[1]+1,s[2]),s[2]+1+'+']:['0','1–'+q(s[0]),p(s[0])+'–'+q(s[1]),p(s[1])+'–'+q(s[2]),q(s[2])+'+'];if(!st.ty){$('ramp').innerHTML='';$('dt').disabled=true;$('dt').checked=false;return}
  $('ramp').innerHTML=`<p>${v==='hw'?'Highway sites in each AC':whole()?(byDi()?'Sites in each district':'Sites in each PC'):'Sites in each AC'}</p><div class="rp">${TINT.map((c,i)=>`<span><i style="background:${c}"></i>${l[i]}</span>`).join('')}</div>${v==='hw'?`<div class="hk"><hr style="--c:#f5a91f">With sites <hr style="--c:#e5544a">Chandigarh <hr style="--c:#c9d3df">No sites</div><p>44 means NH 44. SH10 means SH 10.</p>`:''}`;
+ if(LV()){const e=$('ramp').querySelector('p');e.textContent=e.textContent.replace('Sites','LED vans')}
  $('dt').checked=inReg()||!!st.dots[v];$('dt').disabled=inReg();
 }
 // ---------- names: kept clear of the site dots, each tied to its place by a dot and a line, and movable by hand
@@ -384,6 +389,10 @@ function name(n,b,key){
 let again=null;
 function pop(a,i,at){
  const s=a[i],d=document.createElement('div'),mh=map.getSize().y;d.className='pp'+(mh<640?' sm':'');d.style.setProperty('--ph',Math.max(110,Math.min(200,mh-415-(a.length>1?50:0)))+'px');
+ if(s.t==='L'){const ac=acBy[s.ac],tel=v=>v.split(' / ').map(n=>`<a href="tel:${n}">${n}</a>`).join(' / '),who=(l,n,p)=>n||p?`<p>${l}: ${[n&&esc(n),p&&tel(p)].filter(Boolean).join(', ')}</p>`:'';
+  d.innerHTML=`${a.length>1?`<div class="pg"><button type="button" aria-label="Previous van">‹</button><span>${i+1} of ${a.length} in this AC</span><button type="button" aria-label="Next van">›</button></div>`:''}<h3><i class="dot" style="--c:var(--led)"></i>LED van</h3><p><b>${esc(ac.n+' · '+ac.name)}</b></p><p>Vendor: ${esc(s.ag)}</p>${who('Driver',s.x[1],s.x[2])}${who('Operator',s.x[3],s.x[4])}`;
+  again=()=>pop(a,i,at);if(a.length>1){const b=d.querySelectorAll('.pg button');b[0].onclick=()=>pop(a,(i+a.length-1)%a.length,at);b[1].onclick=()=>pop(a,(i+1)%a.length,at)}
+  P.pop=L.popup({maxWidth:300,minWidth:230,autoPanPaddingTopLeft:[8,64]}).setLatLng(at).setContent(d).openOn(map);return}
  const O=s.t==='O',D=s.t==='D',x=s.x,sh=shots(s),{url,img,lock}=photo(s),file=!url,ac=acBy[s.ac];
  const note=[s.fl===1&&(D?`This GPS point is more than 1 km outside the AC in the sheet${s.g?', in '+acBy[s.g].name:''}.`:`This GPS point falls in ${s.g&&acBy[s.g]?acBy[s.g].name:'another AC'}.`),D&&s.q&&'Comment: '+s.q,s.fl===3&&'The photo was taken more than 500 m from this point.',O&&x[3]&&'Status: '+x[3],O&&x[4]&&'Comment: '+x[4],lock?'':file&&'No photo link in the sheet.'].filter(Boolean);
  d.innerHTML=`${a.length>1?`<div class="pg"><button type="button" aria-label="Previous site">‹</button><span>${i+1} of ${a.length} at this spot</span><button type="button" aria-label="Next site">›</button></div>`:''}
@@ -415,22 +424,22 @@ const vendors=wide=>{const h=wide?null:hwTest(),m=group(S.filter(s=>kind(s)&&pla
 const vat=k=>`data-vn="${esc(k)}" aria-pressed="${st.vn===k}"`;
 const ends=h=>h.r?h.r.length>1?h.r[0].replace(/^n/,'N')+' to '+h.r[h.r.length-1]:h.r[0]:'';
 function side(){
- if(!st.ty||wait()){$('side').innerHTML=st.ty?'<h2>DWP</h2><p>Loading DWP sites…</p>':'<h2>No type chosen</h2><p>Flex, Wall painting, OOH and DWP (digital wall painting) are separate sets. Choose one at the top to see its sites on the map, and its ACs, highways and vendors here.</p>';return}
+ if(!st.ty||wait()){$('side').innerHTML=st.ty?'<h2>DWP</h2><p>Loading DWP sites…</p>':'<h2>No type chosen</h2><p>Flex, Wall painting, OOH, DWP (digital wall painting) and LED vans are separate sets. Choose one at the top to see it on the map, and its ACs, highways and vendors here.</p>';return}
  const v=st.view,a=[...group(V.filter(s=>s.ac),s=>s.ac)].map(([k,x])=>[acBy[k],cnt(x)]).sort((x,y)=>y[1].t-x[1].t),h=tally(V),c=cnt(V),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw);
- const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=`<div class="no">${noFlex()}</div>`;
- const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${TY[st.ty][2]} sites${st.vn?' by '+esc(st.vn):''} here yet.</p>`,vl=vendors(),vn=vl.length?`<details class="vs"${st.vo?' open':''}><summary>Sites by vendor (${vl.length})</summary>${vl.map(([k,x])=>rowB(k,x,vl[0][1].t,vat(k))).join('')}</details>`:'';
+ const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=LV()?'':`<div class="no">${noFlex()}</div>`;
+ const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${LV()?'LED vans':TY[st.ty][2]+' sites'}${st.vn?' by '+esc(st.vn):''} here yet.</p>`,vl=vendors(),vn=vl.length?`<details class="vs"${st.vo?' open':''}><summary>${LV()?'LED vans':'Sites'} by vendor (${vl.length})</summary>${vl.map(([k,x])=>rowB(k,x,vl[0][1].t,vat(k))).join('')}</details>`:'';
  let o;const R=region()&&region().name+(byDi()?' district':' PC');
  if(sp){const by=group(V,s=>s.ac),l=sp.acs.map(n=>acBy[n]).filter(acOn),z=l.filter(x=>!by.has(x.n)).length,mx=a.length?a[0][1].t:1;
   o=head(sp.name,sites(c.t))+(sp.r?`<dl class="ft"><dt>Route in Punjab</dt><dd>${esc(sp.r.join(' → '))}</dd>${sp.f?`<dt>Whole highway</dt><dd>${esc(sp.f)}</dd>`:''}<dt>Length in Punjab</dt><dd>about ${nf(sp.km)} km${sp.chd===2?', including Chandigarh':''}</dd><dt>ACs on the route</dt><dd>${l.length}, of which ${z} ${z===1?'has':'have'} no sites</dd></dl>`:'<p>State roads that carry no number in the road data.</p>')
    +`<h2>AC by AC along the road</h2><div class="rt">${l.map(x=>{const k=cnt(by.get(x.n)||[]);return`<button type="button" class="${k.t?'':'z'}" data-ac="${x.n}" title="${esc(x.name)}: ${k.t?split(k):'no sites'}"><b>${esc(x.name)}</b><span>${k.t?nf(k.t):'No sites'}</span>${k.t?bar(k,mx):''}</button>`}).join('')}</div>`}
  else if(st.ac)o=head(st.ac+' · '+acBy[st.ac].name,'PC '+pcBy[st.pc].n+' · '+pcBy[st.pc].name+'. District '+diBy[st.di].name)+(c.t?`<p>${sites(c.t)}</p>`:none)+hws('Highways with sites')+no;
  else if(v==='hw')o=(R?head(R,sites(c.t)+' on highways'):'')+hws('Highways with sites')+no+acs('Highway sites by AC');
- else if(whole()){const K=rk(),p=regs().map(p=>({p,...cnt(V.filter(s=>s[K]===p.n)),cv:new Set(V.filter(s=>s[K]===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>Sites by ${K==='di'?'district':'PC'} (${p.length})</h2>${p.map(x=>rowB(rname(x.p),x,p[0].t||1,`data-${K}="${x.p.n}"`)).join('')}`+no}
- else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs('Sites by AC'):none)+hws('Highways with sites')+no;
+ else if(whole()){const K=rk(),p=regs().map(p=>({p,...cnt(V.filter(s=>s[K]===p.n)),cv:new Set(V.filter(s=>s[K]===p.n).map(s=>s.ac)).size})).sort((x,y)=>y.t-x.t);o=`<h2>${LV()?'LED vans':'Sites'} by ${K==='di'?'district':'PC'} (${p.length})</h2>${p.map(x=>rowB(rname(x.p),x,p[0].t||1,`data-${K}="${x.p.n}"`)).join('')}`+no}
+ else o=(R?head(R,`${sites(c.t)} in ${a.length} of ${G.acs.filter(acOn).length} ACs`):'')+(c.t?acs(LV()?'LED vans by AC':'Sites by AC'):none)+hws('Highways with sites')+no;
  $('side').innerHTML=o+vn;$('side').scrollTop=0;
 }
 // Analysis: one tab per creative. Focus, non-focus and vendor status first, then district, PC and highway.
-const FOCUS=new Set([1,2,3,4,5,7,15,16,17,18,29,30,31,33,34,35,36,37,39,40,41,42,43,45,47,49,50,52,55,56,57,59,60,61,62,63,64,65,66,73,76,80,81,82,92,101,103,108,110,111,112,114,115,116,117]),AN={c:'D',s:'f',g:'di',ac:false,hw:false,q:''},NA={D:'DWP',F:'Flex',O:'OOH',W:'Wall painting'},KP={D:'DWP',F:'Flex',O:'OOH',W:'Wall'};let badD=false,z_sortBy={};
+const FOCUS=new Set([1,2,3,4,5,7,15,16,17,18,29,30,31,33,34,35,36,37,39,40,41,42,43,45,47,49,50,52,55,56,57,59,60,61,62,63,64,65,66,73,76,80,81,82,92,101,103,108,110,111,112,114,115,116,117]),AN={c:'D',s:'f',g:'di',lg:'ve',ac:false,hw:false,q:''},NA={D:'DWP',F:'Flex',O:'OOH',W:'Wall painting',L:'LED vans'},KP={D:'DWP',F:'Flex',O:'OOH',W:'Wall'};let badD=false,z_sortBy={};
 const z_In=n=>n.toLocaleString('en-IN'),z_cap=(d,a)=>a==null?d:Math.min(d,a),z_pct=(d,a)=>!a?'–':d>=a?'100%':Math.min(99.9,d/a*100).toFixed(1)+'%',z_add=(l,f)=>l.reduce((s,x)=>s+(f(x)||0),0),z_bare=s=>s.replace(' (SC)','');
 const z_num=n=>`<b data-n="${n}">0</b>`,z_desc=(a,b)=>b.dn-a.dn;
 // done never shows more than what was allotted, on every line
@@ -468,18 +477,29 @@ function analysis(why){
   if(!DW&&!badD)loadD().then(()=>{badD=!DW;if(!DW&&st.ty==='D')st.ty='';if(DW)$('load').hidden=true;set({},false)});return}
  $('load').hidden=true;$('an').hidden=false;if(!why&&$('a2').innerHTML)return;
  const t=AN.c,R=z_rowsOf(t),V=z_vendorsOf(t,R),W=t==='W',al=z_add(V,x=>x.al),dn=z_add(V,x=>x.dn),nf_=R.filter(a=>a.fo).length,off=t==='O'?PG?.OOH?.off||0:S.filter(s=>s.t===t&&!s.ac).length;
- $('a0').innerHTML=z_tabs('c',['D','F','O','W'].map(k=>[k,z_dot(k)+NA[k]]),'t1');
+ $('a0').innerHTML=z_tabs('c',['D','F','O','W','L'].map(k=>[k,z_dot(k)+NA[k]]),'t1');
+ if(t==='L'){z_led(why);return}
  if(!why||why==='c'){$('a1').innerHTML=`<h2>${NA[t]}</h2><div class="hd">${(W?[[al,'Sq. ft. allocated'],[dn,'Paintings done'],[R.filter(a=>a.dn).length,'ACs started'],[R.filter(a=>!a.dn).length,'ACs not started']]:[[al,'Allocated'],[dn,'Done'],[al-dn,'Pending']]).map(([n,l])=>`<div>${z_num(n)}<span>${l}</span></div>`).join('')}${W?'':`<div><b class="gr">${z_pct(dn,al)}</b><span>Work done</span></div>`}</div>`;count_($('a1'))}
  if(why!=='g')$('a2').innerHTML=`<h3>Focus, non-focus and vendor status</h3>${z_tabs('s',[['f',`Focus ACs (${nf_})`],['n',`Non-focus ACs (${R.length-nf_})`],['v','Vendor-wise']],'t2')}${AN.s==='v'?z_vendorTab(t,R):z_status(t,R)+(off?`<p class="sub">${pl(off,'site')} with no AC ${off===1?'is':'are'} not in this table.</p>`:'')}${t==='O'&&AN.s!=='v'?'<p class="sub">The OOH list has no AC-wise allocation, so this shows visited sites only.</p>':''}`;
  if(why!=='s')$('a3').innerHTML=`<h3>District and PC analysis</h3>${z_tabs('g',[['di','District'],['pc','PC'],['hw','Highway']],'t2')}${z_region(t,R)}`;
 }
+// LED vans: one list of vans, then counts by vendor, district and PC. Highways do not apply.
+const z_vans=()=>S.filter(s=>s.t==='L').map(s=>({s,n:s.ac,name:acBy[s.ac].name,di:diBy[s.di].name,pc:pcBy[s.pc].name,ven:s.ag,veh:s.x[0],dr:s.x[1],dn:s.x[2],op:s.x[3],on:s.x[4]})).sort((a,b)=>a.n-b.n);
+const z_tel=v=>v?v.split(' / ').map(n=>`<a href="tel:${n}">${n}</a>`).join('<br>'):'–',z_or=v=>v?esc(v):'–';
+function z_ledTable(){const tel=z_vans().some(x=>x.dn||x.on),q=AN.q.trim().toLowerCase(),l=z_vans().filter(x=>!q||`${x.n} ${x.name} ${x.di} ${x.pc} ${x.ven} ${x.veh} ${x.dr} ${x.dn} ${x.op} ${x.on}`.toLowerCase().includes(q));
+ return l.length?z_table('lv',[{h:'AC no.',v:x=>x.n},{h:'AC name',t:1,v:x=>x.name,f:x=>`<b>${esc(x.name)}</b>`},{h:'District',t:1,v:x=>x.di},{h:'PC',t:1,v:x=>x.pc},{h:'Vendor',t:1,v:x=>x.ven},{h:'Vehicle no.',t:1,v:x=>x.veh,f:x=>z_or(x.veh)},{h:'Driver',t:1,v:x=>x.dr,f:x=>z_or(x.dr)},...(tel?[{h:'Driver no.',t:1,v:x=>x.dn,f:x=>z_tel(x.dn)}]:[]),{h:'Operator',t:1,v:x=>x.op,f:x=>z_or(x.op)},...(tel?[{h:'Operator no.',t:1,v:x=>x.on,f:x=>z_tel(x.on)}]:[])],l):'<p>No LED van matches that search.</p>'}
+function z_led(why){const V=z_vans(),g=AN.lg,uniq=(l,f)=>new Set(l.map(f)).size;
+ if(!why||why==='c'){$('a1').innerHTML=`<h2>LED vans</h2><div class="hd">${[[V.length,'LED vans'],[uniq(V,x=>x.n),`of ${G.acs.length} ACs with a van`],[uniq(V,x=>x.ven),'Vendors'],[uniq(V,x=>x.di),`of ${G.dis.length} districts covered`]].map(([n,l])=>`<div>${z_num(n)}<span>${l}</span></div>`).join('')}</div><p class="sub">From the ${esc(LED?.asof||'')} sheet. Highways do not apply to LED vans.</p>`;count_($('a1'))}
+ if(why!=='lg')$('a2').innerHTML=`<h3>LED van list</h3><input id="q" type="search" value="${esc(AN.q)}" placeholder="Search AC, district, PC, vendor or driver" aria-label="Search LED vans"><div id="al">${z_ledTable()}</div>`;
+ const grp=(k,names)=>names.map(nm=>{const m=V.filter(x=>x[k]===nm);return{name:nm,vans:m.length,acs:uniq(m,x=>x.n),fo:m.filter(x=>FOCUS.has(x.n)).length,di:uniq(m,x=>x.di)}}),c=h=>[{h,t:1,v:x=>x.name,f:x=>`<b>${esc(x.name)}</b>`,s:'Total'},{h:'LED vans',v:x=>x.vans,s:V.length},{h:'ACs',v:x=>x.acs,s:uniq(V,x=>x.n)},{h:'Focus ACs',v:x=>x.fo,s:V.filter(x=>FOCUS.has(x.n)).length}];
+ $('a3').innerHTML=`<h3>Vendor, district and PC</h3>${z_tabs('lg',[['ve','Vendor-wise'],['di','District'],['pc','PC']],'t2')}${g==='ve'?z_table('l2',[...c('Vendor'),{h:'Districts',v:x=>x.di,s:''}],grp('ven',[...new Set(V.map(x=>x.ven))]).sort((a,b)=>b.vans-a.vans),{total:1}):z_table('l2',c(g==='di'?'District':'PC'),grp(g,(g==='di'?G.dis:G.pcs).map(p=>p.name)),{total:1})}`}
 const z_dot=t=>`<i class="dot" style="--c:var(--${TY[t][0]})"></i>`;
-function count_(e){const l=[...e.querySelectorAll('[data-n]')];if(RM)l.forEach(x=>x.textContent=z_In(+x.dataset.n));else tween(1100,k=>{const q=1-(1-k)**3;for(const x of l)x.textContent=z_In(Math.round(x.dataset.n*q))})}
+function count_(e){const l=[...e.querySelectorAll('[data-n]')];tween(1100,k=>{const q=1-(1-k)**3;for(const x of l)x.textContent=z_In(Math.round(x.dataset.n*q))})}
 $('an').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.k){if(AN[d.k]===d.v)return;AN[d.k]=d.v;if(d.k!=='g'){AN.q='';if(d.k==='c')AN.ac=false}if(d.k==='c'){z_sortBy={}}analysis(d.k);document.querySelector(`#an [data-k="${d.k}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
+ if(d.k){if(AN[d.k]===d.v)return;AN[d.k]=d.v;if(d.k!=='g'){AN.q='';if(d.k==='c')AN.ac=false}if(d.k==='c'||d.k==='lg'){z_sortBy={}}analysis(d.k);document.querySelector(`#an [data-k="${d.k}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
  else if(d.x){AN[d.x]=!AN[d.x];AN.q='';analysis(d.x==='ac'?'s':'g');const n=document.querySelector(`#an [data-x="${d.x}"]`);n?.focus({preventScroll:true});if(!AN[d.x])n?.scrollIntoView({block:'nearest'})}
- else if(d.i!=null){const id=b.closest('table').dataset.id,i=+d.i,s=z_sortBy[id];z_sortBy[id]={i,d:s?.i===i?-s.d:b.parentNode.classList.contains('r')?-1:1};if(id==='ac'){const t=AN.c;$('al').innerHTML=z_acTable(t,z_rowsOf(t).filter(a=>a.fo===(AN.s==='f')))}else analysis(id==='ve'?'s':'g');document.querySelector(`#an z_table[data-id="${id}"] [data-i="${i}"]`)?.focus({preventScroll:true})}});
-$('an').addEventListener('input',e=>{if(e.target.id==='q'){AN.q=e.target.value;$('al').innerHTML=z_acTable(AN.c,z_rowsOf(AN.c).filter(a=>a.fo===(AN.s==='f')))}});
+ else if(d.i!=null){const id=b.closest('table').dataset.id,i=+d.i,s=z_sortBy[id];z_sortBy[id]={i,d:s?.i===i?-s.d:b.parentNode.classList.contains('r')?-1:1};if(id==='lv')$('al').innerHTML=z_ledTable();else if(id==='l2')analysis('lg');else if(id==='ac'){const t=AN.c;$('al').innerHTML=z_acTable(t,z_rowsOf(t).filter(a=>a.fo===(AN.s==='f')))}else analysis(id==='ve'?'s':'g');document.querySelector(`#an table[data-id="${id}"] [data-i="${i}"]`)?.focus({preventScroll:true})}});
+$('an').addEventListener('input',e=>{if(e.target.id==='q'){AN.q=e.target.value;$('al').innerHTML=AN.c==='L'?z_ledTable():z_acTable(AN.c,z_rowsOf(AN.c).filter(a=>a.fo===(AN.s==='f')))}});
 // ---------- events
 function view(){const an=location.hash==='#analysis';$('vm').hidden=an||!ready;$('va').hidden=!an||!ready;document.body.classList.toggle('m',!an);document.body.classList.toggle('an',an);$('t-map').toggleAttribute('aria-current',!an);$('t-an').toggleAttribute('aria-current',an);if(ready&&an)analysis();if(ready&&!an){$('load').hidden=true;show(true)}scrollTo(0,0)}
 addEventListener('hashchange',()=>{if(unlock(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(ready)again?.()}view()});
@@ -508,7 +528,9 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map
 async function start(saved){
  try{const D=window.DATA||{};[G,S,RD]=await Promise.all([D.geo||get('geo.json?v=5407e0ea'),D.sites||get('sites.json?v=72db9869'),D.roads||get('roads.json?v=8ee1a549').catch(()=>[])])}catch(e){$('load').textContent='The map data did not load. Check the connection and reload the page.';return}
  G.acs.forEach(a=>acBy[a.n]=a);G.pcs.forEach(p=>pcBy[p.n]=p);G.dis.forEach(p=>diBy[p.n]=p);
+ LED=window.DATA?.led||await get('led.json?v=7f7be5b8').catch(()=>null);
  S=S.map(r=>({t:r[0],no:r[1],ac:r[2],pc:r[2]?acBy[r[2]].pc:null,di:r[2]?acBy[r[2]].di:null,ag:r[3],sr:r[4],d:r[5],tm:r[6],lat:r[7],lng:r[8],hw:r[9],dist:r[10],fl:r[11],g:r[12],u:r[13],x:r[14]}));
+ if(LED)S=S.concat(LED.r.map((r,i)=>{const a=acBy[r[0]];return{t:'L',no:i+1,ac:a.n,pc:a.pc,di:a.di,ag:LED.ven[r[1]],sr:'',d:'',tm:'',lat:a.c[0],lng:a.c[1],hw:[],dist:0,fl:0,g:a.n,u:'@',x:r.slice(2)}}));
  if(saved?.st)for(const k in st)if(k in saved.st)st[k]=saved.st[k];
  ready=true;$('load').hidden=true;if(innerWidth<900)$('lg').open=false;$('lg').ontoggle=()=>labels();try{const n=localStorage.getItem('md-ns');if(n!==null&&!saved)st.ns=Math.min(10,Math.max(0,+n||0))}catch{}$('ns').value=st.ns;$('vm').hidden=false;boot();$('vm').hidden=true;set({});view();
 }
