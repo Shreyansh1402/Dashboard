@@ -546,7 +546,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(map
 async function start(saved){
  try{const D=window.DATA||{};[G,S,RD]=await Promise.all([D.geo||get('geo.json?v=5407e0ea'),D.sites||get('sites.json?v=72db9869'),D.roads||get('roads.json?v=8ee1a549').catch(()=>[])])}catch(e){$('load').textContent='The map data did not load. Check the connection and reload the page.';return}
  G.acs.forEach(a=>acBy[a.n]=a);G.pcs.forEach(p=>pcBy[p.n]=p);G.dis.forEach(p=>diBy[p.n]=p);
- LED=window.DATA?.led||await get('led.json?v=7f7be5b8').catch(()=>null);
+ LED=window.DATA?.led||await get('led.json?v=e4879894').catch(()=>null);
  S=S.map(r=>({t:r[0],no:r[1],ac:r[2],pc:r[2]?acBy[r[2]].pc:null,di:r[2]?acBy[r[2]].di:null,ag:r[3],sr:r[4],d:r[5],tm:r[6],lat:r[7],lng:r[8],hw:r[9],dist:r[10],fl:r[11],g:r[12],u:r[13],x:r[14]}));
  if(LED)S=S.concat(LED.r.map((r,i)=>{const a=acBy[r[0]];return{t:'L',no:i+1,ac:a.n,pc:a.pc,di:a.di,ag:LED.ven[r[1]],sr:'',d:'',tm:'',lat:a.c[0],lng:a.c[1],hw:[],dist:0,fl:0,g:a.n,u:'@',x:r.slice(2)}}));
  if(saved?.st)for(const k in st)if(k in saved.st)st[k]=saved.st[k];
