@@ -1,9 +1,8 @@
 # Monitoring Dashboard
 
-Map and analysis of flex, wall painting, OOH and DWP (digital wall painting) sites across Punjab, as of 23 December 2026. The map stays blank until a type is chosen.
+Map of flex, wall painting, OOH and DWP (digital wall painting) sites across Punjab, as of 23 December 2026. The map stays blank until a type is chosen.
 
 - **AC map, PC map, District map and Highway map**, with filters for type, PC, AC, district, highway and vendor
-- **Analysis** tab with one tab per creative (DWP, Flex, OOH, Wall painting): allocated and done for focus and non-focus ACs and vendors, then district, PC and highway
 
 ## Run it
 
@@ -23,7 +22,6 @@ Then open http://localhost:8000. It also works on GitHub Pages with no build ste
 | `sites.json` | One row per flex, wall painting and OOH site |
 | `geo.json` | AC and PC boundaries, highways and towns |
 | `dwp.json` | Visited DWP (digital wall painting) sites with their photo links. Loaded only when DWP is chosen |
-| `progress.json` | Allocation and work done by AC and vendor for each creative |
 | `led.json` | LED vans, one per AC, with vendor, vehicle, driver and operator names and numbers |
 | `roads.json` | Local roads shown when zoomed in |
 
