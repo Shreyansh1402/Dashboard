@@ -14,6 +14,7 @@ h1,h2,h3,p,ul{margin:0}h2{font-size:19px;line-height:1.25;font-weight:700}button
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #f fieldset{flex:1 1 470px}@media(min-width:1280px){#f label{flex:1 1 110px;min-width:0}}#ty{flex-wrap:wrap}#ty button{padding:0 9px;white-space:nowrap;gap:6px}
+html:not([data-live]) header p{visibility:hidden}
 </style></head><body>
 <style>
 header{background:var(--blue);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
@@ -124,10 +125,10 @@ const cnt=a=>{const c={f:0,w:0,o:0,d:0,l:0,t:a.length};for(const s of a)c[s.t.to
 const split=c=>[c.f&&nf(c.f)+' flex',c.w&&nf(c.w)+' wall painting',c.o&&nf(c.o)+' OOH',c.d&&nf(c.d)+' DWP',c.l&&nf(c.l)+(c.l===1?' LED van':' LED vans')].filter(Boolean).join(', ');
 const TY={F:['flex','Flex','flex'],W:['wall','Wall painting','wall painting'],O:['ooh','OOH','OOH'],D:['dwp','DWP','DWP'],L:['led','LED vans','LED van']},LV=()=>st.ty==='L',sites=n=>LV()?`${nf(n)} LED van${n===1?'':'s'}`:`${nf(n)} ${TY[st.ty][1]} site${n===1?'':'s'}`;let LED=null;
 // DWP has far more rows, so its file is fetched only when DWP is first chosen
-let DW=0;const wait=()=>st.ty==='D'&&DW!==2;
-async function loadD(){DW=1;try{const d=window.DATA?.dwp||await get('dwp.json?v=738e94bd'),p2=n=>String(n).padStart(2,'0');
- S=S.concat(d.r.map(r=>{const t=new Date((d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;DW=2;z_dwp()}catch(e){DW=0}}
-let DB;const shots=s=>s.t==='D'?s.ph||s.u.split(',').map(p=>{const[t,c]=p.split(':').reverse();return DB.base+encodeURI(`${c||s.sr}_${DB.start}000_${DB.start+parseInt(t,36)}000_${s.k}`)}):[];
+let DW=0;const wait=()=>st.ty==='D'?DW!==2:!!st.ty&&!LIVE.done;
+async function loadD(){DW=1;try{const d=window.DATA?.dwp||await get('dwp.json?v=8dc3d77e'),p2=n=>String(n).padStart(2,'0');
+ S=S.concat(d.r.map(r=>{const t=new Date(r[11][0]==='!'?+r[11].split(',')[0].split('_').at(-2)+19800000:(d.start+parseInt(r[11].split(',')[0].split(':').pop(),36)+19800)*1000),a=acBy[r[2]];return{t:'D',no:0,ac:r[2],pc:a.pc,di:a.di,ag:d.ven[r[0]],sr:r[1],d:p2(t.getUTCDate()),tm:p2(t.getUTCHours())+':'+p2(t.getUTCMinutes()),lat:r[3],lng:r[4],hw:r[5],dist:r[6],fl:r[7],g:r[8],u:r[11],k:d.ids[r[0]],c:d.city[r[9]],q:d.com[r[10]]}}));DB=d;if(SHEET)await z_dwp();DW=2;if(st.ty==='D')set({},true)}catch(e){DW=0;if(st.ty==='D'){st.ty='';set({},false);$('kp').innerHTML='<p>The DWP data did not load. Check the connection and choose DWP again.</p>'}}}
+let DB;const shots=s=>s.t==='D'?s.ph||s.u.split(',').map(p=>{if(p[0]==='!')return DB.base+encodeURI(p.slice(1));const[t,c]=p.split(':').reverse();return DB.base+encodeURI(`${c||s.sr}_${DB.start}000_${DB.start+parseInt(t,36)}000_${s.k}`)}):[];
 const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),fd=d=>d.length>2?`${+d.slice(8)} ${MON[d.slice(5,7)-1]}`:+d+(+d>25?' Nov':' Dec'),fy=d=>d.length>2?d.slice(0,4):'2026';
 const group=(a,k)=>{const m=new Map;for(const s of a)for(const x of [].concat(k(s))){if(!m.has(x))m.set(x,[]);m.get(x).push(s)}return m};
 const tally=a=>[...group(a.filter(near),s=>s.hw)].map(([i,v])=>({i,h:G.hw[i],...cnt(v),a:v})).sort((x,y)=>y.t-x.t);
@@ -159,7 +160,7 @@ function opts(){
 function set(p,fit=true){
  if('ac'in p&&p.ac){if(!st.ac)st.by=st.di?'di':'pc'}else if(p.pc&&!p.di)p={...p,di:''};else if(p.di&&!p.pc)p={...p,pc:'',ac:''};else if(p.pc===''&&!('di'in p))p={...p,di:''};
  Object.assign(st,p);
- if(!TY[st.ty]||st.ty==='L'&&!LED)st.ty='';if(LV()&&st.view==='hw'){st.view='ac';st.hw=''}if(st.ty==='D'&&!DW)loadD().then(()=>{if(st.ty!=='D')return;if(DW)set({},fit);else{st.ty='';set({},false);$('kp').innerHTML='<p>The DWP data did not load. Check the connection and choose DWP again.</p>'}});
+ if(!TY[st.ty]||st.ty==='L'&&!LED)st.ty='';if(LV()&&st.view==='hw'){st.view='ac';st.hw=''}if(st.ty==='D'&&!DW)loadD();
  if(st.vn&&!wait()&&!S.some(s=>s.ag===st.vn&&kind(s)))st.vn='';
  if(st.view!=='hw')st.hw='';
  if('ac'in p&&st.ac){st.pc=String(acBy[st.ac].pc);st.di=String(acBy[st.ac].di)}
@@ -169,10 +170,10 @@ function set(p,fit=true){
  if(map&&!$('vm').hidden)show(fit);
 }
 let last=[];
-function tween(ms,f){if(RM.matches||document.hidden){f(1);return()=>{}}let on=true,t0=performance.now();const end=setTimeout(()=>{if(on){on=false;f(1)}},ms+400),go=t=>{if(!on)return;const k=Math.min(1,(t-t0)/ms);f(k);if(k<1)requestAnimationFrame(go);else{on=false;clearTimeout(end)}};requestAnimationFrame(go);return()=>{on=false;clearTimeout(end)}}
+function tween(ms,f){if(RM.matches||document.hidden){f(1);return()=>{}}let on=true,t0=performance.now();const end=setTimeout(()=>{if(on){on=false;f(1)}},ms+400),go=t=>{if(!on)return;const k=Math.max(0,Math.min(1,(t-t0)/ms));f(k);if(k<1)requestAnimationFrame(go);else{on=false;clearTimeout(end)}};requestAnimationFrame(go);return()=>{on=false;clearTimeout(end)}}
 let stopK=()=>{};
 function kpi(){
- if(!st.ty||wait()){last=[];stopK();$('kp').innerHTML=`<p>${st.ty?'Loading DWP sites…':'Choose a type above to see its sites on the map.'}</p>`;return}
+ if(!st.ty||wait()){last=[];stopK();$('kp').innerHTML=`<p>${st.ty?`Loading ${TY[st.ty][1]}…`:'Choose a type above to see its sites on the map.'}</p>`;return}
  const A=G.acs.filter(acOn),cv=new Set(V.map(s=>s.ac)),n=[V.length,A.filter(a=>cv.has(a.n)).length,V.filter(near).length],from=last;last=n;
  $('kp').innerHTML=[`<i class="dot" style="--c:var(--${TY[st.ty][0]})"></i>${LV()&&V.length===1?'LED van':TY[st.ty][1]}`,LV()?'ACs with a van':'ACs with sites',...(LV()?[]:['On highways'])].map((l,i)=>`<div><b><span class="n">${nf(n[i])}</span>${i===1?' of '+A.length:''}</b><span>${l}</span></div>`).join('');
  const e=[...document.querySelectorAll('#kp .n')];stopK();stopK=tween(600,k=>{const q=1-(1-k)**3;e.forEach((x,i)=>x.textContent=nf(Math.round((from[i]||0)+(n[i]-(from[i]||0))*q)))});
@@ -411,7 +412,7 @@ const vendors=wide=>{const h=wide?null:hwTest(),m=group(S.filter(s=>kind(s)&&pla
 const vat=k=>`data-vn="${esc(k)}" aria-pressed="${st.vn===k}"`;
 const ends=h=>h.r?h.r.length>1?h.r[0].replace(/^n/,'N')+' to '+h.r[h.r.length-1]:h.r[0]:'';
 function side(){
- if(!st.ty||wait()){$('side').innerHTML=st.ty?'<h2>DWP</h2><p>Loading DWP sites…</p>':'<h2>No type chosen</h2><p>Flex, Wall painting, OOH, DWP (digital wall painting) and LED vans are separate sets. Choose one at the top to see it on the map, and its ACs, highways and vendors here.</p>';return}
+ if(!st.ty||wait()){$('side').innerHTML=st.ty?`<h2>${TY[st.ty][1]}</h2><p>Loading…</p>`:'<h2>No type chosen</h2><p>Flex, Wall painting, OOH, DWP (digital wall painting) and LED vans are separate sets. Choose one at the top to see it on the map, and its ACs, highways and vendors here.</p>';return}
  const v=st.view,a=[...group(V.filter(s=>s.ac),s=>s.ac)].map(([k,x])=>[acBy[k],cnt(x)]).sort((x,y)=>y[1].t-x[1].t),h=tally(V),c=cnt(V),sp=v==='hw'&&G.hw.find(w=>w.id===st.hw);
  const acs=t=>a.length?`<h2>${t} (${a.length})</h2>${a.map(([x,k])=>rowB(x.n+' · '+x.name,k,a[0][1].t,`data-ac="${x.n}"`)).join('')}`:'',hws=t=>h.length?`<h2>${t} (${h.length})</h2>${h.map(x=>rowB(x.h.name,x,h[0].t,`data-hw="${esc(x.h.id)}"`,'',tagC(x.h),ends(x.h))).join('')}`:'',no=LV()?'':`<div class="no">${noFlex()}</div>`;
  const head=(t,s)=>`<h2 class="hd">${esc(t)}</h2><p>${esc(s)}</p>`,none=`<p style="margin-top:8px">No ${LV()?'LED vans':TY[st.ty][2]+' sites'}${st.vn?' by '+esc(st.vn):''} here yet.</p>`,vl=vendors(),vn=vl.length?`<details class="vs"${st.vo?' open':''}><summary>${LV()?'LED vans':'Sites'} by vendor (${vl.length})</summary>${vl.map(([k,x])=>rowB(k,x,vl[0][1].t,vat(k))).join('')}</details>`:'';
@@ -467,7 +468,8 @@ function z_csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){c
 const z_nm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),z_n=v=>{const s=String(v??'').replace(/[,\s]/g,'');return s===''||isNaN(+s)?null:+s},z_i=v=>Math.trunc(z_n(v)||0),z_t=v=>String(v??'').replace(/\s+/g,' ').trim(),
  z_ph=v=>[...new Set(z_t(v).match(/(?<!\d)[6-9]\d{9}(?!\d)/g)||[])].join(' / '),z_ac=v=>{const n=z_n(v);return Number.isInteger(n)&&n>=1&&n<=117?n:null},
  z_skip=(tab,n,why)=>{if(n)LIVE.warn.push(`${tab}: ${n} row${n===1?'':'s'} skipped (${why})`)},z_base=()=>`https://docs.google.com/spreadsheets/d/${SHEET.id}/`;
-async function z_get(u){const r=await fetch(u+'&_='+Date.now(),{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('not readable ('+r.status+')');const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw Error('the sheet is not shared by link');return z_csv(t)}
+async function z_get(u,n=3){try{return await z_one(u)}catch(e){if(n<2||/heading|shared|\((400|401|403|404)\)/.test(e.message))throw e;await new Promise(r=>setTimeout(r,800));return z_get(u,n-1)}}
+async function z_one(u){const r=await fetch(u+'&_='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('not readable ('+r.status+')');const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw Error('the sheet is not shared by link');return z_csv(t)}
 const z_tab=k=>z_get(z_base()+'export?format=csv&gid='+SHEET.tabs[k]);
 function z_head(R,need){const k=need.map(z_nm),i=R.findIndex(r=>{const h=r.map(z_nm);return k.every(x=>h.includes(x))});if(i<0)throw Error('heading missing: '+need.join(', '));const H=R[i].map(z_nm);return{c:n=>H.indexOf(z_nm(n)),rows:R.slice(i+1).filter(r=>r.some(x=>x&&x.trim()))}}
 // dates and times as the sheet shows them
@@ -506,21 +508,21 @@ function z_merge(){const K=LIVE.Key,s=K?K.set:null,row=o=>o;
  if(LIVE.LED){LED={asof:s&&s['data date']||LED&&LED.asof||'',...LIVE.LED};S=S.filter(x=>x.t!=='L').concat(LED.r.map((r,i)=>{const a=acBy[r[0]];return{t:'L',no:i+1,ac:a.n,pc:a.pc,di:a.di,ag:LED.ven[r[1]],sr:'',d:'',tm:'',lat:a.c[0],lng:a.c[1],hw:[],dist:0,fl:0,g:a.n,u:'@',x:r.slice(2)}}))}
  set({},false)}
 function z_bar(){document.documentElement.dataset.note=LIVE.warn.join('. ')} // nothing is shown on the page: a tab that cannot be read quietly keeps its saved copy
-async function z_live(){if(!SHEET)return;const K=Object.keys(SHEET.tabs).filter(k=>z_read[k]),raw=await Promise.allSettled(K.map(z_tab));
+async function z_live(){if(!SHEET){LIVE.done=true;document.documentElement.dataset.live='saved';return}const K=Object.keys(SHEET.tabs).filter(k=>z_read[k]),raw=await Promise.allSettled(K.map(z_tab));
  for(let i=0;i<300&&!ready;i++)await new Promise(r=>setTimeout(r,100));if(!ready)return;
  for(const s of S){if(s.t==='F'||s.t==='W'){if(!/^[@~]/.test(s.u))z_sv.set(s.t+'|'+s.u,s);z_sv.set(s.t+'#'+s.no,s)}else if(s.t==='O')z_sv.set('O|'+s.sr.toLowerCase(),s)}
  const name={Wall:'Wall painting',LED:'LED vans'};let ok=0;K.forEach((k,i)=>{try{if(raw[i].status!=='fulfilled')throw raw[i].reason;LIVE[k]=z_read[k](raw[i].value);ok++}catch(e){LIVE.warn.push(`${name[k]||k}: ${/fetch|network|load/i.test(e.message)?'could not be reached':e.message}. Showing the last saved data for it`)}});
- if(ok)z_merge();document.documentElement.dataset.live=ok+'/'+K.length;z_bar()}
-// DWP: a small read first (code and point of every visited site). Only when that differs from the saved copy is the full tab read.
-async function z_dwp(){if(!SHEET||!SHEET.tabs.DWP)return;try{const gv=q=>z_get(z_base()+`gviz/tq?tqx=out:csv&headers=1&gid=${SHEET.tabs.DWP}&tq=`+encodeURIComponent(q)),H=(await gv('select * limit 0'))[0].map(z_t),L=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s},col=n=>{const i=H.indexOf(n);if(i<0)throw Error('heading missing: '+n);return L(i)},
-  sel=c=>gv(`select ${c.map(col).join(',')} where ${col('visit_status')}='Visited'`).then(r=>r.slice(1)),A=await sel(['site_code','latitude','longitude']),cur=new Map(S.filter(s=>s.t==='D').map(s=>[s.sr,s]));
-  if(!A.length)throw Error('no visited rows');let same=A.length===S.filter(s=>s.t==='D').length;if(same)for(const r of A){const o=cur.get(r[0]);if(!o||o.lat!==+r[1]||o.lng!==+r[2]){same=false;break}}
-  if(same){document.documentElement.dataset.dwp='same';return}
-  const B=await sel(['site_code','vendor','city','latitude','longitude','photos','comments','clickedAtTimes','clickedAtDate','constituency_serial']),rows=[],tc=s=>z_t(s).toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());let bad=0;
-  for(const r of B){const code=z_t(r[0]),lat=z_n(r[3]),lng=z_n(r[4]),old=cur.get(code);if(old&&old.lat===lat&&old.lng===lng){rows.push(old);continue}if(!code||!z_ok(lat,lng)){bad++;continue}const g=z_gac(lat,lng),ac=z_ac(r[9])||g;if(!ac){bad++;continue}const[hw,dist]=z_near(lat,lng);
-   rows.push(z_put({t:'D',no:0,ag:z_t(r[1]),sr:code,d:z_day(r[8].split(',')[0]),tm:z_hm(r[7].split(',')[0]),lat,lng,hw,dist:dist||0,fl:g&&g!==ac&&z_seg(lat,lng,acBy[ac].g)>500?1:0,g:g||ac,u:'',ph:r[5].split(',').map(z_t).filter(Boolean),k:'',c:tc(r[2]),q:z_t(r[6])},ac))}
-  z_skip('DWP',bad,'coordinates or AC missing');S=S.filter(s=>s.t!=='D').concat(rows);document.documentElement.dataset.dwp=rows.length;set({},false);z_bar()}
- catch(e){LIVE.warn.push(`DWP: ${/fetch|network|load/i.test(e.message)?'could not be reached':e.message}. Showing the last saved data for it`);z_bar()}}
+ LIVE.done=true;if(ok)z_merge();else set({},false);document.documentElement.dataset.live=ok+'/'+K.length;z_bar();if(!DW)loadD()}
+// DWP: every visited row is read from the sheet. A site already in the saved copy, at the same point, keeps its saved highway and checks.
+async function z_dwp(){if(!SHEET.tabs.DWP)return;try{const H=(await z_get(z_base()+`export?format=csv&range=A1:CZ1&gid=${SHEET.tabs.DWP}`))[0].map(z_t),L=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s},col=n=>{const i=H.indexOf(n);if(i<0)throw Error('heading missing: '+n);return L(i)};
+  const q=`select ${['site_code','vendor','city','latitude','longitude','photos','comments','clickedAtTimes','clickedAtDate','constituency_serial'].map(col).join(',')} where ${col('visit_status')}='Visited'`,B=(await z_get(z_base()+`gviz/tq?tqx=out:csv&headers=1&gid=${SHEET.tabs.DWP}&tq=`+encodeURIComponent(q))).slice(1);
+  if(!B.length)throw Error('no visited rows');const cur=new Map(S.filter(s=>s.t==='D').map(s=>[s.sr,s])),rows=[],tc=s=>z_t(s).toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase()),r5=v=>v==null?null:Math.round(v*1e5)/1e5;let bad=0,k=0;
+  for(const r of B){if(++k%1500===0)await new Promise(f=>setTimeout(f));const code=z_t(r[0]);if(!code){bad++;continue}const lat=r5(z_n(r[3])),lng=r5(z_n(r[4])),ok=z_ok(lat,lng),old=cur.get(code),o={t:'D',no:0,ag:z_t(r[1]),sr:code,d:z_day(r[8].split(',')[0]),tm:z_hm(r[7].split(',')[0]),lat:ok?lat:null,lng:ok?lng:null,u:'',ph:r[5].split(',').map(z_t).filter(Boolean),k:'',c:tc(r[2]),q:z_t(r[6])},ser=z_ac(r[9]);let ac;
+   if(ok&&old&&old.lat===lat&&old.lng===lng&&(!ser||ser===old.ac)){ac=old.ac;o.hw=old.hw;o.dist=old.dist;o.fl=old.fl;o.g=old.g}
+   else{const g=ok?z_gac(lat,lng):null,[hw,dist]=ok?z_near(lat,lng):[[],null];ac=ser||g;o.hw=hw;o.dist=dist||0;o.g=g||ac;o.fl=ok&&ac&&g!==ac&&z_seg(lat,lng,acBy[ac].g)>1000?1:0}
+   rows.push(z_put(o,ac))}
+  z_skip('DWP',bad,'site code missing');S=S.filter(s=>s.t!=='D').concat(rows);document.documentElement.dataset.dwp=rows.length;z_bar()}
+ catch(e){document.documentElement.dataset.dwp='saved';LIVE.warn.push(`DWP: ${e.message}. Showing the last saved data for it`);z_bar()}}
 z_live();
 }
 </script></body></html>
